@@ -4,7 +4,7 @@
   "summary": {
     "widgetCount": 8,
     "noteCount": 4,
-    "summaryCount": 3,
+    "summaryCount": 4,
     "checklistItemCount": 11,
     "trainerQuestionCount": 20
   },
@@ -351,6 +351,14 @@
         "5. Redes de Flujo (Ford-Fulkerson / Edmonds-Karp)",
         "⚠️ Errores Prohibidos que Anulan el Ejercicio"
       ]
+    },
+    {
+      "id": "tda-summary-evaluacion-automatas",
+      "courseId": "tda",
+      "title": "Evaluación de Autómatas — Autoevaluación Resuelta e Interactiva",
+      "entityType": "ElaboratedSummary",
+      "provenance": "elaborated_summary",
+      "sourceFile": "src/content/docs/tda/evaluacion-automatas.mdx"
     }
   ]
 }

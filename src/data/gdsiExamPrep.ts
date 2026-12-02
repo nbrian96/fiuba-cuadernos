@@ -19,9 +19,13 @@ export interface CompiledMcqItem {
   id: string;
   number: number;
   promptHtml: string;
+  promptDiagramHtml?: string;
+  promptDiagramCaption?: string;
   options: CompiledMcqOption[];
   correctKey: McqOptionKey;
   justificationHtml: string;
+  solutionDiagramHtml?: string;
+  solutionDiagramCaption?: string;
 }
 
 export interface CompiledExamUnit {

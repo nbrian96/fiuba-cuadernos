@@ -23,6 +23,7 @@ export function InteractiveMcqDeck({
 }: InteractiveMcqDeckProps) {
   const [answers, setAnswers] = useState<McqStateMap>({});
   const [onlyPendingOrWrong, setOnlyPendingOrWrong] = useState(false);
+  const [revealAll, setRevealAll] = useState(false);
 
   useEffect(() => {
     const sync = () => {
@@ -88,6 +89,15 @@ export function InteractiveMcqDeck({
           <button
             type="button"
             className="filter-chip"
+            aria-pressed={revealAll}
+            onClick={() => setRevealAll((prev) => !prev)}
+            data-testid={`mcq-reveal-all-${unitId}`}
+          >
+            {revealAll ? "Ocultar respuestas" : "Mostrar respuestas"}
+          </button>
+          <button
+            type="button"
+            className="filter-chip"
             aria-pressed={onlyPendingOrWrong}
             onClick={() => setOnlyPendingOrWrong((prev) => !prev)}
           >
@@ -114,6 +124,7 @@ export function InteractiveMcqDeck({
             const selected = answers[q.id];
             const isAnswered = Boolean(selected);
             const isCorrect = selected === q.correctKey;
+            const showSolution = isAnswered || revealAll;
 
             return (
               <article key={q.id} className="mcq-card" data-testid={`mcq-card-${q.id}`}>
@@ -129,6 +140,10 @@ export function InteractiveMcqDeck({
                         ✕ Incorrecta · Correcta: {q.correctKey}
                       </span>
                     )
+                  ) : revealAll ? (
+                    <span className="recall-badge recall-badge--mastered">
+                      ✓ Respuesta: {q.correctKey}
+                    </span>
                   ) : (
                     <span className="recall-badge">Elegí una opción</span>
                   )}
@@ -139,10 +154,24 @@ export function InteractiveMcqDeck({
                   dangerouslySetInnerHTML={{ __html: q.promptHtml }}
                 />
 
+                {q.promptDiagramHtml ? (
+                  <figure className="mcq-diagram mcq-diagram--prompt">
+                    <div
+                      className="mcq-diagram-canvas"
+                      dangerouslySetInnerHTML={{ __html: q.promptDiagramHtml }}
+                    />
+                    {q.promptDiagramCaption ? (
+                      <figcaption
+                        dangerouslySetInnerHTML={{ __html: q.promptDiagramCaption }}
+                      />
+                    ) : null}
+                  </figure>
+                ) : null}
+
                 <div className="mcq-options" role="group" aria-label={`Opciones pregunta ${q.number}`}>
                   {q.options.map((opt) => {
                     const isSelected = selected === opt.key;
-                    const showAsCorrect = isAnswered && opt.key === q.correctKey;
+                    const showAsCorrect = showSolution && opt.key === q.correctKey;
                     const showAsWrong = isAnswered && isSelected && !isCorrect;
 
                     const optClass = [
@@ -172,22 +201,41 @@ export function InteractiveMcqDeck({
                   })}
                 </div>
 
-                {isAnswered ? (
+                {showSolution ? (
                   <div
                     className={`mcq-feedback ${
-                      isCorrect ? "mcq-feedback--correct" : "mcq-feedback--wrong"
+                      isAnswered
+                        ? isCorrect
+                          ? "mcq-feedback--correct"
+                          : "mcq-feedback--wrong"
+                        : "mcq-feedback--info"
                     }`}
                     data-testid={`mcq-feedback-${q.id}`}
                   >
                     <p className="mcq-feedback-title">
-                      {isCorrect
-                        ? `✓ Respuesta correcta (${q.correctKey})`
-                        : `✕ Elegiste ${selected} — La respuesta correcta es ${q.correctKey}`}
+                      {isAnswered
+                        ? isCorrect
+                          ? `✓ Respuesta correcta (${q.correctKey})`
+                          : `✕ Elegiste ${selected} — La respuesta correcta es ${q.correctKey}`
+                        : `✓ Respuesta correcta (${q.correctKey})`}
                     </p>
                     <div
                       className="mcq-feedback-body"
                       dangerouslySetInnerHTML={{ __html: q.justificationHtml }}
                     />
+                    {q.solutionDiagramHtml ? (
+                      <figure className="mcq-diagram mcq-diagram--solution">
+                        <div
+                          className="mcq-diagram-canvas"
+                          dangerouslySetInnerHTML={{ __html: q.solutionDiagramHtml }}
+                        />
+                        {q.solutionDiagramCaption ? (
+                          <figcaption
+                            dangerouslySetInnerHTML={{ __html: q.solutionDiagramCaption }}
+                          />
+                        ) : null}
+                      </figure>
+                    ) : null}
                   </div>
                 ) : null}
               </article>

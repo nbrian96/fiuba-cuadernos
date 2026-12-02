@@ -1766,6 +1766,12 @@
     border-left-color: var(--danger);
   }
 
+  .mcq-feedback--info {
+    background-color: var(--info-bg);
+    color: var(--info);
+    border-left-color: var(--info);
+  }
+
   .mcq-feedback-title {
     margin: 0;
     font-weight: 700;
@@ -1776,6 +1782,163 @@
     color: var(--text-primary);
     font-size: 0.9375rem;
     line-height: 1.55;
+  }
+
+  .mcq-diagram {
+    margin: var(--space-2) 0;
+    padding: var(--space-3);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+  }
+
+  .mcq-diagram--solution {
+    margin-top: var(--space-2);
+    background-color: var(--bg-surface);
+    border-color: var(--border-subtle);
+  }
+
+  .mcq-diagram-canvas {
+    display: flex;
+    justify-content: center;
+  }
+
+  .mcq-diagram figcaption {
+    margin-top: var(--space-2);
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .automaton-svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+    font-family: var(--font-sans);
+  }
+
+  .aut-node {
+    fill: var(--bg-surface);
+    stroke: var(--text-heading);
+    stroke-width: 2;
+  }
+
+  .aut-node--accept {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+
+  .aut-node--highlight {
+    fill: var(--success-bg);
+    stroke: var(--success);
+    stroke-width: 2.5;
+  }
+
+  .aut-node--reject {
+    fill: var(--danger-bg);
+    stroke: var(--danger);
+    stroke-width: 2;
+  }
+
+  .aut-node--muted {
+    fill: var(--bg-subtle);
+    stroke: var(--border-strong);
+    stroke-width: 1.5;
+    opacity: 0.78;
+  }
+
+  .aut-edge {
+    fill: none;
+    stroke: var(--text-muted);
+    stroke-width: 1.8;
+  }
+
+  .aut-edge--highlight {
+    fill: none;
+    stroke: var(--success);
+    stroke-width: 2.6;
+  }
+
+  .aut-edge--accent {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.4;
+  }
+
+  .aut-edge--reject {
+    fill: none;
+    stroke: var(--danger);
+    stroke-width: 2.2;
+    stroke-dasharray: 5 3;
+  }
+
+  .aut-edge--muted {
+    fill: none;
+    stroke: var(--border-strong);
+    stroke-width: 1.4;
+    opacity: 0.55;
+  }
+
+  .aut-label {
+    fill: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+  }
+
+  .aut-label--highlight {
+    fill: var(--success);
+    font-size: 13px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+  }
+
+  .aut-label--reject {
+    fill: var(--danger);
+    font-size: 13px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+  }
+
+  .aut-state-text {
+    fill: var(--text-heading);
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .aut-box {
+    fill: var(--bg-subtle);
+    stroke: var(--border-subtle);
+    stroke-width: 1.5;
+  }
+
+  .aut-box--highlight {
+    fill: var(--success-bg);
+    stroke: var(--success);
+    stroke-width: 2;
+  }
+
+  .aut-box--reject {
+    fill: var(--danger-bg);
+    stroke: var(--danger);
+    stroke-width: 2;
+  }
+
+  .aut-title {
+    fill: var(--text-heading);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .aut-sub {
+    fill: var(--text-muted);
+    font-size: 11.5px;
   }
 }
 

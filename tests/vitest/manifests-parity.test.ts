@@ -180,9 +180,9 @@ describe("Etapa 4 full TDA migration parity", () => {
     }
   });
 
-  it("contains all 5 expected docs in src/content/docs/tda/", () => {
+  it("contains all 6 expected docs in src/content/docs/tda/", () => {
     const docFiles = listMdxFiles("src/content/docs/tda");
-    expect(docFiles).toHaveLength(5);
+    expect(docFiles).toHaveLength(6);
     const docIds = new Set(
       docFiles.map((rel) => DocFrontmatterSchema.parse(parseMdxFrontmatter(rel)).docId),
     );
@@ -193,6 +193,7 @@ describe("Etapa 4 full TDA migration parity", () => {
         "problema-mochila-y-greedy",
         "automatas-y-lenguajes-formales",
         "computabilidad-y-pspace",
+        "evaluacion-automatas",
       ]),
     );
   });
