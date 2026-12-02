@@ -354,9 +354,13 @@ test.describe("Extensibilidad Multi-Materia (gdsi + redes + tda)", () => {
     await page.goto("/gdsi/parciales/", { waitUntil: "networkidle" });
     await expect(page.locator("main")).toContainText("ReciclaPlus");
     await expect(page.locator("main")).toContainText("ClubPlay");
+    await expect(page.locator("main")).toContainText("Comedor Universitario");
+    await expect(
+      page.locator('a[href*="/gdsi/materiales/gdsi-eval2-2026-11-30-pdf"]').first(),
+    ).toBeVisible();
 
     await page.goto("/gdsi/ejercicios/", { waitUntil: "networkidle" });
-    await expect(page.getByTestId("hud-visible-count")).toHaveText("33");
+    await expect(page.getByTestId("hud-visible-count")).toHaveText("37");
 
     await page.goto("/gdsi/docs/simulacro-parciales-evaluacion-1/", { waitUntil: "networkidle" });
     await expect(page.getByTestId("parcial-simulator-gdsi-eval1-2026-05-18-reciclaplus")).toBeVisible();

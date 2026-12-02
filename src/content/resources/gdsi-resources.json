@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "courseId": "gdsi",
+  "summary": {
+    "totalResources": 1,
+    "totalPhysicalFiles": 1,
+    "totalPdfs": 1,
+    "totalNonPdfs": 0,
+    "pagefindPrototypePdfCount": 1,
+    "preservedTp0FilesCount": 0
+  },
+  "resources": [
+    {
+      "resourceId": "gdsi-eval2-2026-11-30-pdf",
+      "courseId": "gdsi",
+      "title": "Evaluación II: Proyecto y Proceso (2C 2026 — 30/11/2026)",
+      "entityType": "OfficialExamPDF",
+      "provenance": "official_source",
+      "sourceFolder": "Parciales",
+      "unitSlugs": [
+        "u10-gestion-proyectos",
+        "u11-estimaciones-control",
+        "u12-gestion-flujo-kanban",
+        "u13-mejora-procesos-indicadores"
+      ],
+      "assessmentId": "gdsi-eval2-2026-11-30-comedor",
+      "files": [
+        {
+          "path": "materias/gdsi/Parciales/Evaluacion-II-2026-11-30.pdf",
+          "extension": ".pdf",
+          "isPdf": true
+        }
+      ],
+      "pdfMetadata": {
+        "pageCount": 1,
+        "textChars": 2500,
+        "emptyPages": 0,
+        "textLayerStatus": "extractable",
+        "inPagefindPrototype": true
+      }
+    }
+  ]
+}

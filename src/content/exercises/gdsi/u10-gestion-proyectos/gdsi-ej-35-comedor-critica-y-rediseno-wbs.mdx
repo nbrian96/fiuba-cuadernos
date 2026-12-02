@@ -1,0 +1,86 @@
+---
+id: "gdsi-ej-35"
+courseId: "gdsi"
+number: 35
+title: "Comedor Universitario (P2): Crítica y Rediseño de WBS por Entregables"
+unit: "u10-gestion-proyectos"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Evaluación II: Proyecto y Proceso (2C 2026 — 30/11/2026) · Caso Comedor, Pregunta 2 (30%)"
+isParcial: true
+examIds:
+  - "gdsi-eval2-2026-11-30-comedor"
+relatedResourceIds:
+  - "gdsi-eval2-2026-11-30-pdf"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="note" title="Contexto común — Caso Comedor de la Facultad">
+
+El comedor de la facultad quiere que los alumnos vean el menú de la semana, encarguen y paguen su vianda online, y la retiren mostrando un código QR. La nutricionista carga el menú cada semana, la cocina necesita saber cuántas porciones preparar de cada plato y la administración pidió un reporte semanal de viandas no retiradas. El sistema tiene que funcionar al inicio de clases de 2027, y el personal de la cocina nunca usó un sistema de este tipo.
+
+</AcademicBlock>
+
+<AcademicBlock kind="statement" title="Enunciado — Pregunta 2 (30%)">
+
+El proyecto todavía no empezó. El líder presentó esta WBS. ¿Qué opinás? Si la cambiarías, mostrá cómo quedaría: entregables principales y su desglose.
+
+1. **Base de datos:** modelo de datos; tablas de menú, pedidos y alumnos
+2. **Backend:** servicio de pedidos; servicio de menú; integración con la pasarela de pago
+3. **Frontend:** pantallas del alumno; pantallas de la cocina
+4. **Pruebas:** pruebas de integración; pruebas de aceptación
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="gdsi-ej-35">
+
+## Respuesta de parcial (resumida)
+
+### 1. Crítica a la WBS propuesta
+La WBS **sí debe cambiarse** por tres problemas centrales:
+1. **Agrupación por capas técnicas / fases en lugar de entregables de negocio:** dividir en *Base de datos*, *Backend*, *Frontend* y *Pruebas* impide entregar valor incremental de punta a punta, oculta el avance real y posterga la integración y validación hasta el final.
+2. **Incumple la regla del 100% (omite alcance clave del caso):** faltan entregables explícitos del enunciado:
+   - Generación y validación del **código QR de retiro**.
+   - Funcionalidad para la **nutricionista** (carga semanal del menú).
+   - **Reporte semanal de viandas no retiradas** para administración.
+   - **Capacitación / adopción del personal de cocina** (el caso aclara que nunca usó un sistema así) y **puesta en marcha** antes del inicio de clases 2027.
+3. **Aísla "Pruebas" como paquete separado:** las pruebas deben formar parte de la definición de terminado de cada entregable o de la aceptación integral previa al lanzamiento, no un silo desconectado.
+
+---
+
+### 2. Hipótesis explícitas
+- Se integra una pasarela de pago externa ya contratada por la facultad.
+- Los alumnos ya cuentan con credenciales institucionales (padrón/usuario) para autenticarse.
+
+---
+
+### 3. WBS rediseñada (orientada a entregables y en sustantivos)
+
+1. **Gestión de Menú Semanal**
+   - 1.1 Portal de carga y publicación semanal del menú (nutricionista).
+   - 1.2 Vista pública/autenticada del menú semanal para alumnos.
+2. **Encargo y Pago Online de Viandas**
+   - 2.1 Selección y reserva de vianda por día/plato (alumno).
+   - 2.2 Integración con pasarela de pago y confirmación de compra.
+   - 2.3 Generación de comprobante con código QR único por vianda.
+3. **Operación de Cocina y Retiro**
+   - 3.1 Listado/tablero diario de porciones a preparar por plato (cocina).
+   - 3.2 Lector y validación de código QR en mostrador para marcar vianda retirada.
+4. **Reportes de Administración**
+   - 4.1 Reporte semanal automático/exportable de viandas pagadas y no retiradas.
+5. **Implementación, Capacitación y Puesta en Marcha**
+   - 5.1 Pruebas integrales y aceptación con cocina, nutricionista y administración.
+   - 5.2 Guías rápidas y capacitación práctica para el personal de cocina.
+   - 5.3 Despliegue en producción y soporte de arranque (inicio de clases 2027).
+
+<AcademicBlock kind="trap" title="Claves de corrección en el parcial">
+
+- **Regla de oro de WBS:** redactar en **sustantivos** (entregables verificables), nunca como tareas/verbos ni como capas técnicas (*Backend/Frontend/BD*).
+- **Validar contra el enunciado (Regla del 100%):** releer el caso línea por línea para no dejar afuera ningún actor ni requisito (QR, nutricionista, reporte de administración, capacitación de cocina, fecha 2027).
+
+</AcademicBlock>
+
+</SolutionDrawer>

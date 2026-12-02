@@ -1,0 +1,68 @@
+---
+id: "gdsi-ej-37"
+courseId: "gdsi"
+number: 37
+title: "Comedor Universitario (P4): Pronóstico Empírico con Throughput y Límites de Confiabilidad"
+unit: "u11-estimaciones-control"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Evaluación II: Proyecto y Proceso (2C 2026 — 30/11/2026) · Caso Comedor, Pregunta 4 (15%)"
+isParcial: true
+examIds:
+  - "gdsi-eval2-2026-11-30-comedor"
+relatedResourceIds:
+  - "gdsi-eval2-2026-11-30-pdf"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="note" title="Contexto común — Caso Comedor de la Facultad">
+
+El comedor de la facultad quiere que los alumnos vean el menú de la semana, encarguen y paguen su vianda online, y la retiren mostrando un código QR. La nutricionista carga el menú cada semana, la cocina necesita saber cuántas porciones preparar de cada plato y la administración pidió un reporte semanal de viandas no retiradas. El sistema tiene que funcionar al inicio de clases de 2027, y el personal de la cocina nunca usó un sistema de este tipo.
+
+</AcademicBlock>
+
+<AcademicBlock kind="statement" title="Enunciado — Pregunta 4 (15%)">
+
+El encargado mira los 14 ítems de la columna *Pedidos* del tablero de la pregunta 3 y pregunta: *"¿Para cuándo los tengo todos?"*. En las últimas 8 semanas el equipo terminó entre 2 y 4 ítems por semana. ¿Qué le responderías y cómo llegaste a esa respuesta? ¿Qué tendría que pasar para que tu respuesta deje de ser confiable?
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="gdsi-ej-37">
+
+## Respuesta de parcial (resumida)
+
+### 1. Qué responderle y cómo se calcula
+No se debe dar una fecha única exacta, sino un **pronóstico en rango** usando el **Throughput histórico** (`2 a 4 ítems/semana`).
+
+**Hipótesis explícitas:**
+1. Los 14 ítems de `Pedidos` tienen una complejidad/tamaño promedio similar a los de las últimas 8 semanas.
+2. El equipo mantiene su capacidad actual y no ingresan urgencias que desplacen estos pedidos.
+3. **Impacto del WIP ya iniciado:** en el tablero de la pregunta 3 hay **16 ítems en curso** (`3 + 4 + 5 + 4`) antes de `Pedidos`.
+
+**Cálculo:**
+- **Si solo contamos los 14 ítems de `Pedidos`** (asumiendo que arrancan hoy o que se priorizan antes que el WIP actual):
+  - Escenario optimista (`4 ítems/sem`): `14 / 4 = 3,5 semanas` (**~4 semanas**).
+  - Escenario pesimista (`2 ítems/sem`): `14 / 2 = 7 semanas` (**7 semanas**).
+  - Respuesta base: **"Si no entra nada urgente delante, estarían todos listos en entre 4 y 7 semanas (lo más probable alrededor de 5 semanas), y lo iremos ajustando semana a semana."**
+- **Aclaración clave por el WIP actual del tablero:** si primero hay que terminar los **16 ítems ya en progreso** (`16 + 14 = 30 ítems`), el rango real pasa a ser de **8 a 15 semanas** (`30 / 4 = 7,5` a `30 / 2 = 15`). Conviene transparentar esto al encargado para que decida si prioriza estos 14 o deja terminar primero lo que ya está en curso.
+
+---
+
+### 2. Qué tendría que pasar para que la respuesta deje de ser confiable
+1. **Ingreso de nueva demanda con mayor prioridad:** *bugs* críticos o pedidos urgentes que se cuelen delante de los 14 ítems.
+2. **Cambio en el tamaño o complejidad de los ítems:** que varios de los 14 pedidos sean mucho más grandes, inciertos o complejos que el promedio histórico de las últimas 8 semanas.
+3. **Cambio en la capacidad del equipo:** licencias, vacaciones, rotación o reducción de horas de Lucas, Sofía o Ana.
+4. **Bloqueos o trabas externas:** por ejemplo, que el área de sistemas atrase el deploy semanal o haya demoras con terceros (pasarela de pago).
+5. **Descontrol del flujo (aumento del WIP):** si el equipo sigue acumulando trabajo en curso sin límites de WIP, el *throughput* caerá por *context switching* y la proyección histórica dejará de servir.
+
+<AcademicBlock kind="trap" title="Claves de corrección en el parcial">
+
+- **Nunca prometer una fecha única** (ej. *"en 4 semanas"* o usar solo el promedio `3`): usar el rango `2 a 4` muestra pensamiento probabilístico.
+- **Explicitar la hipótesis del WIP previo (16 ítems en curso)** suele ser el diferencial entre un aprobado justo y el puntaje completo de la pregunta.
+
+</AcademicBlock>
+
+</SolutionDrawer>

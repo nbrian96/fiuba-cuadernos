@@ -74,37 +74,37 @@
       "slug": "u10-gestion-proyectos",
       "name": "Gestión de Proyectos, Alcance y Stakeholders",
       "order": 10,
-      "exerciseCount": 0,
+      "exerciseCount": 1,
       "inCatalog": true
     },
     {
       "slug": "u11-estimaciones-control",
       "name": "Estimaciones, Seguimiento y Control",
       "order": 11,
-      "exerciseCount": 1,
+      "exerciseCount": 2,
       "inCatalog": true
     },
     {
       "slug": "u12-gestion-flujo-kanban",
       "name": "Gestión por Flujo y Kanban",
       "order": 12,
-      "exerciseCount": 1,
+      "exerciseCount": 2,
       "inCatalog": true
     },
     {
       "slug": "u13-mejora-procesos-indicadores",
       "name": "Mejora de Procesos II, Toyota Kata e Indicadores",
       "order": 13,
-      "exerciseCount": 0,
+      "exerciseCount": 1,
       "inCatalog": true
     }
   ],
   "stats": {
-    "physicalFiles": 0,
-    "pdfs": 0,
+    "physicalFiles": 1,
+    "pdfs": 1,
     "nonPdfs": 0,
-    "catalogExercises": 33,
-    "parcialExercises": 12,
+    "catalogExercises": 37,
+    "parcialExercises": 16,
     "advancedExercises": 0,
     "interactiveWidgets": 8,
     "elaboratedNotes": 9,

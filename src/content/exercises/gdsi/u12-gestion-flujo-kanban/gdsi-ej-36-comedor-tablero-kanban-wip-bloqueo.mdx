@@ -1,0 +1,84 @@
+---
+id: "gdsi-ej-36"
+courseId: "gdsi"
+number: 36
+title: "Comedor Universitario (P3): Diagnóstico y Rediseño de Tablero Kanban, WIP y Bloqueo"
+unit: "u12-gestion-flujo-kanban"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 4
+origin: "Evaluación II: Proyecto y Proceso (2C 2026 — 30/11/2026) · Caso Comedor, Pregunta 3 (45%)"
+isParcial: true
+examIds:
+  - "gdsi-eval2-2026-11-30-comedor"
+relatedResourceIds:
+  - "gdsi-eval2-2026-11-30-pdf"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="note" title="Contexto común — Caso Comedor de la Facultad">
+
+El comedor de la facultad quiere que los alumnos vean el menú de la semana, encarguen y paguen su vianda online, y la retiren mostrando un código QR. La nutricionista carga el menú cada semana, la cocina necesita saber cuántas porciones preparar de cada plato y la administración pidió un reporte semanal de viandas no retiradas. El sistema tiene que funcionar al inicio de clases de 2027, y el personal de la cocina nunca usó un sistema de este tipo.
+
+</AcademicBlock>
+
+<AcademicBlock kind="statement" title="Enunciado — Pregunta 3 (45%)">
+
+El sistema ya está en producción y lo mantiene un equipo de tres personas: Lucas y Sofía desarrollan y Ana prueba. Les llegan *bugs*, pedidos del comedor y mejoras. El pasaje a producción lo hace el área de sistemas de la facultad, una vez por semana. Esta es la cantidad de ítems que hay hoy en cada columna de su tablero kanban:
+
+| Pedidos | Lucas | Sofía | Testing | Esperando deploy | Hecho |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 14 | 3 | 4 | 5 | 4 | 31 |
+
+- **a.** ¿Qué te dice este tablero sobre cómo trabaja el equipo? Dibujá cómo lo armarías vos: columnas, límites de WIP donde corresponda (justificá dos de ellos) y 3 o 4 ítems de ejemplo. *(30%)*
+- **b.** Ya con tu tablero, Sofía termina de desarrollar un ítem, pero la columna siguiente está en su límite. En ese momento el encargado del comedor le pide que empiece un pedido nuevo. ¿Qué debería hacer Sofía? Justificá a partir del tablero. *(15%)*
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="gdsi-ej-36">
+
+## Respuesta de parcial (resumida)
+
+### Inciso a) Diagnóstico + Rediseño del Tablero (30%)
+
+**1. Qué dice el tablero sobre cómo trabaja el equipo:**
+- **Columnas por persona (`Lucas`, `Sofía`) en vez de por estado del flujo:** fomenta silos y trabajo individual (*push*), impidiendo ver el flujo real y colaborar en bloqueos.
+- **Sin límites de WIP ni sistema *Pull*:** hay **16 ítems en curso** (`3 + 4 + 5 + 4`) para solo 3 personas. Lucas (3) y Sofía (4) hacen *multitasking* excesivo, lo que dispara el *context switching* y alarga el *Cycle Time* (Ley de Little).
+- **Cuello de botella en `Testing`:** Ana tiene 5 ítems acumulados porque desarrollo empuja más rápido de lo que ella puede probar.
+- **Cola externa en `Esperando deploy`:** hay 4 ítems listos pero sin entregar valor esperando el pasaje semanal del área de sistemas.
+- **Demanda mezclada:** *bugs*, pedidos y mejoras se acumulan en `Pedidos` (14 ítems) sin diferenciación visual ni política de priorización.
+
+**2. Tablero Kanban rediseñado (con políticas y 4 ítems de ejemplo):**
+
+*(Hipótesis: se agregan etiquetas/colores por tipo de demanda `[Bug]`, `[Pedido]`, `[Mejora]` y un carril **Expedite** con `WIP = 1` solo para caídas críticas en producción).*
+
+| Pedidos (Backlog) | Listo para Dev `(WIP: 3)` | En Desarrollo `(WIP: 2)` | En Testing `(WIP: 2)` | Listo para Deploy *(lote semanal)* | Hecho |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `[Mejora] Exportar reporte semanal a CSV` | `[Pedido] Filtro vegetariano en menú` | `[Bug] Error al validar QR vencido en cocina` *(Lucas)* | `[Bug] Cobro duplicado al reintentar pago` *(Ana)* | `[Pedido] Alerta de stock mínimo en cocina` | *(31 ítems)* |
+| *(+ ítems priorizados)* | | *(1 espacio libre o ítem de Sofía)* | *(1 espacio libre)* | | |
+
+**3. Justificación de dos límites de WIP:**
+- **`En Desarrollo (WIP = 2)`:** hay 2 desarrolladores (Lucas y Sofía). Limitar a 1 ítem por persona elimina el cambio de contexto, acelera la terminación y evita seguir saturando a Ana.
+- **`En Testing (WIP = 2)`:** hay 1 sola tester (Ana). Un límite de 2 (1 ítem en prueba activa + 1 de buffer mínimo para no frenar por un bloqueo puntual) protege el cuello de botella y activa la señal *Pull* apenas se llena.
+
+---
+
+### Inciso b) Qué debe hacer Sofía y justificación (15%)
+
+**Acción:** Sofía **NO** debe empezar el pedido nuevo del encargado ni empujar su ítem terminado hacia `En Testing` (que está en su límite de WIP).
+
+**Justificación a partir del tablero:**
+1. **Respetar el sistema *Pull* y el límite de WIP (*"parar de empezar para empezar a terminar"*):** si Sofía toma un pedido nuevo o fuerza su tarjeta en `Testing`, aumenta el WIP total, sube el *Cycle Time* (Ley de Little: `CT = WIP / Throughput`) y agrava el cuello de botella en `Testing`.
+2. **Hacer *swarming* sobre el cuello de botella:** como `En Testing` está lleno y no puede avanzar su ítem, Sofía debe colaborar con Ana para destrabar `Testing` (ayudar a probar otros ítems, preparar datos/casos de prueba o corregir defectos devueltos) hasta liberar un lugar.
+3. **Canalizar el pedido nuevo por el flujo:** el pedido del encargado entra a la columna `Pedidos` para ser priorizado. Solo se atendería de inmediato si cumpliera la política explícita de urgencia crítica (carril *Expedite*) o mediante un **reemplazo explícito** pausando otro ítem en curso.
+
+<AcademicBlock kind="trap" title="Claves de corrección en el parcial">
+
+- **No confundir columnas con personas:** en Kanban las columnas representan **estados del proceso**, no nombres propios.
+- **En el inciso b), no alcanzar con decir "le dice que no":** hay que explicar **qué hace Sofía con su tiempo** (*swarming* con Ana en `Testing`) y **qué pasa con el pedido nuevo** (entra a `Pedidos`, o excepción controlada vía *Expedite* / reemplazo).
+
+</AcademicBlock>
+
+</SolutionDrawer>

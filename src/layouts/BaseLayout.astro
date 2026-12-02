@@ -4,6 +4,7 @@ import "katex/dist/katex.min.css";
 import "@/styles/global.css";
 import GlobalSearch from "@/components/platform/GlobalSearch";
 import ThemeToggle from "@/components/platform/ThemeToggle";
+import BackToTopButton from "@/components/platform/BackToTopButton";
 import { withBase } from "@/utils/paths";
 
 export interface BreadcrumbItem {
@@ -125,5 +126,7 @@ const allCourses = (await getCollection("courses"))
         <a href={withBase("/")}>Inicio de plataforma</a>
       </div>
     </footer>
+
+    <BackToTopButton client:load />
   </body>
 </html>

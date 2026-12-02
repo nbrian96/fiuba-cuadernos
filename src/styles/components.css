@@ -2306,6 +2306,68 @@
     align-items: center;
     gap: var(--space-2);
   }
+
+  /* Botón flotante para subir al inicio */
+  .back-to-top-btn {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: var(--z-header);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.875rem;
+    height: 2.875rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--btn-primary-bg);
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-fg);
+    cursor: pointer;
+    box-shadow: var(--shadow-panel);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(1rem) scale(0.85);
+    transition:
+      opacity 220ms ease,
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 220ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .back-to-top-btn.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+
+  .back-to-top-btn.is-visible:hover {
+    background-color: var(--btn-primary-hover);
+    border-color: var(--btn-primary-hover);
+    transform: translateY(-2px) scale(1.04);
+  }
+
+  .back-to-top-btn:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top-btn {
+      transition: none;
+      transform: none;
+    }
+
+    .back-to-top-btn.is-visible,
+    .back-to-top-btn.is-visible:hover {
+      transform: none;
+    }
+  }
 }
 
 @media (max-width: 900px) {
@@ -2346,6 +2408,11 @@
   .study-hub-metrics,
   .gdsi-risk-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .back-to-top-btn {
+    right: 0.75rem;
+    bottom: 0.75rem;
   }
 }
 
