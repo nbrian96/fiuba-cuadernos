@@ -13,6 +13,7 @@ export interface InteractiveMcqDeckProps {
   storageScope?: string;
   unitId: string;
   questions: CompiledMcqItem[];
+  compact?: boolean;
 }
 
 export function InteractiveMcqDeck({
@@ -20,6 +21,7 @@ export function InteractiveMcqDeck({
   storageScope,
   unitId,
   questions,
+  compact = false,
 }: InteractiveMcqDeckProps) {
   const [answers, setAnswers] = useState<McqStateMap>({});
   const [onlyPendingOrWrong, setOnlyPendingOrWrong] = useState(false);
@@ -75,44 +77,46 @@ export function InteractiveMcqDeck({
 
   return (
     <div className="mcq-deck" data-testid={`mcq-deck-${unitId}`}>
-      <div className="deck-toolbar">
-        <div className="deck-summary">
-          <strong>
-            Aciertos: {correctCount} / {questions.length}
-          </strong>
-          <span className="meta-pill">
-            Respondidas: {answeredCount} / {questions.length}
-          </span>
-        </div>
+      {!compact ? (
+        <div className="deck-toolbar">
+          <div className="deck-summary">
+            <strong>
+              Aciertos: {correctCount} / {questions.length}
+            </strong>
+            <span className="meta-pill">
+              Respondidas: {answeredCount} / {questions.length}
+            </span>
+          </div>
 
-        <div className="deck-toolbar-actions">
-          <button
-            type="button"
-            className="filter-chip"
-            aria-pressed={revealAll}
-            onClick={() => setRevealAll((prev) => !prev)}
-            data-testid={`mcq-reveal-all-${unitId}`}
-          >
-            {revealAll ? "Ocultar respuestas" : "Mostrar respuestas"}
-          </button>
-          <button
-            type="button"
-            className="filter-chip"
-            aria-pressed={onlyPendingOrWrong}
-            onClick={() => setOnlyPendingOrWrong((prev) => !prev)}
-          >
-            Solo falladas o sin responder
-          </button>
-          <button
-            type="button"
-            className="btn"
-            disabled={answeredCount === 0}
-            onClick={handleResetUnit}
-          >
-            Reiniciar unidad
-          </button>
+          <div className="deck-toolbar-actions">
+            <button
+              type="button"
+              className="filter-chip"
+              aria-pressed={revealAll}
+              onClick={() => setRevealAll((prev) => !prev)}
+              data-testid={`mcq-reveal-all-${unitId}`}
+            >
+              {revealAll ? "Ocultar respuestas" : "Mostrar respuestas"}
+            </button>
+            <button
+              type="button"
+              className="filter-chip"
+              aria-pressed={onlyPendingOrWrong}
+              onClick={() => setOnlyPendingOrWrong((prev) => !prev)}
+            >
+              Solo falladas o sin responder
+            </button>
+            <button
+              type="button"
+              className="btn"
+              disabled={answeredCount === 0}
+              onClick={handleResetUnit}
+            >
+              Reiniciar unidad
+            </button>
+          </div>
         </div>
-      </div>
+      ) : null}
 
       {visibleQuestions.length === 0 ? (
         <p className="deck-empty">
@@ -130,23 +134,34 @@ export function InteractiveMcqDeck({
               <article key={q.id} className="mcq-card" data-testid={`mcq-card-${q.id}`}>
                 <div className="mcq-card-header">
                   <span className="recall-code">Pregunta {q.number}</span>
-                  {isAnswered ? (
-                    isCorrect ? (
+                  <div className="deck-toolbar-actions">
+                    {isAnswered ? (
+                      isCorrect ? (
+                        <span className="recall-badge recall-badge--mastered">
+                          ✓ Correcta ({q.correctKey})
+                        </span>
+                      ) : (
+                        <span className="recall-badge recall-badge--wrong">
+                          ✕ Incorrecta · Correcta: {q.correctKey}
+                        </span>
+                      )
+                    ) : revealAll ? (
                       <span className="recall-badge recall-badge--mastered">
-                        ✓ Correcta ({q.correctKey})
+                        ✓ Respuesta: {q.correctKey}
                       </span>
                     ) : (
-                      <span className="recall-badge recall-badge--wrong">
-                        ✕ Incorrecta · Correcta: {q.correctKey}
-                      </span>
-                    )
-                  ) : revealAll ? (
-                    <span className="recall-badge recall-badge--mastered">
-                      ✓ Respuesta: {q.correctKey}
-                    </span>
-                  ) : (
-                    <span className="recall-badge">Elegí una opción</span>
-                  )}
+                      <span className="recall-badge">Elegí una opción</span>
+                    )}
+                    {compact && isAnswered ? (
+                      <button
+                        type="button"
+                        className="btn"
+                        onClick={handleResetUnit}
+                      >
+                        Reiniciar
+                      </button>
+                    ) : null}
+                  </div>
                 </div>
 
                 <p

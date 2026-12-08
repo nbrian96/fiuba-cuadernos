@@ -30,15 +30,25 @@ relatedResourceIds:
   - redes-presentacion-12
 ---
 import AcademicBlock from "../../../components/platform/AcademicBlock";
+import InteractiveMcqDeck from "@/components/platform/InteractiveMcqDeck";
+import { getCompiledRedesPrimerParcialUnit } from "@/data/redesPrimerParcialMcq";
+
+export const u1Mcq = getCompiledRedesPrimerParcialUnit("u1");
+export const u2Mcq = getCompiledRedesPrimerParcialUnit("u2");
+export const u3Mcq = getCompiledRedesPrimerParcialUnit("u3");
+export const u4Mcq = getCompiledRedesPrimerParcialUnit("u4");
+export const u5Mcq = getCompiledRedesPrimerParcialUnit("u5");
+export const u6Mcq = getCompiledRedesPrimerParcialUnit("u6");
+export const u7Mcq = getCompiledRedesPrimerParcialUnit("u7");
 
 > **Universidad de Buenos Aires — Facultad de Ingeniería (FIUBA)**  
 > **Asignatura:** Redes (`TA048`) · **Cátedra:** Volpi · Giorgi · Llasat  
-> **Modalidad:** Repaso veloz y *Active Recall* para el **Primer Parcial (Clases 01 a 12)** — incluye fichas ultracompactas, alertas de trampa, preguntas de desarrollo y **35 preguntas Multiple Choice** con clave y justificación ocultable.
+> **Modalidad:** Repaso veloz y *Active Recall* para el **Primer Parcial (Clases 01 a 12)** — incluye fichas ultracompactas, alertas de trampa, preguntas de desarrollo y **35 preguntas Multiple Choice interactivas** con corrección inmediata y justificación.
 
 <AcademicBlock kind="note" title="Cómo usar este resumen">
   1. Leé primero la **Idea central** y la **tabla ultracompacta** de cada unidad (no más de 5 minutos por bloque).
   2. Respondé en voz alta o en borrador las **Preguntas para explicar sin memorizar** antes de desplegar `Ver respuesta`.
-  3. Resolvé los **5 Multiple Choice rápidos** de la unidad y controlá tus errores recién al finalizar el bloque (o consultá la **Tabla Maestra de Claves** al final del documento).
+  3. Resolvé los **5 Multiple Choice interactivos** de cada unidad: al elegir una opción vas a ver de inmediato si es correcta o incorrecta junto con su justificación, y tu progreso queda guardado en este navegador.
   4. Si fallás un concepto de fondo o una deducción, volvé a la sección correspondiente del **Apunte Teórico Completo**.
 </AcademicBlock>
 
@@ -102,46 +112,13 @@ import AcademicBlock from "../../../components/platform/AcademicBlock";
 
 ### Multiple Choice rápidos — Unidad 1 (Preguntas 1 a 5)
 
-**1.** Si una señal analógica tiene una frecuencia máxima de $5\text{ kHz}$ y se muestrea a $8\text{ kHz}$, ¿qué ocurre?
-- A) Se duplica la relación señal a ruido sin distorsión.
-- B) Se produce *aliasing* irreversible por incumplir $F_M \ge 2 F_S$.
-- C) Se corrige automáticamente mediante A-Law.
-- D) El canal pasa de modo TDM a FDM.
-
-**2.** En una trama PDH estándar europeo/argentino **E1**, los *timeslots* TS0 y TS16 se reservan respectivamente para:
-- A) Datos de usuario y control de flujo TCP.
-- B) Alineación de trama (FAS) y señalización (CAS/CCS).
-- C) Banda de guarda y portadora piloto DMT.
-- D) Paridad Hamming y checksum CRC-32.
-
-**3.** La tasa binaria exacta de una trama SDH **STM-1** (equivalente a SONET OC-3) es:
-- A) $2{,}048\text{ Mbps}$
-- B) $51{,}84\text{ Mbps}$
-- C) $155{,}52\text{ Mbps}$
-- D) $622{,}08\text{ Mbps}$
-
-**4.** Para proteger una palabra de $M = 4$ bits de datos con Código Hamming corrigiendo 1 bit erróneo, ¿cuántos bits de paridad $K$ son necesarios y en qué posiciones se ubican?
-- A) $K = 2$, posiciones 1 y 2.
-- B) $K = 3$, posiciones 1, 2 y 4.
-- C) $K = 3$, posiciones 5, 6 y 7.
-- D) $K = 4$, posiciones pares.
-
-**5.** En una red de acceso **HFC**, ¿qué equipo ubicado en el *Headend* gestiona los cablemódems bajo el estándar DOCSIS?
-- A) DSLAM
-- B) Splitter pasivo
-- C) CMTS
-- D) LSR MPLS
-
-<details>
-<summary>Ver claves y justificaciones — Unidad 1 (1 a 5)</summary>
-
-1. **B** — Nyquist exige $F_M \ge 2 \times 5\text{ kHz} = 10\text{ kHz}$; muestrear a $8\text{ kHz}$ genera solapamiento espectral (*aliasing*).
-2. **B** — En E1 (32 ranuras), TS0 transporta sincronismo/alineación de trama (FAS) y TS16 la señalización (CAS/CCS), dejando 30 canales útiles.
-3. **C** — $\text{STM-1} = 9\text{ filas} \times 270\text{ columnas} \times 8\text{ bits} \times 8000\text{ tramas/s} = 155{,}52\text{ Mbps}$.
-4. **B** — $2^3 = 8 \ge 4 + 3 + 1 = 8$, y las paridades ocupan siempre las posiciones potencias de 2 ($1, 2, 4$).
-5. **C** — El CMTS (*Cable Modem Termination System*) concentra los abonados coaxiales DOCSIS desde el *Headend*.
-
-</details>
+<InteractiveMcqDeck
+  client:load
+  courseId="redes"
+  storageScope="primer-parcial"
+  unitId="u1"
+  questions={u1Mcq}
+/>
 
 ---
 
@@ -218,46 +195,13 @@ import AcademicBlock from "../../../components/platform/AcademicBlock";
 
 ### Multiple Choice rápidos — Unidad 2 (Preguntas 6 a 10)
 
-**6.** Según ANSI/TIA-568, la longitud máxima de un canal de cobre horizontal de $100\text{ m}$ se compone de:
-- A) $80\text{ m}$ de enlace permanente + $20\text{ m}$ de *patch cords*.
-- B) $90\text{ m}$ de enlace permanente (cable sólido) + $10\text{ m}$ de *patch cords* flexibles.
-- C) $100\text{ m}$ de enlace permanente + hasta $15\text{ m}$ de *patch cords*.
-- D) $55\text{ m}$ en Cat 6A y $100\text{ m}$ en Cat 8.
-
-**7.** Un Access Point Wi-Fi 6E corporativo requiere $45\text{ W}$ efectivos en el dispositivo alimentado (PD). ¿Qué estándar PoE mínimo debe soportar el switch (PSE)?
-- A) IEEE 802.3af (PoE)
-- B) IEEE 802.3at (PoE+)
-- C) IEEE 802.3bt Tipo 3 (PoE++ 4 pares: $60\text{ W}$ PSE / $51\text{ W}$ PD)
-- D) Ninguno; PoE no supera los $30\text{ W}$.
-
-**8.** En fibra óptica, ¿qué ocurre al conectar un *patch cord* LC/UPC (azul) en un adaptador acoplado a una fibra LC/APC (verde)?
-- A) Funciona normalmente con $1\text{ dB}$ extra de atenuación.
-- B) Mejora la pérdida de retorno a $-65\text{ dB}$.
-- C) Genera pérdidas superiores a $30\text{ dB}$ y daño físico en las férulas por el desajuste de $8^\circ$.
-- D) El transceptor negocia automáticamente el ángulo vía PAM4.
-
-**9.** ¿Qué combinación tecnológica habilita enlaces de 400G/800G sobre distancias cortas de datacenter usando 2 bits por símbolo?
-- A) OM1 + LED + NRZ
-- B) OM5 (WBMMF) + SWDM4 ($850\text{–}940\text{ nm}$) + modulación PAM4 ($50\text{ GBaud} = 100\text{G/lane}$)
-- C) Cat 6 + CSMA/CD + DMT
-- D) PFCS + Digital Electricity + HDLC
-
-**10.** ¿Qué tecnología permite llevar energía eléctrica segura sobre cableado de telecomunicaciones hasta $4{,}5\text{ km}$ cortando la emisión en milisegundos ante una falla?
-- A) PoE 802.3at
-- B) Digital Electricity (Clase 4)
-- C) Cruce *spline* Cat 6A
-- D) Fibra oscura OS2
-
-<details>
-<summary>Ver claves y justificaciones — Unidad 2 (6 a 10)</summary>
-
-6. **B** — El límite de $100\text{ m}$ se reparte estrictamente en $90\text{ m}$ de cable sólido permanente más hasta $10\text{ m}$ de *patch cords*.
-7. **C** — 802.3at solo entrega $25{,}5\text{ W}$ al PD; se necesita 802.3bt Tipo 3 ($51\text{ W}$ garantizados en PD).
-8. **C** — UPC ($0^\circ$) y APC ($8^\circ$) son físicamente incompatibles; la brecha de aire provoca $>30\text{ dB}$ de pérdida y daño mecánico.
-9. **B** — OM5 con SWDM4 (4 longitudes de onda) y PAM4 (2 bits/símbolo) alcanza $100\text{ Gbps}$ por carril a $50\text{ GBaud}$.
-10. **B** — Digital Electricity (Clase 4) transmite paquetes/pulsos monitoreados de energía seguros hasta $4{,}5\text{ km}$.
-
-</details>
+<InteractiveMcqDeck
+  client:load
+  courseId="redes"
+  storageScope="primer-parcial"
+  unitId="u2"
+  questions={u2Mcq}
+/>
 
 ---
 
@@ -319,46 +263,13 @@ import AcademicBlock from "../../../components/platform/AcademicBlock";
 
 ### Multiple Choice rápidos — Unidad 3 (Preguntas 11 a 15)
 
-**11.** ¿Cuál es el tamaño máximo estándar de una trama Ethernet IEEE 802.3 cuando incluye una etiqueta VLAN IEEE 802.1Q?
-- A) 1500 bytes
-- B) 1518 bytes
-- C) 1522 bytes
-- D) 8000 bytes
-
-**12.** Al recibir una trama por el puerto 4 con MAC origen `AA:BB` y MAC destino desconocida `CC:DD`, ¿qué acciones realiza un switch L2?
-- A) Aprende `CC:DD` en el puerto 4 y descarta la trama.
-- B) Aprende `AA:BB` en el puerto 4 y hace *flooding* por los demás puertos de la misma VLAN.
-- C) Consulta su tabla BGP y decrementa el TTL.
-- D) Envía un mensaje ICMP *Destination Unreachable*.
-
-**13.** ¿Cuántas VLANs utilizables permite el campo VLAN ID de 12 bits del estándar IEEE 802.1Q y qué se necesita para comunicarlas entre sí?
-- A) 256 VLANs; basta un hub en Capa 1.
-- B) 4094 VLANs; se requiere obligatoriamente un dispositivo de Capa 3 (router o switch L3).
-- C) 4096 VLANs; basta configurar STP en el Root Bridge.
-- D) 1024 VLANs; se requiere PPP con CHAP.
-
-**14.** ¿Qué protocolo WAN legacy eliminó la corrección de errores salto a salto de X.25 y conmuta tramas variables usando identificadores locales DLCI y bits FECN/BECN?
-- A) HDLC
-- B) ATM
-- C) Frame Relay
-- D) SONET
-
-**15.** En una red MPLS, ¿qué operación sobre la etiqueta de 32 bits ejecutan los routers de núcleo **LSR (P)** al consultar la tabla LFIB?
-- A) *Push* y *Pop* exclusivamente.
-- B) *Swap* (intercambio de etiqueta entrante por saliente).
-- C) Desencapsulado hasta Capa 4 para verificar puertos TCP.
-- D) Fragmentación en celdas de 53 bytes.
-
-<details>
-<summary>Ver claves y justificaciones — Unidad 3 (11 a 15)</summary>
-
-11. **C** — La trama estándar máxima de $1518\text{ B}$ crece $4\text{ B}$ al insertar el tag 802.1Q (`0x8100` + TCI) = $1522\text{ B}$.
-12. **B** — El aprendizaje en tabla CAM siempre usa la **MAC origen**; al desconocer el destino, inunda (*flooding*) los demás puertos de esa VLAN.
-13. **B** — $2^{12} = 4096$ menos los valores reservados 0 y 4095 = $4094$ VLANs; el ruteo inter-VLAN requiere Capa 3.
-14. **C** — Frame Relay conmuta por DLCI, usa tramas de hasta $\sim 8000\text{ B}$ y notifica congestión con FECN/BECN.
-15. **B** — Los bordes LER/PE ejecutan *Push* (ingreso) y *Pop* (egreso); los núcleos LSR/P solo hacen *Swap* consultando la LFIB.
-
-</details>
+<InteractiveMcqDeck
+  client:load
+  courseId="redes"
+  storageScope="primer-parcial"
+  unitId="u3"
+  questions={u3Mcq}
+/>
 
 ---
 
@@ -426,46 +337,13 @@ import AcademicBlock from "../../../components/platform/AcademicBlock";
 
 ### Multiple Choice rápidos — Unidad 4 (Preguntas 16 a 20)
 
-**16.** En una arquitectura SDN, la comunicación entre el Controlador centralizado y los switches del plano de datos se realiza a través de la interfaz:
-- A) Northbound vía SNMP exclusivamente.
-- B) Southbound mediante protocolos como OpenFlow, NETCONF o P4.
-- C) Cámara Cero mediante DOCSIS.
-- D) ARP sobre Ethernet 802.1Q.
-
-**17.** ¿Cuál es el tiempo máximo de indisponibilidad anual permitido por un nivel de resiliencia de "cinco nueves" ($99{,}999\%$)?
-- A) $28{,}8\text{ horas}$
-- B) $1{,}6\text{ horas}$
-- C) $5{,}26\text{ minutos}$
-- D) $52{,}6\text{ segundos}$
-
-**18.** ¿Qué característica distingue específicamente a un Centro de Datos **Tier III** según el Uptime Institute?
-- A) Disponibilidad del $99{,}671\%$ sin redundancia de generadores.
-- B) Capacidad de **Mantenimiento Simultáneo** ($99{,}982\%$, $1{,}6\text{ h/año}$, $N+1$ y $\ge 72\text{ h}$ de combustible).
-- C) Dos distribuidoras eléctricas públicas independientes obligatorias en AMBA.
-- D) Uso obligatorio de topología bus coaxial.
-
-**19.** En una topología **Spine & Leaf (Clos)** de un datacenter, el tráfico entre dos servidores alojados en distintos racks atraviesa:
-- A) Un número variable de saltos determinado por Spanning Tree.
-- B) Exactamente 2 saltos de red (Leaf origen → Spine → Leaf destino) balanceados en L3 con ECMP.
-- C) Directamente un cable horizontal entre Leaf 1 y Leaf 2.
-- D) Un túnel X.25 hasta el núcleo WAN.
-
-**20.** En la infraestructura de un clúster de IA, la red **Back-End** GPU-a-GPU se caracteriza por emplear:
-- A) ADSL y Frame Relay para minimizar costos.
-- B) InfiniBand o RoCEv2 (IBTA Annex A17) con RDMA y comportamiento *lossless*.
-- C) STP 802.1D y tráfico estrictamente Norte-Sur.
-- D) Celdas ATM UBR con *cell tax* del 10 %.
-
-<details>
-<summary>Ver claves y justificaciones — Unidad 4 (16 a 20)</summary>
-
-16. **B** — Southbound (OpenFlow, NETCONF, P4) programa el plano de datos; Northbound (REST/JSON) expone APIs a las aplicaciones.
-17. **C** — $0{,}001\% \times 525{,}600\text{ min/año} \approx 5{,}26\text{ minutos/año}$.
-18. **B** — Tier III garantiza mantenimiento concurrente sin interrupción de cargas ($99{,}982\%$, $1{,}6\text{ h/año}$, autonomía $\ge 72\text{ h}$).
-19. **B** — La malla bipartita Clos asegura exactamente 2 saltos deterministas y todos los enlaces activos vía ECMP L3.
-20. **B** — El Back-End de IA requiere RDMA y red *lossless* con InfiniBand o RoCEv2 (IBTA Annex A17).
-
-</details>
+<InteractiveMcqDeck
+  client:load
+  courseId="redes"
+  storageScope="primer-parcial"
+  unitId="u4"
+  questions={u4Mcq}
+/>
 
 ---
 
@@ -529,46 +407,13 @@ import AcademicBlock from "../../../components/platform/AcademicBlock";
 
 ### Multiple Choice rápidos — Unidad 5 (Preguntas 21 a 25)
 
-**21.** En una cabecera IPv4, ¿qué valores del campo `Protocol` identifican respectivamente a ICMP, TCP y UDP?
-- A) 80, 443 y 53
-- B) 1, 6 y 17
-- C) 4, 6 y 8
-- D) `0x0800`, `0x0806` y `0x86DD`
-
-**22.** ¿Cuál de las siguientes afirmaciones sobre **IPv6** es verdadera?
-- A) Utiliza direcciones de 64 bits y mantiene el Broadcast local.
-- B) Tiene cabecera fija de 40 bytes, elimina el Checksum de cabecera y prohíbe la fragmentación en routers intermedios.
-- C) Recalcula el Header Checksum en cada salto al decrementar el Hop Limit.
-- D) Solo puede transportarse sobre ATM AAL5.
-
-**23.** Al encapsular paquetes IP sobre una red WAN **ATM (AAL5)**, el fenómeno conocido como *ATM cell tax* introduce un overhead aproximado del:
-- A) Menor al 1 %
-- B) Menor al 3 %
-- C) Alrededor del 10 %
-- D) Exactamente 50 %
-
-**24.** Si una organización contrata **Fibra Oscura (*Dark Fiber*)** a un operador, ¿cuál es una desventaja operativa clave respecto a un servicio gestionado?
-- A) No puede superar los $64\text{ kbps}$.
-- B) El operador no provee monitoreo físico/óptico activo del enlace del cliente.
-- C) Impide utilizar direcciones IPv6.
-- D) Obliga a emplear cabeceras HDLC propietarias.
-
-**25.** ¿Qué diferencia esencial separa al **Tránsito IP** del **Peering gratuito (*settlement-free*)**?
-- A) El Peering entrega la tabla global completa de Internet con SLA pago.
-- B) El Tránsito IP es pago, entrega la tabla global de Internet con SLA; el Peering intercambia solo prefijos propios/clientes bajo simetría ($\le 2:1$).
-- C) El Peering solo funciona dentro de un mismo AS mediante iBGP.
-- D) El Tránsito IP no requiere BGP ni direcciones IP públicas.
-
-<details>
-<summary>Ver claves y justificaciones — Unidad 5 (21 a 25)</summary>
-
-21. **B** — En IPv4: `1` = ICMP, `6` = TCP, `17` = UDP.
-22. **B** — IPv6 fija su cabecera en 40 B, quita el Checksum de cabecera y usa PMTUD en origen en vez de fragmentación intermedia.
-23. **C** — La segmentación en celdas de 53 B (48 B útiles) más relleno AAL5 consume ~10 % de overhead (*cell tax*), frente a menos del 3 % en POS/SDH.
-24. **B** — Al alquilar solo el hilo pasivo sin electrónica del carrier, el cliente asume toda la iluminación y el monitoreo óptico.
-25. **B** — Tránsito = pago + tabla global + SLA; Peering *settlement-free* = intercambio mutuo de prefijos propios/clientes con simetría $\le 2:1$.
-
-</details>
+<InteractiveMcqDeck
+  client:load
+  courseId="redes"
+  storageScope="primer-parcial"
+  unitId="u5"
+  questions={u5Mcq}
+/>
 
 ---
 
@@ -629,46 +474,13 @@ import AcademicBlock from "../../../components/platform/AcademicBlock";
 
 ### Multiple Choice rápidos — Unidad 6 (Preguntas 26 a 30)
 
-**26.** ¿Cuál es el tamaño fijo de la cabecera de un datagrama **UDP**?
-- A) 4 bytes
-- B) 8 bytes
-- C) 20 bytes
-- D) 40 bytes
-
-**27.** ¿Cuál de los siguientes algoritmos de control de congestión TCP evita esperar a que se llenen las colas hasta provocar pérdidas, estimando directamente el ancho de banda del cuello de botella y el RTT mínimo?
-- A) Tahoe
-- B) Reno
-- C) BBR
-- D) CHAP
-
-**28.** ¿Qué secuencia de mensajes corresponde al proceso completo de obtención de dirección IP dinámica mediante **DHCP**?
-- A) `SYN` → `SYN-ACK` → `ACK`
-- B) **DORA**: *Discover → Offer → Request → Acknowledge*
-- C) *Push → Swap → Pop*
-- D) `FIN` → `ACK` → `FIN` → `ACK`
-
-**29.** La conversión de codificación de caracteres (EBCDIC/UTF-8), la notación ASN.1, la compresión *lossless/lossy* y el cifrado TLS corresponden en el modelo OSI a la:
-- A) Capa 4 (Transporte)
-- B) Capa 5 (Sesión)
-- C) Capa 6 (Presentación)
-- D) Capa 7 (Aplicación)
-
-**30.** ¿Cómo permite **QUIC (RFC 9000)** que una videollamada o descarga continúe sin cortarse cuando un smartphone cambia de Wi-Fi a 5G?
-- A) Renegociando un nuevo 3-Way Handshake TCP en cada router.
-- B) Identificando la sesión mediante un **Connection ID** lógico independiente de la IP y el puerto.
-- C) Desactivando el cifrado TLS 1.3 durante el traspaso.
-- D) Usando direcciones MAC fijas de extremo a extremo.
-
-<details>
-<summary>Ver claves y justificaciones — Unidad 6 (26 a 30)</summary>
-
-26. **B** — La cabecera UDP mide exactamente 8 bytes fijos (Puerto Origen, Puerto Destino, Longitud y Checksum).
-27. **C** — BBR (*Bottleneck Bandwidth and Round-trip propagation time*) modela el enlace activamente sin depender de la pérdida de paquetes como señal principal.
-28. **B** — DHCP opera sobre UDP (puertos 67/68) con el ciclo de 4 pasos **DORA**.
-29. **C** — Traducción/sintaxis, compresión y cifrado son las tres funciones clásicas de la Capa 6 (Presentación).
-30. **B** — El *Connection ID* desacopla la sesión de la tupla IP/puerto, habilitando migración de conexión transparente.
-
-</details>
+<InteractiveMcqDeck
+  client:load
+  courseId="redes"
+  storageScope="primer-parcial"
+  unitId="u6"
+  questions={u6Mcq}
+/>
 
 ---
 
@@ -727,46 +539,13 @@ import AcademicBlock from "../../../components/platform/AcademicBlock";
 
 ### Multiple Choice rápidos — Unidad 7 (Preguntas 31 a 35)
 
-**31.** Una sede posee $N_{\text{total}} = 60$ usuarios y factor de concurrencia $C = 40\%$. ¿Cuál es el tráfico agregado únicamente de los usuarios si aplicamos los perfiles completos FIUBA ($0{,}4$ IT + $1{,}5$ Internet + $1{,}0$ Tiempo Real)?
-- A) $24{,}0\text{ Mbps}$
-- B) $69{,}6\text{ Mbps}$
-- C) $174{,}0\text{ Mbps}$
-- D) $100{,}8\text{ Mbps}$
-
-**32.** Si el tráfico base de una red agroindustrial resulta $BW_{\text{base}} = 160{,}0\text{ Mbps}$ y se exige un margen de seguridad y crecimiento del $+35\%$, el ancho de banda final requerido es:
-- A) $195{,}0\text{ Mbps}$
-- B) $216{,}0\text{ Mbps}$
-- C) $224{,}0\text{ Mbps}$
-- D) $240{,}0\text{ Mbps}$
-
-**33.** En el dimensionamiento de la **Sucursal Bancaria** ($BW_{\text{base}} = 72{,}6\text{ Mbps}$, margen $+50\%$), ¿cuál es el ancho de banda final y por qué se exige doble enlace disjunto?
-- A) $108{,}9\text{ Mbps}$; para garantizar continuidad operativa ante cortes de fibra o fallas del carrier primario.
-- B) $122{,}6\text{ Mbps}$; para reducir el costo de licencias SNMP.
-- C) $94{,}38\text{ Mbps}$; para habilitar broadcast entre sucursales.
-- D) $145{,}2\text{ Mbps}$; para eliminar el uso de VLANs.
-
-**34.** En una red corporativa convergente con tráfico SCADA (OT), VoIP, ERP (IT) e Internet, ¿qué prioridad QoS corresponde asignar al tráfico de navegación Web / SaaS general?
-- A) Prioridad estricta superior a VoIP.
-- B) *Best Effort* (idealmente con *Internet Breakout* local en las sucursales).
-- C) Exclusivamente sobre canales E1 TDM.
-- D) Sin segmentación junto a la VLAN de PLCs industriales.
-
-**35.** En el **Campus Hospitalario** ($N_{\text{total}} = 120$, $C = 30\%$, $BW_{\text{base}} = 133{,}6\text{ Mbps}$, margen $+40\%$), el requerimiento final es $187{,}04\text{ Mbps}$. ¿Cuál es la recomendación de ingeniería más adecuada?
-- A) Contratar un enlace asimétrico ADSL de $100\text{ Mbps}$ compartidos.
-- B) Contratar un enlace dedicado simétrico sobre fibra de $200\text{ a }250\text{ Mbps}$ con respaldo redundante, VLAN clínica aislada y QoS.
-- C) Contratar un enlace de $150\text{ Mbps}$ porque $133{,}6 < 150$.
-- D) Eliminar el margen del $40\%$ para ahorrar costos en telemetría crítica.
-
-<details>
-<summary>Ver claves y justificaciones — Unidad 7 (31 a 35)</summary>
-
-31. **B** — $N_c = 60 \times 0{,}40 = 24$; consumo unitario $= 0{,}4 + 1{,}5 + 1{,}0 = 2{,}9\text{ Mbps}$; $24 \times 2{,}9 = 69{,}6\text{ Mbps}$.
-32. **B** — $160{,}0 \times 1{,}35 = 216{,}0\text{ Mbps}$.
-33. **A** — $72{,}6 \times 1{,}50 = 108{,}9\text{ Mbps}$; en entidades financieras la alta disponibilidad exige redundancia por carrier y ruta física disjunta.
-34. **B** — Internet general se clasifica como *Best Effort* para que nunca degrade VoIP, ERP ni SCADA; el breakout local evita congestionar la WAN central.
-35. **B** — Siempre se contrata el circuito simétrico comercial superior al $BW_{\text{final}}$ ($187{,}04\text{ Mbps} \implies 200\text{–}250\text{ Mbps}$) con redundancia y aislamiento clínico.
-
-</details>
+<InteractiveMcqDeck
+  client:load
+  courseId="redes"
+  storageScope="primer-parcial"
+  unitId="u7"
+  questions={u7Mcq}
+/>
 
 ---
 

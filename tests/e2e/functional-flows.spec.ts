@@ -265,4 +265,54 @@ test.describe("Etapa 5 — Flujos funcionales críticos y migración de localSto
       "Límite de pasos alcanzado",
     );
   });
+
+  test("permite responder Multiple Choice en Resumen de Redes y Ejercicios GDSI con feedback inmediato", async ({
+    page,
+  }) => {
+    await page.goto("/redes/docs/resumen-activo-primer-parcial/", {
+      waitUntil: "networkidle",
+    });
+
+    const deckU1 = page.getByTestId("mcq-deck-u1");
+    await expect(deckU1).toBeVisible();
+
+    // Seleccionar opción incorrecta (A) en pregunta 1
+    await page.getByTestId("mcq-opt-redes-p1-q01-A").click();
+    await expect(page.getByTestId("mcq-card-redes-p1-q01")).toContainText(
+      "Incorrecta · Correcta: B",
+    );
+    await expect(page.getByTestId("mcq-feedback-redes-p1-q01")).toBeVisible();
+
+    // Corregir a opción correcta (B)
+    await page.getByTestId("mcq-opt-redes-p1-q01-B").click();
+    await expect(page.getByTestId("mcq-card-redes-p1-q01")).toContainText(
+      "Correcta (B)",
+    );
+    await expect(deckU1).toContainText("Aciertos: 1 / 5");
+
+    // Verificar persistencia tras recarga
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(page.getByTestId("mcq-card-redes-p1-q01")).toContainText(
+      "Correcta (B)",
+    );
+    await expect(page.getByTestId("mcq-deck-u1")).toContainText("Aciertos: 1 / 5");
+
+    // Verificar ejercicio individual MCQ en GDSI (modo compacto)
+    await page.goto("/gdsi/ejercicios/gdsi-ej-01/", {
+      waitUntil: "networkidle",
+    });
+    const ejDeck = page.getByTestId("mcq-deck-gdsi-ej-01");
+    await expect(ejDeck).toBeVisible();
+
+    await page.getByTestId("mcq-opt-gdsi-ej-01-q1-A").click();
+    await expect(page.getByTestId("mcq-card-gdsi-ej-01-q1")).toContainText(
+      "Incorrecta · Correcta: B",
+    );
+
+    await page.getByTestId("mcq-opt-gdsi-ej-01-q1-B").click();
+    await expect(page.getByTestId("mcq-card-gdsi-ej-01-q1")).toContainText(
+      "Correcta (B)",
+    );
+    await expect(page.getByTestId("mcq-feedback-gdsi-ej-01-q1")).toBeVisible();
+  });
 });

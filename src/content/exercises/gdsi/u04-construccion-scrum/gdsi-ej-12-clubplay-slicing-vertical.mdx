@@ -14,7 +14,11 @@ examIds:
   - "gdsi-eval1-2026-10-26-clubplay"
 ---
 import AcademicBlock from "@/components/platform/AcademicBlock";
+import InteractiveMcqDeck from "@/components/platform/InteractiveMcqDeck";
 import SolutionDrawer from "@/components/platform/SolutionDrawer";
+import { getCompiledGdsiExerciseMcq } from "@/data/gdsiExerciseMcq";
+
+export const mcq = getCompiledGdsiExerciseMcq("gdsi-ej-12");
 
 <AcademicBlock kind="note" title="Contexto común — Caso ClubPlay">
 
@@ -24,18 +28,16 @@ import SolutionDrawer from "@/components/platform/SolutionDrawer";
 
 <AcademicBlock kind="statement" title="Enunciado — Pregunta 2 (10%)">
 
-El Product Backlog contiene la siguiente historia demasiado grande para un solo Sprint:
+<InteractiveMcqDeck
+  client:load
+  compact
+  courseId="gdsi"
+  storageScope="ejercicios-mcq"
+  unitId="gdsi-ej-12"
+  questions={mcq}
+/>
 
-> *"Como jugador quiero reservar una cancha y pagar la seña."*
-
-El equipo evalúa cuatro propuestas para dividirla en historias más pequeñas:
-
-- **a)** Historia 1: Diseñar el modelo de datos y crear las tablas de reservas y pagos; Historia 2: Programar los servicios de backend y la integración con la pasarela de pagos; Historia 3: Desarrollar las pantallas de frontend para reservar y pagar.
-- **b)** Historia 1: Construir el módulo de reseñas, calificaciones de clubes y programa de puntos; Historia 2: Implementar la reserva de cancha junto con el pago de seña y la cancelación todo en el siguiente Sprint.
-- **c)** Historia 1: Reservar un horario libre confirmando el turno y pagando la seña directamente en el club (como funciona hoy); Historia 2: Pagar la seña online desde la app al momento de reservar; Historia 3: Cancelar la reserva desde la app y recuperar la seña según la política del club.
-- **d)** Historia 1: Construir una pantalla de reserva con botón "Pagar seña" que guarda una confirmación simulada en memoria sin impactar en la grilla real del club; Historia 2: Conectar la pantalla a la disponibilidad real y a los pagos en el Sprint siguiente.
-
-Seleccioná la opción que aplica correctamente el **slicing vertical** y justificá brevemente por qué las demás propuestas son inadecuadas.
+*Nota: en un parcial real también se solicita justificar brevemente por qué las demás propuestas son inadecuadas.*
 
 **Qué está evaluando la cátedra**  
 Comprensión de la subdivisión vertical de funcionalidades (*vertical slicing*), criterios **INVEST** (en especial *Valuable* y *Small*) y diferenciación entre un incremento funcional entregable y tareas técnicas horizontales o simulaciones inutilizables.

@@ -14,16 +14,22 @@ examIds:
   - "gdsi-eval1-2026-05-18-reciclaplus"
 ---
 import AcademicBlock from "@/components/platform/AcademicBlock";
+import InteractiveMcqDeck from "@/components/platform/InteractiveMcqDeck";
 import SolutionDrawer from "@/components/platform/SolutionDrawer";
+import { getCompiledGdsiExerciseMcq } from "@/data/gdsiExerciseMcq";
+
+export const mcq = getCompiledGdsiExerciseMcq("gdsi-ej-01");
 
 <AcademicBlock kind="statement" title="Enunciado">
 
-En el marco de **Artful Making**, ¿qué relación describe correctamente *"release"* y *"play"*? *(10%)*
-
-- **a)** *"Release"* es la puesta en producción del software y *"play"* es la fase de pruebas exploratorias previa al lanzamiento.
-- **b)** *"Release"* es soltar el control para permitir la autonomía y la exploración, y *"play"* es el espacio seguro para experimentar y la obra que producimos.
-- **c)** *"Release"* significa liberar al equipo de cualquier fecha límite y *"play"* consiste en aplicar dinámicas lúdicas en la retrospectiva.
-- **d)** *"Release"* implica congelar el alcance antes de iterar y *"play"* se refiere a ejecutar fielmente el guion preestablecido sin desvíos.
+<InteractiveMcqDeck
+  client:load
+  compact
+  courseId="gdsi"
+  storageScope="ejercicios-mcq"
+  unitId="gdsi-ej-01"
+  questions={mcq}
+/>
 
 **Qué está evaluando la cátedra**  
 Comprensión del marco conceptual de Robert Austin y Lee Devin (*Artful Making*, 2003): el desplazamiento del control predictivo tradicional hacia el liderazgo por condiciones de borde (*Control by Release*) y la doble acepción teatral del concepto de *play* aplicada al desarrollo de software.

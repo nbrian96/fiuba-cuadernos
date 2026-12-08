@@ -14,16 +14,22 @@ examIds:
   - "gdsi-eval1-2026-05-18-reciclaplus"
 ---
 import AcademicBlock from "@/components/platform/AcademicBlock";
+import InteractiveMcqDeck from "@/components/platform/InteractiveMcqDeck";
 import SolutionDrawer from "@/components/platform/SolutionDrawer";
+import { getCompiledGdsiExerciseMcq } from "@/data/gdsiExerciseMcq";
+
+export const mcq = getCompiledGdsiExerciseMcq("gdsi-ej-02");
 
 <AcademicBlock kind="statement" title="Enunciado">
 
-En **Example Mapping**, ¿cuál es la diferencia principal entre una *"regla"* y un *"ejemplo"*? *(10%)*
-
-- **a)** La regla es un caso de prueba automatizado en Gherkin y el ejemplo es un requisito no funcional de arquitectura.
-- **b)** La regla expresa un comportamiento esperado del sistema; el ejemplo es una instancia concreta que la ilustra o valida.
-- **c)** La regla describe una duda abierta sin responder y el ejemplo describe la solución técnica elegida por los desarrolladores.
-- **d)** No existe diferencia práctica: las reglas las escribe el Product Owner antes del Sprint y los ejemplos se redactan después de desplegar a producción.
+<InteractiveMcqDeck
+  client:load
+  compact
+  courseId="gdsi"
+  storageScope="ejercicios-mcq"
+  unitId="gdsi-ej-02"
+  questions={mcq}
+/>
 
 **Qué está evaluando la cátedra**  
 Dominio de la técnica de *Example Mapping* (Matt Wynne / Gaspar Nagy & Seb Rose) dentro de la fase de *Discovery* de BDD (*Behaviour-Driven Development*): distinción entre criterios generales de negocio (tarjetas azules) e instancias concretas verificables (tarjetas verdes) que eliminan la ambigüedad antes de construir.

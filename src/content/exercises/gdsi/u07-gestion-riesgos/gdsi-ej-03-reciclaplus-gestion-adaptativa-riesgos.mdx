@@ -14,16 +14,22 @@ examIds:
   - "gdsi-eval1-2026-05-18-reciclaplus"
 ---
 import AcademicBlock from "@/components/platform/AcademicBlock";
+import InteractiveMcqDeck from "@/components/platform/InteractiveMcqDeck";
 import SolutionDrawer from "@/components/platform/SolutionDrawer";
+import { getCompiledGdsiExerciseMcq } from "@/data/gdsiExerciseMcq";
+
+export const mcq = getCompiledGdsiExerciseMcq("gdsi-ej-03");
 
 <AcademicBlock kind="statement" title="Enunciado">
 
-En el contexto de **gestión adaptativa de riesgos**, ¿cuál de las siguientes afirmaciones es la más adecuada? *(10%)*
-
-- **a)** Los riesgos se identifican únicamente durante la fase inicial del proyecto y se congelan en un registro que permanece invariable hasta el cierre.
-- **b)** En entornos ágiles no es necesario gestionar riesgos de forma explícita porque trabajar en Sprints cortos los elimina automáticamente.
-- **c)** La identificación y mitigación de riesgos es continua: se revisan en planificación, dailies y retrospectivas, y se mitigan tempranamente.
-- **d)** Los riesgos técnicos deben postergarse siempre para los últimos Sprints con el fin de mostrar pantallas terminadas al cliente cuanto antes.
+<InteractiveMcqDeck
+  client:load
+  compact
+  courseId="gdsi"
+  storageScope="ejercicios-mcq"
+  unitId="gdsi-ej-03"
+  questions={mcq}
+/>
 
 **Qué está evaluando la cátedra**  
 Comprensión del abordaje explícito, iterativo y empírico de la gestión de riesgos en contextos de incertidumbre: por qué el agilismo no elimina la gestión de riesgos, sino que la integra de manera continua en las cadencias del equipo y prioriza atacar los riesgos de mayor exposición tempranamente.

@@ -16,16 +16,24 @@ relatedResourceIds:
   - "gdsi-eval2-2026-11-30-pdf"
 ---
 import AcademicBlock from "@/components/platform/AcademicBlock";
+import InteractiveMcqDeck from "@/components/platform/InteractiveMcqDeck";
 import SolutionDrawer from "@/components/platform/SolutionDrawer";
+import { getCompiledGdsiExerciseMcq } from "@/data/gdsiExerciseMcq";
+
+export const mcq = getCompiledGdsiExerciseMcq("gdsi-ej-34");
 
 <AcademicBlock kind="statement" title="Enunciado — Pregunta 1 (10%)">
 
-En la **Kata de Mejora (Toyota Kata)**, ¿qué es la **condición objetivo**? Marcá una opción y justificá brevemente por qué es mejor que las otras.
+<InteractiveMcqDeck
+  client:load
+  compact
+  courseId="gdsi"
+  storageScope="ejercicios-mcq"
+  unitId="gdsi-ej-34"
+  questions={mcq}
+/>
 
-- **a.** La visión de largo plazo del equipo, que se mantiene fija y le da dirección a todo el trabajo de mejora.
-- **b.** El plan de acciones, con responsables y fechas, que el equipo acuerda seguir para llegar a la meta.
-- **c.** El estado en el que queremos que funcione el proceso en una fecha cercana, al que nos acercamos con experimentos.
-- **d.** La medición de cómo funciona hoy el proceso, que el equipo toma como línea de base para comparar.
+*Nota: en un parcial real también se solicita justificar brevemente por qué es mejor que las otras.*
 
 </AcademicBlock>
 
