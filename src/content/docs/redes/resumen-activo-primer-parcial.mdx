@@ -71,6 +71,17 @@ export const u7Mcq = getCompiledRedesPrimerParcialUnit("u7");
 | **Acceso ADSL / HFC** | **ADSL:** voz 300–3400 Hz, guarda 3,4–26 kHz, DMT 26 kHz–1,104 MHz | ADSL: Splitter + DSLAM. HFC: Headend + fibra + coaxial RG-6/59 + CMTS/DOCSIS. |
 | **Las Toninas** | Estación de amarre de cables submarinos en Argentina | 3 factores: lecho arenoso sin restingas, libre de fondeo/arrastre, lejos de dragado del Río de la Plata. |
 
+### Conceptos clave (teoría breve)
+
+- **Visión de Martin Cooper (1973, DynaTAC):** inauguró la movilidad personal pasando de llamar a un *lugar* a llamar a una *persona*. Proyecta tres ejes: identidad comunicacional universal, salud conectada (**IoMT**) y conectividad ubicua invisible.
+- **LAN vs. WAN:** la **LAN** cubre un edificio/campus con infraestructura propia, alta velocidad (1–100+ Gbps), latencia sub-ms y baja tasa de error (BER); la **WAN** cubre ciudades/países sobre infraestructura de *carriers* con SLA, mayor latencia y mayor exposición a ruido/congestión.
+- **Red de Acceso ("última milla") vs. Transporte (*Backbone*):** el acceso vincula al cliente (**CPE**) con el primer nodo del operador (**POP**) y concentra el mayor costo por capilaridad; el transporte interconecta POPs mediante fibra óptica masiva (DWDM, SDH/OTN, MPLS).
+- **Acceso ADSL vs. HFC:** en **ADSL** el par de cobre hasta el **DSLAM** es dedicado y un **Splitter** separa voz POTS ($300\text{–}3400\text{ Hz}$) de datos DMT ($26\text{ kHz–}1{,}104\text{ MHz}$), pero el *uplink* es compartido. En **HFC**, el **Headend/CMTS (DOCSIS)** envía señal óptica hasta un nodo barrial y desde allí un bus coaxial **RG-6/RG-59** ($75\,\Omega$) compartido abastece a los hogares.
+- **Digitalización PCM (3 etapas):** (1) **Muestreo** ($F_M \ge 2 F_S$ para evitar *aliasing*), (2) **Cuantización** en $2^n$ niveles con *companding* logarítmico (**A-Law** en Arg/Eur, **$\mu$-Law** en EE.UU.) para proteger voces débiles, y (3) **Codificación** binaria de $8\text{ bits}$.
+- **PDH vs. SDH/SONET:** PDH usa relojes casi sincrónicos (plesiócronos) que exigen demultiplexar toda la trama para extraer un canal; SDH/SONET unifica el reloj, usa punteros y *Add-Drop Multiplexers* (**ADM**) para insertar/extraer canales directo y arma anillos ópticos autorregenerables.
+- **Código de Hamming $(7,4)$:** ubica paridades par en potencias de 2 ($P_1, P_2, P_4$) y datos en $3, 5, 6, 7$ mediante XOR. Al recibir, el síndrome binario $(S_4 S_2 S_1)_2$ indica la posición exacta del bit erróneo (o `000` si no hay error simple) para corregirlo sin retransmisión.
+- **Multiplexación (TDM, FDM, WDM):** **TDM sincrónica** asigna ranuras fijas y desperdicia silencios, mientras **TDM estadística** asigna bajo demanda usando *buffers* y encabezados; **FDM** separa bandas analógicas con guarda; **WDM** multiplexa longitudes de onda $\lambda$ en fibra (**CWDM** hasta ~18 canales vs. **DWDM** $>100$ canales en banda C $\sim 1550\text{ nm}$).
+
 <AcademicBlock kind="trap" title="Trampa frecuente — Unidad 1">
   - **No confundir** detección ($d \ge n+1$) con corrección ($d \ge 2n+1$): para corregir 1 error se requiere $d \ge 3$ (no $d \ge 2$).
   - En **E1**, la velocidad total es $2{,}048\text{ Mbps}$ ($32 \times 64\text{ kbps}$), aunque los canales útiles de usuario sean 30 ($1{,}92\text{ Mbps}$); TS0 y TS16 igualmente consumen ancho de banda de línea.
@@ -153,6 +164,16 @@ export const u7Mcq = getCompiledRedesPrimerParcialUnit("u7");
 - **Conectores y pulidos:** LC ($1{,}25\text{ mm}$), SC ($2{,}5\text{ mm}$), MPO/MTP ($8\text{–}24$ fibras). **UPC** (azul, $0^\circ$, $-50\text{ a }-55\text{ dB}$) vs. **APC** (verde, $8^\circ$, $-60\text{ a }-65\text{ dB}$).
 - **Inspección IEC 61300-3-35:** microscopio + limpieza en seco; **prohibido alcohol isopropílico común**.
 
+### Conceptos clave (teoría breve)
+
+- **Frontera estricta de Capa 1:** transmite únicamente secuencias crudas de bits (niveles eléctricos, pulsos de luz, RF, sincronización de reloj y conectores). Desconoce tramas, paquetes, MAC, IP y verificación CRC.
+- **Par trenzado y señalización diferencial:** cada par lleva $+V/2$ y $-V/2$; el receptor resta ambas líneas ($V_{\text{rx}} = (+V/2 + V_r) - (-V/2 + V_r) = V$) cancelando el ruido en modo común, reforzado por un paso de trenzado distinto por par.
+- **Diafonía (*Crosstalk*) y cruceta *spline*:** **NEXT** es interferencia en el extremo cercano (conector/*patch panel*), **FEXT** en el extremo lejano y **ANEXT** entre cables vecinos de un mismo mazo (crítica en 10GBASE-T). La cruceta *spline* en Cat 6/6A separa los 4 pares para reducir NEXT.
+- **Cableado estructurado ANSI/TIA-568:** sigue una topología jerárquica en estrella desde el **MDF** (acometida externa y *core*) hacia los **IDF** de cada piso mediante *backbone* óptico. El subsistema horizontal limita el canal de cobre a $100\text{ m}$ ($90\text{ m}$ sólido permanente + $10\text{ m}$ *patch cords* flexibles).
+- **PoE (PSE → PD) y efecto Joule:** inyecta corriente continua junto con datos sobre el par trenzado; la diferencia entre potencia entregada (PSE) y garantizada (PD) se disipa por efecto Joule ($I^2 R$) a lo largo de los $100\text{ m}$ de cable.
+- **Fibra óptica (principio físico y tipos):** confina luz por **reflexión interna total** ($n_1 > n_2$) con *cladding* universal de $125\,\mu\text{m}$, atenuación de $0{,}2\text{–}0{,}4\text{ dB/km}$ e inmunidad total a EMI. **OM1/OM2** (LED, legado) y **OM3/OM4/OM5** (VCSEL $850\text{ nm}$) sufren **dispersión modal** por múltiples trayectorias; **OS2** ($9\,\mu\text{m}$, láser DFB/FP $1310/1550\text{ nm}$) admite un solo modo, eliminándola y alcanzando decenas de km.
+- **Alta densidad, cubiertas y soluciones extendidas:** **OM5** usa **SWDM4** ($850/880/910/940\text{ nm}$) y **PAM4** ($2\text{ bits/símbolo} \implies 100\text{G/lane}$) para $400\text{G}/800\text{G}$. Cubiertas: **CMP** (plenos de aire), **CMR** (montantes), **LSZH** (bajo humo, sin gases halógenos tóxicos). Conectores **LC** ($1{,}25\text{ mm}$), **SC** ($2{,}5\text{ mm}$) y **MPO/MTP** ($8\text{–}24$ fibras), con pulido **UPC** ($0^\circ$, azul) o **APC** ($8^\circ$, verde); se complementan con **PFCS**, **Digital Electricity** y **AIM**.
+
 <AcademicBlock kind="trap" title="Trampas frecuentes — Unidad 2">
   - **Pantalla flotante:** un cable blindado (`F/UTP`, `S/FTP`) **sin puesta a tierra** actúa como antena receptora y rinde **peor que U/UTP**.
   - **UPC vs. APC:** acoplar azul ($0^\circ$) con verde ($8^\circ$) provoca pérdidas superiores a **$30\text{ dB}$** y daño físico permanente en las férulas.
@@ -222,6 +243,16 @@ export const u7Mcq = getCompiledRedesPrimerParcialUnit("u7");
   - **Frame Relay:** DLCI local, tramas hasta $\sim 8000\text{ B}$, FECN/BECN, CIR/EIR.
   - **ATM:** **celdas fijas de 53 B** ($5\text{ B}$ VPI/VCI + $48\text{ B}$ payload), CBR/VBR/UBR.
   - **Metro Ethernet ("el caño") vs. MPLS ("el fluido", Capa 2.5):** etiqueta de 32 bits; **LER/PE** hace **Push/Pop**, **LSR/P** hace **Swap** consultando la **LFIB** por **FEC**.
+
+### Conceptos clave (teoría breve)
+
+- **Modelos OSI (7) vs. TCP/IP (4) y encapsulamiento:** cada capa agrega su encabezado (y *trailer* en L2) al descender: **Aplicación/Presentación/Sesión** (Datos) → **Transporte** (Segmento TCP / Datagrama UDP) → **Red/Internet** (Paquete) → **Enlace** (Trama) → **Física** (Bits).
+- **Dinámica *Hop-by-Hop* (L2) vs. *End-to-End* (L3):** la IP origen y destino permanecen fijas de extremo a extremo (salvo NAT), mientras que las direcciones MAC tienen alcance local y se reescriben completamente en cada router (resueltas localmente con ARP).
+- **Capa 2 y trama Ethernet 802.3:** cumple 4 funciones: enmarcado, direccionamiento MAC ($48\text{ bits} = 24\text{ OUI} + 24\text{ NIC}$), acceso al medio y detección CRC-32/FCS (descarte silencioso). Inicia con Preámbulo (7 B) + SFD (1 B), payload de $46\text{–}1500\text{ B}$ (MTU $1500\text{ B}$, *padding* si es menor) y EtherType (`0x0800` IPv4, `0x86DD` IPv6, `0x0806` ARP, `0x8100` 802.1Q).
+- **CSMA/CD vs. CSMA/CA:** **CSMA/CD** escucha, detecta colisiones por nivel eléctrico, emite *jam* y aplica *backoff* exponencial (obsoleto en Ethernet Full-Duplex conmutado). **CSMA/CA** (Wi-Fi) evita colisiones con esperas aleatorias y **RTS/CTS** para resolver el **nodo oculto**.
+- **Switching L2, STP y VLANs (802.1Q):** un switch crea 1 dominio de colisión por puerto y 1 de broadcast por VLAN. Su tabla **CAM** aprende por MAC origen, hace *forwarding* selectivo o *flooding*. **STP (802.1D)** intercambia **BPDUs**, elige un **Root Bridge** (menor *Bridge ID*) y bloquea enlaces redundantes. En **802.1Q**, puertos **Access** llevan 1 VLAN sin etiqueta y **Trunk** llevan múltiples VLANs etiquetadas (**TPID** `0x8100` + **TCI**: PCP 3b QoS, DEI 1b, VLAN ID 12b = 4094 VLANs).
+- **WAN punto a punto y Legacy:** **HDLC** delimita con `0x7E` y *bit stuffing* sin autenticación nativa; **PPP** suma **LCP** (PAP texto plano / CHAP desafío-respuesta hash) y **NCP** (IPCP/IPv6CP). En legacy, **X.25** corrige salto a salto (LAPB), **Frame Relay** delega a extremos usando DLCI, CIR/EIR, DE y FECN/BECN, y **ATM** conmuta celdas de $53\text{ B}$ para minimizar el *jitter* (CBR/VBR/UBR, $\sim 10\%$ *cell tax*).
+- **Metro Ethernet vs. MPLS (Capa 2.5):** Metro Ethernet da el "caño" L2 metropolitano (E-Line/E-LAN); MPLS inserta una etiqueta de 32 bits (20b Label, 3b TC/QoS, 1b S, 8b TTL) para hacer ingeniería de tráfico y VPNs: **LER/PE** clasifica por **FEC** (*Push/Pop*) y **LSR/P** conmuta por **LFIB** (*Swap*).
 
 <AcademicBlock kind="trap" title="Trampa frecuente — Unidad 3">
   **Invariancia IP vs. Mutación MAC:** al cruzar un router, la IP origen y la IP destino **no cambian** (salvo NAT), pero la MAC origen y la MAC destino **se reescriben completamente en cada salto**. Además, un switch L2 puro **nunca puede enrutar entre dos VLANs distintas** sin un router o módulo L3.
@@ -297,6 +328,15 @@ export const u7Mcq = getCompiledRedesPrimerParcialUnit("u7");
 - **3 Capas (Norte-Sur, STP) vs. Spine & Leaf Clos (Este-Oeste):** exactamente **2 saltos L3**, todos los enlaces activos con **ECMP**, sin STP.
 - **Redes para IA:** **Front-End** (Ethernet estándar) vs. **Back-End** GPU-a-GPU (*lossless* + **RDMA** con **InfiniBand** o **RoCEv2** — IBTA Annex A17).
 
+### Conceptos clave (teoría breve)
+
+- **Purpose-Built → COTS x86 / NFV:** se pasa de cajas monolíticas con silicio y SO propietarios a funciones virtualizadas (**VNFs/CNFs**) sobre servidores x86 estándar, reduciendo CAPEX y acelerando el escalado.
+- **Separación de planos y SDN:** el **Control Plane** corre en CPU para armar la **RIB**; el **Data Plane** compila la **FIB** en **ASICs/TCAM** para reenviar a velocidad de línea. **SDN** centraliza el control en un controlador con vista global vía **Southbound** (OpenFlow, NETCONF, P4) y **Northbound** (APIs REST/JSON).
+- **Cloud-to-Edge y los 4 Pilares IT/OT:** el cómputo se distribuye desde **Device Edge** (sensores/PLCs), **Customer Edge** (CPE/gateways) y **Far Edge/MEC** (nodos telco/5G de baja latencia) hasta **Central Cloud Core**. La convergencia IT/OT se apoya en 4 pilares: **Ancho de Banda**, **Resiliencia** ("cinco nueves" $99{,}999\% = 5{,}26\text{ min/año}$), **Seguridad Zero Trust** ("nunca confiar, siempre verificar") y **Escalabilidad**.
+- **ANSI/TIA-942 y tipos de Datacenter:** exige **Cámara Cero** (doble acometida subterránea disjunta) y estructura **ER** (ingreso carriers) → **MDA** (núcleo) → **HDA** (sector/fila) → **EDA** (racks). Se clasifican en **Enterprise**, **Hyperscale**, **Colocation/Telco** (*carrier-neutral*) y **Edge/MEC**.
+- **3 Capas vs. Spine & Leaf (Clos):** el tráfico virtualizado y de microservicios pasó de Norte-Sur a **Este-Oeste**. La topología de 3 Capas desperdicia 50 % de enlaces bloqueados por STP y tiene latencia variable; **Spine & Leaf** usa ruteo L3 con **ECMP** (todos los enlaces activos), **2 saltos deterministas** y escalado horizontal.
+- **Redes para IA (Front-End vs. Back-End):** la red **Front-End** (Ethernet estándar) atiende usuarios, APIs, datasets y gestión; la **Back-End** conecta GPUs entre sí con latencia de microsegundos, **RDMA** memoria-a-memoria sin CPU y tráfico **sin pérdida (*lossless*)** mediante **InfiniBand** o **RoCEv2** (IBTA Annex A17 sobre UDP/IP con PFC y ECN).
+
 <AcademicBlock kind="trap" title="Trampa frecuente — Unidad 4">
   **Caso Argentina y Tier IV:** en AMBA el servicio eléctrico público opera bajo **monopolio zonal (Edenor o Edesur)**, impidiendo contratar dos distribuidoras públicas independientes en el mismo predio; por eso los grandes datacenters locales certifican habitualmente hasta **Tier III**. Además, en **Spine & Leaf**, los switches Leaf **nunca se conectan entre sí** ni los Spine entre sí: solo existe malla completa Leaf ↔ Spine.
 </AcademicBlock>
@@ -366,6 +406,15 @@ export const u7Mcq = getCompiledRedesPrimerParcialUnit("u7");
 - **Internet Global:** **AS/ASN** asignados por RIRs (**LACNIC**, ARIN, RIPE NCC; ej. Telecom Italia **AS 3269**, Telecom Arg **AS 7303**, Telecentro **AS 27747**). **BGP-4** es **Path Vector** (**eBGP** inter-AS, **iBGP** intra-AS; evita bucles con `AS-Path`).
 - **Tránsito IP** (pago, tabla global, SLA) vs. **Peering** (gratuito *settlement-free*, prefijos propios/clientes, simetría $\le 2:1$; **Caso Clarín vs. Telecom**). **IXPs:** **CABASE** (Argentina) y **NAP de las Américas** (Miami).
 
+### Conceptos clave (teoría breve)
+
+- **Rol de Capa 3 y servicio *Best Effort*:** IP provee direccionamiento lógico jerárquico y enrutamiento entre redes. Es deliberadamente no orientado a conexión y *Best Effort* (sin reserva, orden ni retransmisión) para mantener simple y escalable el núcleo de Internet, delegando la confiabilidad a TCP.
+- **Encabezado IPv4 vs. rediseño IPv6:** IPv4 (20–60 B, **IHL** mín. 5) incluye **DSCP/ECN** (QoS), **Total Length**, **Identification + DF/MF + Fragment Offset** (en bloques de 8 B), **TTL** anti-bucles, **Protocol** (`6` TCP, `17` UDP, `1` ICMP) y **Header Checksum** recalculado en cada salto. **IPv6** fija la cabecera en 40 B (+ *Extension Headers*), renombra TTL a *Hop Limit*, elimina el Checksum y el Broadcast (usa **Anycast**) y prohíbe fragmentar en routers (el origen usa **PMTUD**).
+- **ICMP e IGMP:** ICMP (`Protocol = 1`) soporta diagnóstico: **Echo Request/Reply (8/0)** para `ping`, **Destination Unreachable (3)** (ej. `DF` activo) y **Time Exceeded (11)** para `traceroute` (incrementando TTL = 1, 2, 3…). **IGMP** gestiona la membresía de hosts IPv4 a grupos Multicast.
+- **IP sobre WAN:** **POS/SDH** encapsula IP vía PPP/HDLC directo con $<3\%$ de *overhead*; **IP/ATM (AAL5)** sufre $\sim 10\%$ de *cell tax* por celdas de 53 B; **Fibra Oscura** alquila el hilo pasivo sin electrónica ni monitoreo físico del *carrier*.
+- **Internet Global, BGP-4 y Políticas:** los **AS/ASN** (asignados por RIRs como **LACNIC**, ARIN, RIPE NCC; ej. AS 3269, AS 7303, AS 27747) se interconectan con **BGP-4** sobre TCP/179 (*Path Vector*). Usa **eBGP** (inter-AS) e **iBGP** (intra-AS), evita bucles con `AS-Path` y decide rutas por `Next Hop`, `Local Preference` (saliente) y `MED` (entrante).
+- **Tránsito, Peering, IXPs y borde:** **Tránsito IP** da acceso pago a la tabla global con SLA; **Peering** es intercambio *settlement-free* de prefijos propios/clientes sujeto a simetría ($\le 2:1$, ilustrado por Clarín vs. Telecom) y optimizado en **IXPs** (**CABASE**, **NAP de las Américas**). En el borde, sedes *stub* usan rutas estáticas (`0.0.0.0/0`), mientras redes *multihomed* con ASN propio exigen BGP dinámico.
+
 <AcademicBlock kind="trap" title="Trampa frecuente — Unidad 5">
   - **IPv6 NO tiene Checksum de cabecera ni Broadcast**, y sus routers **no fragmentan** paquetes en tránsito.
   - **Peering NO da acceso a toda Internet:** solo intercambia rutas propias y de clientes directos; para llegar al resto del mundo siempre se necesita **Tránsito IP** (salvo operadores Tier 1 en malla completa).
@@ -433,6 +482,14 @@ export const u7Mcq = getCompiledRedesPrimerParcialUnit("u7");
   - **QUIC / HTTP/3 (RFC 9000):** corre sobre **UDP**, incluye **TLS 1.3 nativo (0-RTT)**, elimina el **Head-of-Line Blocking** de transporte y permite movilidad Wi-Fi ↔ 4G/5G vía **Connection ID**.
 - **Capas 5, 6 y 7:** **Sesión (5)** = tokens y *checkpoints* · **Presentación (6)** = UTF-8/EBCDIC, ASN.1, compresión *lossless/lossy*, cifrado TLS/SSL · **Aplicación (7)** = HTTP/S, DNS, **DHCP (DORA)**, SNMP, SSH, FTP.
 
+### Conceptos clave (teoría breve)
+
+- **L3 (Host-a-Host) vs. L4 (Proceso-a-Proceso):** la IP identifica al host destino, pero la Capa 4 multiplexa múltiples procesos simultáneos mediante puertos de 16 bits ($0\text{–}65{,}535$). La tupla **(IP, Puerto)** forma un **Socket**.
+- **TCP vs. UDP:** **TCP** (cabecera 20–60 B) es orientado a conexión, confiable (secuencias, ACKs y retransmisiones), ordenado y con control de flujo/congestión; **UDP** (cabecera fija de 8 B: puertos, longitud, checksum) es *connectionless* y *Best Effort*, priorizando mínima latencia.
+- **Ciclo de vida TCP y controles:** abre con **3-Way Handshake** (`SYN` → `SYN-ACK` → `ACK`) y cierra con **4-Way** (`FIN`/`ACK` × 2) dejando al iniciador en **`TIME_WAIT` ($2 \times \text{MSL}$)** para retransmitir el último `ACK` y dejar expirar segmentos rezagados. Envía el mínimo entre $\min(\text{rwnd}, \text{cwnd})$: **Control de Flujo** (`rwnd` / *Sliding Window*, `Zero Window` + `Window Probe`) protege al receptor; **Control de Congestión** (`cwnd`) protege la red (Tahoe/Reno ante pérdida, CUBIC para alto BDP, BBR por ancho de banda y RTT mínimo contra *bufferbloat*).
+- **VoIP sobre UDP y QUIC/HTTP/3:** VoIP exige latencia $<150\text{ ms}$; con códec **G.729** ($\sim 20\text{ B}$ de voz), TCP duplicaría el tamaño con su cabecera y frenaría el audio al retransmitir. **QUIC** (RFC 9000 sobre UDP/443) integra **TLS 1.3 (1-RTT/0-RTT)**, multiplexa *streams* independientes sin *Head-of-Line Blocking* y sostiene movilidad Wi-Fi ↔ 4G/5G con **Connection ID**.
+- **Capas 5, 6 y 7:** **Sesión (5)** gestiona turnos (*tokens*) y *checkpoints* de reanudación; **Presentación (6)** resuelve sintaxis/codificación (UTF-8, EBCDIC, ASN.1), compresión *lossless* (ZIP/GZIP) vs. *lossy* (JPEG/MP3/H.265) y cifrado TLS/SSL; **Aplicación (7)** brinda servicios directos: **HTTP/S** (*stateless*, métodos y códigos `2xx–5xx`), **DNS** (jerarquía Raíz→TLD→Autoritativo), **DHCP** (ciclo **DORA**), **SNMP** (MIB/OID/Traps), **SSH** (22) y **FTP** (21 control / 20 datos).
+
 <AcademicBlock kind="trap" title="Trampa frecuente — Unidad 6">
   - **Control de Flujo ≠ Control de Congestión:** el primero evita saturar el buffer del **host receptor** (`rwnd` / *Zero Window*), el segundo evita saturar los **routers intermedios** (`cwnd` / Tahoe, Reno, CUBIC, BBR).
   - **QUIC (HTTP/3) es confiable y cifrado, pero corre sobre UDP** (no sobre TCP) precisamente para esquivar el *Head-of-Line Blocking* y la rigidez del kernel TCP.
@@ -488,16 +545,20 @@ export const u7Mcq = getCompiledRedesPrimerParcialUnit("u7");
 
 **Idea central:** Un dimensionamiento profesional traduce usuarios, concurrencia ($N_c = N_{\text{total}} \times C$), perfiles IT/OT/Tiempo Real y margen de crecimiento ($+30\%$ a $+50\%$) en capacidad cuantificada y dictamen de resiliencia/QoS.
 
+### Conceptos clave (teoría breve)
+
+- **Metodología oficial de 4 pasos (Clase 12):** (1) Calcular usuarios concurrentes en hora pico: $N_c = N_{\text{total}} \times C$. (2) Sumar perfiles de usuario multiplicados por $N_c$ más los servicios continuos 24/7 (SCADA, CCTV, ATMs, PACS, Gestión, que **no** se multiplican por $C$) para obtener $BW_{\text{base}}$. (3) Aplicar margen de crecimiento/seguridad: $BW_{\text{final}} = BW_{\text{base}} \times (1 + m)$ ($+30\%$ a $+50\%$). (4) Emitir dictamen: plan comercial simétrico inmediatamente superior, contingencia por ruta/tecnología disjunta, segmentación VLAN (IT/OT) y políticas **QoS**.
+
 ### Tabla de métricas FIUBA y resumen de los 4 casos
 
-| Perfil de tráfico | Métrica oficial |
-| :--- | :--- |
-| **IT Corporativo** (ERP, CRM, correo) | **$0{,}4\text{ Mbps}$ / usuario concurrente** |
-| **Internet / SaaS / Navegación** | **$1{,}5\text{ Mbps}$ / usuario concurrente** |
-| **Tiempo Real** (VoIP / Videoconferencia) | **$1{,}0\text{ Mbps}$ / usuario concurrente** |
-| **OT / SCADA / CCTV / PACS** | **$10\text{–}15\text{ Mbps}$** (o cálculo exacto por dispositivo 24/7) |
-| **Gestión y monitoreo** | **$2\text{–}5\text{ Mbps}$** (fijo por sede) |
-| **Margen de seguridad y crecimiento** | **$+30\%$ a $+50\%$** sobre $BW_{\text{base}}$ |
+| Perfil de tráfico | Métrica oficial | Prioridad QoS recomendada |
+| :--- | :--- | :--- |
+| **IT Corporativo** (ERP, CRM, correo) | **$0{,}4\text{ Mbps}$ / usuario concurrente** | Alta (*Assured Forwarding*) |
+| **Internet / SaaS / Navegación** | **$1{,}5\text{ Mbps}$ / usuario concurrente** | *Best Effort* (breakout local) |
+| **Tiempo Real** (VoIP / Videoconferencia) | **$1{,}0\text{ Mbps}$ / usuario concurrente** | Muy Alta / Estricta (*Expedited Forwarding*) |
+| **OT / SCADA / CCTV / PACS** | **$10\text{–}15\text{ Mbps}$** (o cálculo exacto por dispositivo 24/7) | Alta / Estricta (VLAN/Firewall aislado) |
+| **Gestión y monitoreo** | **$2\text{–}5\text{ Mbps}$** (fijo por sede) | Media-Alta (VLAN Gestión) |
+| **Margen de seguridad y crecimiento** | **$+30\%$ a $+50\%$** sobre $BW_{\text{base}}$ | Según criticidad operativa |
 
 | Caso práctico (Clase 12) | $N_{\text{total}} \times C = N_c$ | $BW_{\text{base}}$ | Margen | $BW_{\text{final}}$ | Dictamen comercial mínimo |
 | :--- | :---: | :---: | :---: | :---: | :--- |
