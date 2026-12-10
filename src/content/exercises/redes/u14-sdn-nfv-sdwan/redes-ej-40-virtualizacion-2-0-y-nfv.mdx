@@ -1,0 +1,53 @@
+---
+id: "redes-ej-40"
+courseId: "redes"
+number: 40
+title: "Virtualización 2.0 (Contenedores y Cloud-Native) y su Relación con NFV"
+unit: "u14-sdn-nfv-sdwan"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Final 09/12/2026 — Cátedra Volpi (Ejercicio 2)"
+isParcial: true
+examIds:
+  - "redes-examen-integrador"
+relatedResourceIds:
+  - "redes-presentacion-16"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar virtualización 2.0 y qué relación tiene con NFV.
+
+**Qué está evaluando la cátedra**  
+Comprensión de la evolución desde máquinas virtuales tradicionales (hipervisores) hacia contenedores ligeros, microservicios y orquestación (*cloud-native*), y cómo esta evolución potencia el despliegue de Funciones de Red Virtualizadas (VNF $\rightarrow$ CNF) en redes modernas y 5G.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-40">
+
+## 1. ¿Qué es la Virtualización 2.0?
+
+Es la evolución de la virtualización tradicional hacia un modelo basado en **contenedores, microservicios y orquestación *cloud-native***:
+
+* **Virtualización 1.0 (Máquinas Virtuales — VMs):**
+  Un hipervisor (VMware, Hyper-V, KVM) emula hardware y ejecuta múltiples sistemas operativos completos (*guest OS*) sobre un servidor físico. Mejora el uso de hardware y aísla cargas, pero genera alto consumo de RAM/CPU, arranque lento y complejidad de gestión y escalado.
+* **Virtualización 2.0 (Contenedores y Orquestación):**
+  - **Contenedores (ej. Docker):** empaquetan la aplicación con sus dependencias compartiendo el **kernel del sistema operativo anfitrión** (sin SO completo por instancia). Son ligeros, portables, arrancan en segundos y consumen muchos menos recursos.
+  - **Microservicios:** dividen las aplicaciones en componentes pequeños, desacoplados y escalables de forma independiente.
+  - **Orquestación y Sistemas Operativos de Nube:** plataformas como **Kubernetes** (orquestación automática de despliegue, escalado y recuperación de contenedores) y **OpenStack** (gestión IaaS de cómputo, red y almacenamiento) permiten operar infraestructura elástica tanto en la nube como en **Edge Computing**.
+
+---
+
+## 2. Relación con NFV (Network Functions Virtualization)
+
+* **Concepto de NFV:** reemplaza dispositivos de red propietarios (*hardware ad-hoc* como routers, firewalls, balanceadores de carga o BNG) por **funciones de red implementadas en software** que corren sobre servidores estándar (**COTS**).
+* **Vínculo directo Virtualización 2.0 $\leftrightarrow$ NFV:**
+  1. **De VNF a CNF:** inicialmente NFV desplegó **VNFs** (*Virtual Network Functions*) sobre máquinas virtuales (Virtualización 1.0). Con la Virtualización 2.0, las funciones de red evolucionan a **CNFs** (*Cloud-Native Network Functions*) empaquetadas en **contenedores**.
+  2. **Agilidad y escalado elástico:** los orquestadores (Kubernetes) permiten instanciar, escalar o migrar funciones de red en segundos ante picos de demanda o fallas, reduciendo costos (**CapEx $\rightarrow$ OpEx**) y complejidad operativa.
+  3. **Habilitador de 5G y Edge:** las redes 5G (arquitectura basada en servicios del 3GPP) y el Edge Computing exigen alta velocidad, baja latencia y automatización de extremo a extremo, requisitos que se cumplen ejecutando funciones de red como CNFs sobre infraestructura *cloud-native*.
+
+</SolutionDrawer>

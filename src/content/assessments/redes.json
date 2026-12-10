@@ -44,7 +44,14 @@
         "redes-ej-35",
         "redes-ej-36",
         "redes-ej-37",
-        "redes-ej-38"
+        "redes-ej-38",
+        "redes-ej-39",
+        "redes-ej-41",
+        "redes-ej-43",
+        "redes-ej-44",
+        "redes-ej-45",
+        "redes-ej-46",
+        "redes-ej-47"
       ],
       "notes": "Abarca los contenidos teóricos y prácticos de las Presentaciones 1 a 12: Fundamentos de Telecomunicaciones, Transmisión de Datos, Modelo de Capas (OSI/TCP-IP), Tecnologías de Cobre y Fibra Óptica, Redes en el Centro de Datos, Redes Legacy/Capa 2, Protocolo IP (Capa 3), Transporte (Capa 4), Aplicación (Capas 5-7) y Dimensionamiento de Red Corporativa."
     },
@@ -70,7 +77,12 @@
         "redes-ej-35",
         "redes-ej-36",
         "redes-ej-37",
-        "redes-ej-38"
+        "redes-ej-38",
+        "redes-ej-39",
+        "redes-ej-40",
+        "redes-ej-41",
+        "redes-ej-42",
+        "redes-ej-43"
       ],
       "notes": "Instancia obligatoria para la aprobación de la materia. Abarca con énfasis específico las Presentaciones 13 a 18 (MPLS, Redes Wi-Fi, RAN Móvil 2G-5G, Virtualización de Funciones de Red NFV, SD-WAN, IoT y Redes Industriales IIoT/OT) articuladas transversalmente con la totalidad de los contenidos de la cursada."
     }

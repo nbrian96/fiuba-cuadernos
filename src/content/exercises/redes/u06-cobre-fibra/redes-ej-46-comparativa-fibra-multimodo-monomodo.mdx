@@ -1,0 +1,47 @@
+---
+id: "redes-ej-46"
+courseId: "redes"
+number: 46
+title: "Comparativa entre Fibra Óptica Multimodo (MMF) y Monomodo (SMF)"
+unit: "u06-cobre-fibra"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 2
+origin: "Examen (2° Recuperatorio 1P) 09/12/2026 — Cátedra Volpi (Ejercicio 3)"
+isParcial: true
+examIds:
+  - "redes-primer-parcial"
+relatedResourceIds:
+  - "redes-presentacion-06"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Realizar comparativas entre fibra óptica multimodo y monomodo.
+
+**Qué está evaluando la cátedra**  
+Dominio de las diferencias físicas, ópticas, económicas y de aplicación entre Fibra Multimodo (MMF) y Fibra Monomodo (SMF) según las normas ANSI/TIA-568 e ISO/IEC 11801.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-46">
+
+## Comparativa Técnica: Multimodo (MMF) vs. Monomodo (SMF)
+
+| Parámetro | Fibra Multimodo (MMF) | Fibra Monomodo (SMF) |
+| :--- | :--- | :--- |
+| **Diámetro de núcleo / revestimiento** | **$50\,\mu\text{m}$** (o $62{,}5\,\mu\text{m}$ legado) / $125\,\mu\text{m}$. | **$9\,\mu\text{m}$** / $125\,\mu\text{m}$. |
+| **Modos de propagación** | **Múltiples rayos (modos)** rebotan por distintos caminos dentro del núcleo. | **Un único modo** fundamental viaja prácticamente en línea recta por el eje. |
+| **Nomenclatura (ISO/TIA)** | Prefijo **OM**: **OM1, OM2, OM3, OM4, OM5** (patchcords naranja, aqua o verde lima). | Prefijo **OS**: **OS1** (interior) y **OS2** (exterior, baja atenuación; patchcords amarillos). |
+| **Fuente emisora** | **LED** (OM1/OM2) o **VCSEL** (láser vertical de bajo costo en OM3–OM5). | **Láser** de precisión (Fabry-Pérot, DFB). |
+| **Longitudes de onda ($\lambda$)** | **$850\text{ nm}$** y **$1300\text{ nm}$** (OM5 suma SWDM $850\text{–}950\text{ nm}$). | **$1310\text{ nm}$** y **$1550\text{ nm}$** (banda C para DWDM). |
+| **Limitación física dominante** | **Dispersión modal**: distintos modos llegan en distintos tiempos y ensanchan el pulso. | **Sin dispersión modal** (solo dispersión cromática y PMD, mucho menores). |
+| **Atenuación típica** | Mayor ($\approx 3{,}0\text{ dB/km}$ a $850\text{ nm}$). | Muy baja ($\approx 0{,}35\text{ dB/km}$ a $1310\text{ nm}$ y $\approx 0{,}22\text{ dB/km}$ a $1550\text{ nm}$). |
+| **Alcance típico** | **Corto alcance**: decenas a pocos cientos de metros (ej. hasta $300\text{–}550\text{ m}$ a 10G). | **Largo alcance**: varios kilómetros hasta **decenas o cientos de km** (con amplificación óptica). |
+| **Costo relativo** | Cable algo más caro, pero **transceptores y conectorización más económicos**. | Cable económico, pero **transceptores láser y alineación más costosos**. |
+| **Aplicaciones típicas** | Enlaces cortos dentro de **Datacenters** (racks/switches) y backbones de **edificio/LAN**. | **MAN, WAN, troncales de campus extensos, FTTH** y redes de operadores (*carriers*) con WDM. |
+
+</SolutionDrawer>

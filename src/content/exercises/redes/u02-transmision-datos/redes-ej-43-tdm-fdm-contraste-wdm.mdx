@@ -1,0 +1,57 @@
+---
+id: "redes-ej-43"
+courseId: "redes"
+number: 43
+title: "Multiplexación TDM y FDM: Funcionamiento y Contraste con WDM"
+unit: "u02-transmision-datos"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 2
+origin: "Final 09/12/2026 — Cátedra Volpi (Ejercicio 5)"
+isParcial: true
+examIds:
+  - "redes-primer-parcial"
+  - "redes-examen-integrador"
+relatedResourceIds:
+  - "redes-presentacion-02"
+  - "redes-presentacion-06"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar TDM y FDM. Contrastarlo con WDM.
+
+**Qué está evaluando la cátedra**  
+Comprensión precisa de las técnicas de multiplexación para compartir un medio físico único, diferenciando dominio temporal (TDM), dominio frecuencial eléctrico/RF (FDM) y dominio óptico por longitud de onda en fibra (WDM).
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-43">
+
+## 1. Definición de TDM y FDM
+
+* **TDM (*Time Division Multiplexing* — Multiplexación por División de Tiempo):**
+  Divide el uso del canal en **intervalos o ranuras de tiempo (*time slots*)** muy pequeños. Cada señal dispone de la **totalidad del ancho de banda** del canal durante su turno de tiempo y las muestras se concatenan en tramas (*frames*) periódicas.
+  - **TDM sincrónica:** asigna ranuras fijas a cada usuario aunque esté en silencio (desperdicia capacidad; usada en **E1/T1** y **SDH**).
+  - **TDM estadística:** asigna ranuras dinámicamente solo a las fuentes activas usando *buffers* y encabezados identificadores.
+* **FDM (*Frequency Division Multiplexing* — Multiplexación por División de Frecuencia):**
+  Divide el ancho de banda total del medio en **bandas o subcanales de frecuencia** distintos, permitiendo transmitir múltiples señales **de forma simultánea**. Requiere **bandas de guarda** entre canales adyacentes para evitar interferencia (ej.: radio FM, TV por cable, ADSL).
+
+---
+
+## 2. Contraste con WDM (*Wavelength Division Multiplexing*)
+
+**WDM** es el equivalente óptico de FDM aplicado exclusivamente sobre **fibra óptica**: transmite múltiples señales digitales simultáneamente sobre una misma fibra asignando a cada una un **"color" o longitud de onda ($\lambda$)** láser independiente.
+
+| Criterio | TDM | FDM | WDM (CWDM / DWDM) |
+| :--- | :--- | :--- | :--- |
+| **Variable de separación** | **Tiempo** (*time slots*). | **Frecuencia** (bandas en Hz). | **Longitud de onda $\lambda$** (luz láser en nm). |
+| **Transmisión** | Secuencial por turnos (usa todo el BW en su slot). | Simultánea en bandas separadas. | Simultánea en múltiples $\lambda$ independientes. |
+| **Medio típico** | Cobre, fibra o enlaces digitales. | Cobre coaxial, par trenzado o espectro RF. | **Exclusivo de fibra óptica**. |
+| **Separación / Guarda** | Sincronismo de reloj y bits/bytes de entramado. | **Bandas de guarda** frecuenciales. | Separación espectral entre $\lambda$: **CWDM** (~20 nm, hasta ~18 canales) y **DWDM** (0,4–0,8 nm, >100 canales en banda C ~1550 nm). |
+| **Aplicación típica** | E1/T1, PDH, SDH/SONET. | Radio, TV analógica, HFC, ADSL. | Troncales ópticos metropolitanos, nacionales y **cables submarinos** (decenas de Tbps). |
+
+</SolutionDrawer>

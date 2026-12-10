@@ -32,6 +32,7 @@ relatedResourceIds:
 import AcademicBlock from "../../../components/platform/AcademicBlock";
 import InteractiveMcqDeck from "@/components/platform/InteractiveMcqDeck";
 import { getCompiledRedesPrimerParcialUnit } from "@/data/redesPrimerParcialMcq";
+import { withBase } from "@/utils/paths";
 
 export const u1Mcq = getCompiledRedesPrimerParcialUnit("u1");
 export const u2Mcq = getCompiledRedesPrimerParcialUnit("u2");
@@ -126,6 +127,32 @@ export const u7Mcq = getCompiledRedesPrimerParcialUnit("u7");
    <summary>Ver respuesta</summary>
 
    La banda de guarda ($3{,}4\text{–}26\text{ kHz}$) separa espectralmente la voz analógica de las portadoras de datos DMT para evitar interferencia mutua. El Splitter es el filtro físico pasabajos/pasaaltos que deriva la voz al teléfono y las frecuencias altas al módem/DSLAM.
+
+   </details>
+
+#### Preguntas de Examen Real — Cátedra Volpi (09/12)
+
+5. **Explicar TDM y FDM. Contrastarlo con WDM.** *(Final 09/12 — Cátedra Volpi · <a href={withBase("/redes/ejercicios/redes-ej-43/")}>EJ 43</a>)*
+   <details>
+   <summary>Ver respuesta modelo de examen</summary>
+
+   - **TDM (División de Tiempo):** divide el canal en ranuras de tiempo (*slots*); cada señal usa todo el ancho de banda durante su turno (TDM sincrónica con slots fijos como E1/SDH vs. estadística bajo demanda).
+   - **FDM (División de Frecuencia):** divide el espectro eléctrico/RF en bandas de frecuencia simultáneas separadas por **bandas de guarda** (radio, ADSL, HFC).
+   - **Contraste con WDM (División de Longitud de Onda):** es el equivalente óptico de FDM **exclusivo de fibra óptica**, donde cada canal viaja simultáneamente en una longitud de onda ($\lambda$) láser independiente (**CWDM** hasta ~18 canales vs. **DWDM** $>100$ canales en banda C $\sim 1550\text{ nm}$ para troncales Tbps).
+
+   </details>
+
+6. **Explicar el concepto de transmisión SDH citando las diferentes velocidades.** *(Examen 2° Recuperatorio 09/12 — Cátedra Volpi · <a href={withBase("/redes/ejercicios/redes-ej-47/")}>EJ 47</a>)*
+   <details>
+   <summary>Ver respuesta modelo de examen</summary>
+
+   **SDH** es el estándar ITU-T de transporte óptico **sincrónico** (TDM sobre fibra) gobernado por un reloj maestro único. Encapsula los datos en **contenedores virtuales con punteros**, permitiendo insertar o extraer canales directamente con multiplexores **ADM** (sin demultiplexar todo el flujo como en PDH) y armar anillos autorregenerables (APS $< 50\text{ ms}$).
+
+   - **STM-1:** $155{,}52\text{ Mbps}$ ($8000 \times 270 \times 9 \times 8\text{ bits}$)
+   - **STM-4:** $622{,}08\text{ Mbps}$ ($4\times$)
+   - **STM-16:** $2{,}488\text{ Gbps} \approx 2{,}5\text{ Gbps}$ ($16\times$)
+   - **STM-64:** $9{,}953\text{ Gbps} \approx 10\text{ Gbps}$ ($64\times$)
+   - **STM-256:** $39{,}813\text{ Gbps} \approx 40\text{ Gbps}$ ($256\times$)
 
    </details>
 
@@ -228,6 +255,23 @@ export const u7Mcq = getCompiledRedesPrimerParcialUnit("u7");
 
    </details>
 
+#### Preguntas de Examen Real — Cátedra Volpi (09/12)
+
+5. **Realizar comparativas entre fibra óptica multimodo y monomodo.** *(Examen 2° Recuperatorio 09/12 — Cátedra Volpi · <a href={withBase("/redes/ejercicios/redes-ej-46/")}>EJ 46</a>)*
+   <details>
+   <summary>Ver respuesta modelo de examen</summary>
+
+   | Parámetro | Multimodo (MMF) | Monomodo (SMF) |
+   | :--- | :--- | :--- |
+   | **Núcleo / Cladding** | $50\,\mu\text{m}$ (o $62{,}5\,\mu\text{m}$) / $125\,\mu\text{m}$ | $9\,\mu\text{m}$ / $125\,\mu\text{m}$ |
+   | **Nomenclatura** | **OM1–OM5** (naranja/aqua/lima) | **OS1 / OS2** (amarillo) |
+   | **Fuente / $\lambda$** | LED o **VCSEL** ($850 / 1300\text{ nm}$) | **Láser** ($1310 / 1550\text{ nm}$) |
+   | **Dispersión** | Sufre **dispersión modal** (múltiples rayos) | **Sin dispersión modal** (un único modo) |
+   | **Alcance y uso** | Corto (cientos de m): **LAN / Datacenter** | Largo (decenas–cientos de km): **MAN / WAN / Carrier** |
+   | **Costo** | Transceptores más baratos | Transceptores láser más costosos |
+
+   </details>
+
 ### Multiple Choice rápidos — Unidad 2 (Preguntas 6 a 10)
 
 <InteractiveMcqDeck
@@ -311,6 +355,17 @@ export const u7Mcq = getCompiledRedesPrimerParcialUnit("u7");
    <summary>Ver respuesta</summary>
 
    Metro Ethernet aporta "el caño": conectividad metropolitana de alta velocidad, simple y económica en Capa 2. MPLS aporta "el fluido inteligente": encaminamiento por etiquetas de 32 bits (Capa 2.5) que suma ingeniería de tráfico, VPNs aisladas y QoS garantizada sobre el núcleo del operador.
+
+   </details>
+
+#### Preguntas de Examen Real — Cátedra Volpi (09/12)
+
+5. **Explicar modelo OSI y contrastarlo con TCP/IP.** *(Final 09/12 — Cátedra Volpi · <a href={withBase("/redes/ejercicios/redes-ej-39/")}>EJ 39</a>)*
+   <details>
+   <summary>Ver respuesta modelo de examen</summary>
+
+   - **Modelo OSI (7 capas, ISO):** arquitectura de referencia teórica basada en encapsulamiento: **7 Aplicación** (datos de usuario), **6 Presentación** (formato/compresión/cifrado), **5 Sesión** (control de diálogo), **4 Transporte** (segmento/datagrama, puertos, flujo/errores), **3 Red** (paquete, IP y enrutamiento), **2 Enlace** (trama, MAC y CRC) y **1 Física** (bits/señales).
+   - **Contraste con TCP/IP (4 capas, IETF):** TCP/IP es una arquitectura práctica nacida de protocolos reales; **unifica Capas 5–7 en Aplicación** y **Capas 1–2 en Acceso a Red** (manteniendo **Internet** y **Transporte**). Su capa Internet (IP) es estrictamente no orientada a conexión y constituye el estándar real de Internet.
 
    </details>
 
@@ -407,6 +462,21 @@ export const u7Mcq = getCompiledRedesPrimerParcialUnit("u7");
 
    </details>
 
+#### Preguntas de Examen Real — Cátedra Volpi (09/12)
+
+5. **¿Qué es un centro de datos? Definir sus diferentes tipos y al menos un ejemplo de cada uno.** *(Examen 2° Recuperatorio 09/12 — Cátedra Volpi · <a href={withBase("/redes/ejercicios/redes-ej-45/")}>EJ 45</a>)*
+   <details>
+   <summary>Ver respuesta modelo de examen</summary>
+
+   Un **Centro de Datos** es una sala física, edificio o instalación especializada que alberga infraestructura de TI (servidores, almacenamiento y red) con soporte crítico (energía, clima, seguridad) para ejecutar aplicaciones/servicios y gestionar sus datos.
+
+   - **Empresarial (*Enterprise / On-Premises*):** infraestructura alojada y operada en las propias instalaciones para máximo control de seguridad. *Ej.: datacenter propio de **Banco Nación** o **YPF**.*
+   - **De Nube (*Cloud / Hyperscale*):** recursos masivos compartidos (*multi-tenant*) accesibles bajo demanda por Internet. *Ej.: **AWS**, **Microsoft Azure**, **Google Cloud**.*
+   - **Gestionados (*Telco / Colocation*):** espacio físico, energía, clima y conectividad provistos por un operador para que empresas alojen su equipamiento o contraten servicios. *Ej.: **Equinix**, **Cirion**, **Telecom / IPLAN Datacenter**.*
+   - **No confundir con Tiers:** los **tipos** son modelos de propiedad/despliegue (Enterprise, Cloud, Colocation); los **Tiers I–IV** son escalas de redundancia y disponibilidad (Uptime Institute / TIA-942).
+
+   </details>
+
 ### Multiple Choice rápidos — Unidad 4 (Preguntas 16 a 20)
 
 <InteractiveMcqDeck
@@ -487,6 +557,18 @@ export const u7Mcq = getCompiledRedesPrimerParcialUnit("u7");
    <summary>Ver respuesta</summary>
 
    Mostró que el peering gratuito (*settlement-free*) se sostiene únicamente mientras existe reciprocidad de tráfico (ratio $\le 2:1$). Cuando el volumen multimedia vuelve muy asimétrico el intercambio, el peering gratuito pierde viabilidad comercial y deriva en disputas de pago de tránsito o interconexión vía IXP.
+
+   </details>
+
+#### Preguntas de Examen Real — Cátedra Volpi (09/12)
+
+5. **Describir Capa 3 del modelo OSI con todas sus funcionalidades y protocolos.** *(Examen 2° Recuperatorio 09/12 — Cátedra Volpi · <a href={withBase("/redes/ejercicios/redes-ej-44/")}>EJ 44</a>)*
+   <details>
+   <summary>Ver respuesta modelo de examen</summary>
+
+   - **Objetivo y PDU:** provee conectividad lógica extremo a extremo y selección de ruta entre redes distintas (PDU = **Paquete**; equipo = **Router**).
+   - **Funcionalidades:** (1) direccionamiento lógico jerárquico (IPv4/IPv6, subnetting/CIDR); (2) enrutamiento (*routing*, plano de control); (3) reenvío (*forwarding*, plano de datos); (4) encapsulamiento/desencapsulamiento E2E; (5) fragmentación según MTU (en IPv6 solo en origen); (6) control de bucles (`TTL`/`Hop Limit`); (7) notificación de errores y diagnóstico.
+   - **Protocolos:** **IPv4 / IPv6** (enrutables), **ICMP / ICMPv6** (diagnóstico/error), **ARP / NDP** (resolución L3$\leftrightarrow$L2), **OSPF, RIP, EIGRP, IS-IS** (IGP), **BGP** (EGP entre AS) e **IPsec** (seguridad L3).
 
    </details>
 
@@ -575,6 +657,21 @@ export const u7Mcq = getCompiledRedesPrimerParcialUnit("u7");
    1. Integra TLS 1.3 en el *handshake* reduciendo la apertura a 1-RTT/0-RTT.
    2. Multiplexa *streams* independientes eliminando el *Head-of-Line Blocking* a nivel de transporte.
    3. Usa un *Connection ID* lógico que preserva la sesión al cambiar de IP (Wi-Fi ↔ celular).
+
+   </details>
+
+#### Preguntas de Examen Real — Cátedra Volpi (09/12)
+
+5. **Explicar protocolos de QoS usados para la transmisión de voz.** *(Final 09/12 — Cátedra Volpi · <a href={withBase("/redes/ejercicios/redes-ej-41/")}>EJ 41</a>)*
+   <details>
+   <summary>Ver respuesta modelo de examen</summary>
+
+   La voz requiere **latencia $< 150\text{ ms}$**, **jitter $< 30\text{ ms}$** y **pérdida $< 1\%$**:
+   - **UDP (L4):** sin conexión ni retransmisiones ni handshake (cabecera de 8 B).
+   - **RTP / RTCP:** **RTP** sobre UDP agrega *timestamps* y números de secuencia para reconstruir el audio y compensar el *jitter*; **RTCP** reporta métricas de calidad (pérdida, jitter, RTT).
+   - **DiffServ / DSCP (L3):** marca paquetes por clase sin estado por flujo; la voz usa **EF (*Expedited Forwarding*, DSCP 46)** con cola de prioridad estricta (LLQ).
+   - **IntServ + RSVP (L3):** reserva explícita de ancho de banda extremo a extremo por flujo (menos escalable).
+   - **IEEE 802.1p / CoS (L2) y WAN:** prioridad **5** en tramas 802.1Q; en operador **MPLS (EXP/TC)**, **SD-WAN (SLA Routing)** o **ATM CBR** (*legacy*).
 
    </details>
 

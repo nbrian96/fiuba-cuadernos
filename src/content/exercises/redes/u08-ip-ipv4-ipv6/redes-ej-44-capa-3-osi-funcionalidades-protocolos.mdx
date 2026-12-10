@@ -1,0 +1,64 @@
+---
+id: "redes-ej-44"
+courseId: "redes"
+number: 44
+title: "Capa 3 del Modelo OSI (Red): Funcionalidades y Protocolos"
+unit: "u08-ip-ipv4-ipv6"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 2
+origin: "Examen (2° Recuperatorio 1P) 09/12/2026 — Cátedra Volpi (Ejercicio 1)"
+isParcial: true
+examIds:
+  - "redes-primer-parcial"
+relatedResourceIds:
+  - "redes-presentacion-03"
+  - "redes-presentacion-09"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Describir CAPA 3 del modelo OSI con todas sus funcionalidades y protocolos.
+
+**Qué está evaluando la cátedra**  
+Dominio de la Capa de Red (Capa 3 OSI): su objetivo de conectividad extremo a extremo entre redes distintas, sus funciones operativas concretas y la clasificación de los protocolos que operan o asisten en este nivel.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-44">
+
+## 1. Descripción General de la Capa 3 (Capa de Red)
+
+* **Objetivo:** proveer conectividad lógica **extremo a extremo (*end-to-end*)** y selección de mejor camino entre dos sistemas finales ubicados en **redes diferentes**.
+* **PDU:** **Paquete** (datagrama).
+* **Dispositivo principal:** **Router** (y switches multicapa L3).
+
+---
+
+## 2. Funcionalidades Principales de la Capa 3
+
+1. **Direccionamiento lógico jerárquico:** asigna direcciones únicas de red y host (IPv4 / IPv6) independientes del hardware físico, permitiendo agrupar redes (*subnetting*, CIDR/VLSM).
+2. **Enrutamiento (*Routing* — Plano de Control):** calcula y mantiene la tabla de rutas mediante rutas estáticas o protocolos dinámicos para elegir el mejor camino hacia redes remotas.
+3. **Reenvío (*Forwarding* — Plano de Datos):** toma cada paquete entrante, consulta la tabla de enrutamiento (*Longest Prefix Match*), decrementa el `TTL` / `Hop Limit` y lo conmuta hacia la interfaz de salida correspondiente.
+4. **Encapsulamiento y desencapsulamiento:** recibe segmentos de Capa 4, agrega la cabecera de Capa 3 (IP origen/destino invariables E2E) y los entrega a Capa 2 (donde las direcciones MAC cambian salto a salto).
+5. **Fragmentación y reensamblado (según MTU):** en IPv4 los routers pueden fragmentar paquetes que superan la MTU del enlace; en IPv6 lo realiza únicamente el origen (mediante PMTUD).
+6. **Control de bucle de vida:** evita que los paquetes circulen indefinidamente mediante el campo **TTL** (IPv4) o **Hop Limit** (IPv6).
+7. **Diagnóstico y notificación de errores:** reporta destinos inalcanzables, tiempo excedido o redirecciones (base de `ping` y `traceroute`).
+
+---
+
+## 3. Protocolos de la Capa 3
+
+| Categoría | Protocolos | Rol puntual |
+| :--- | :--- | :--- |
+| **Transporte de paquetes (enrutables)** | **IPv4** (32 bits) e **IPv6** (128 bits) | Protocolos principales no orientados a conexión (*best effort*) encargados del direccionamiento y envío de paquetes. |
+| **Control y diagnóstico** | **ICMP** / **ICMPv6** | Mensajes de error y control (`Echo Request/Reply`, `Time Exceeded`, `Destination Unreachable`; en IPv6 incluye **NDP**). |
+| **Resolución L3 $\leftrightarrow$ L2** | **ARP** (IPv4) / **NDP** (IPv6) | Resuelven la dirección física (MAC) asociada a una IP en el mismo enlace local. |
+| **Enrutamiento interior (IGP)** | **OSPF**, **RIP**, **EIGRP**, **IS-IS** | Intercambian rutas dentro de un mismo Sistema Autónomo (AS). |
+| **Enrutamiento exterior (EGP)** | **BGP** (*Border Gateway Protocol*) | Intercambio de rutas entre Sistemas Autónomos en Internet (basado en `AS-Path` y políticas). |
+| **Seguridad en Capa 3** | **IPsec** (AH / ESP) | Cifrado, autenticación e integridad de paquetes IP (túneles VPN). |
+
+</SolutionDrawer>

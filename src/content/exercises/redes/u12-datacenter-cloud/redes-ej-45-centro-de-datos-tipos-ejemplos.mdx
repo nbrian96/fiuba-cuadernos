@@ -1,0 +1,50 @@
+---
+id: "redes-ej-45"
+courseId: "redes"
+number: 45
+title: "Centros de Datos (Datacenters): Definición, Tipos y Ejemplos"
+unit: "u12-datacenter-cloud"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 2
+origin: "Examen (2° Recuperatorio 1P) 09/12/2026 — Cátedra Volpi (Ejercicio 2)"
+isParcial: true
+examIds:
+  - "redes-primer-parcial"
+relatedResourceIds:
+  - "redes-presentacion-07"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+¿Qué es un centro de datos? Definir sus diferentes tipos y definir al menos un ejemplo de cada uno.
+
+**Qué está evaluando la cátedra**  
+Definición precisa de Centro de Datos según la presentación de cátedra y clasificación de los modelos de despliegue (Empresarial, Nube/Hyperscale y Gestionado/Colocation) con ejemplos reales concretos.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-45">
+
+## 1. ¿Qué es un Centro de Datos (*Datacenter*)?
+
+Es una **sala física, edificio o instalación especializada** que alberga infraestructura informática (servidores, almacenamiento, equipos de red) junto con sistemas de soporte crítico (energía ininterrumpida, refrigeración, seguridad física y conectividad redundante) para **crear, ejecutar y entregar aplicaciones y servicios**, además de **almacenar y gestionar los datos** asociados.
+
+---
+
+## 2. Tipos de Centros de Datos y Ejemplos
+
+| Tipo de Datacenter | Definición puntual | Ejemplos concretos |
+| :--- | :--- | :--- |
+| **1. Empresarial (*Enterprise / On-Premises*)** | Toda la infraestructura de TI y los datos se alojan y operan dentro de las **propias instalaciones** de la organización. Se elige cuando se requiere máximo control sobre seguridad, cumplimiento normativo o baja latencia interna. | Datacenter propio de un banco o gran corporación (ej.: **Banco Nación**, **YPF**, o sala de servidores propia de una universidad/organismo público). |
+| **2. De Nube (*Cloud Computing / Hyperscale*)** | Instalaciones masivas que albergan recursos de TI virtualizados para **uso compartido (multi-tenant)** de decenas de miles o millones de clientes bajo demanda a través de Internet (modelos IaaS, PaaS, SaaS). | **AWS (Amazon Web Services)**, **Microsoft Azure**, **Google Cloud Platform (GCP)**. |
+| **3. Gestionados (*Telco / Colocation*)** | Infraestructura física (espacio en racks, energía, clima, seguridad y conectividad) desplegada y administrada por un **operador de telecomunicaciones o proveedor especializado**, donde empresas (ej. PyMEs o bancos como sitio de contingencia) alojan sus propios servidores o contratan servicios gestionados. | **Equinix**, **Cirion** (ex Lumen/Level 3), **Telecom / IPLAN Datacenter**. |
+
+*(Nota complementaria: en arquitecturas modernas también se suman los **Edge Datacenters**, micro-centros ubicados cerca del usuario/planta para procesar tráfico con latencia mínima en 5G o IIoT).*
+
+**Aclaración clave de examen (Tipos vs. Tiers):** No confundir los **tipos** de Centros de Datos (modelos de propiedad y despliegue: Empresarial, Nube/Hyperscale y Gestionado/Colocation) con los **Tiers I–IV** (escalas de disponibilidad, redundancia y tolerancia a fallas según Uptime Institute / ANSI/TIA-942). Solo desarrollar Tiers si el enunciado pide niveles de disponibilidad o escalas.
+
+</SolutionDrawer>

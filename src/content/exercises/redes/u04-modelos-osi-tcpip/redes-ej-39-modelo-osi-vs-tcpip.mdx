@@ -1,0 +1,60 @@
+---
+id: "redes-ej-39"
+courseId: "redes"
+number: 39
+title: "Modelo OSI y Contraste con la Arquitectura TCP/IP"
+unit: "u04-modelos-osi-tcpip"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 2
+origin: "Final 09/12/2026 — Cátedra Volpi (Ejercicio 1)"
+isParcial: true
+examIds:
+  - "redes-primer-parcial"
+  - "redes-examen-integrador"
+relatedResourceIds:
+  - "redes-presentacion-03"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar modelo OSI y contrastarlo con TCP/IP.
+
+**Qué está evaluando la cátedra**  
+Comprensión de la arquitectura por capas, identificación exacta de las 7 capas del modelo de referencia OSI (funciones y PDUs) y comparación puntual frente al modelo práctico TCP/IP de 4 capas.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-39">
+
+## 1. Modelo de Referencia OSI (Open Systems Interconnection — ISO)
+
+Modelo conceptual de **7 capas** independientes que estandariza la comunicación entre sistemas heterogéneos mediante **encapsulamiento** descendente (en origen) y **desencapsulamiento** ascendente (en destino):
+
+| Capa | Nombre | Función principal | PDU | Ejemplos / Protocolos |
+| :---: | :--- | :--- | :---: | :--- |
+| **7** | **Aplicación** | Interfaz entre las aplicaciones del usuario y la red. | Datos | HTTP, DNS, SMTP, FTP, SSH |
+| **6** | **Presentación** | Traducción de formatos, compresión y cifrado/descifrado. | Datos | TLS/SSL, JPEG, ASCII, UTF-8 |
+| **5** | **Sesión** | Establece, gestiona, sincroniza y cierra sesiones entre aplicaciones. | Datos | NetBIOS, RPC, control de diálogo |
+| **4** | **Transporte** | Comunicación extremo a extremo entre procesos (puertos), control de flujo y errores. | Segmento / Datagrama | TCP, UDP |
+| **3** | **Red** | Direccionamiento lógico jerárquico y enrutamiento entre redes distintas. | Paquete | IPv4, IPv6, ICMP, OSPF, BGP |
+| **2** | **Enlace de Datos** | Direccionamiento físico (MAC), armado de tramas, acceso al medio y detección de errores. | Trama | Ethernet (802.3), Wi-Fi (802.11), PPP |
+| **1** | **Física** | Transmisión de bits sobre el medio físico (señales eléctricas, ópticas o radio). | Bits | Cobre UTP, Fibra Óptica, RF |
+
+---
+
+## 2. Contraste: Modelo OSI vs. Arquitectura TCP/IP
+
+| Criterio | Modelo OSI | Arquitectura TCP/IP |
+| :--- | :--- | :--- |
+| **Origen y naturaleza** | Modelo **teórico/referencial** (ISO). Se definió el modelo antes que los protocolos. | Arquitectura **práctica/de facto** (IETF / DoD). Primero surgieron los protocolos y luego el modelo. |
+| **Cantidad de capas** | **7 capas**. | **4 capas**: Acceso a Red, Internet, Transporte y Aplicación. |
+| **Equivalencia de capas superiores** | Separa **Aplicación (7), Presentación (6) y Sesión (5)**. | Las unifica todas en la capa de **Aplicación** (las aplicaciones implementan formato/sesión). |
+| **Equivalencia de capas inferiores** | Separa **Enlace de Datos (2) y Física (1)**. | Las agrupa en **Acceso a Red** (o Interfaz de Red). |
+| **Capa de Red / Internet** | Soporta servicios orientados a conexión y no orientados a conexión. | **IP** es estrictamente **no orientado a conexión** (*best effort*); la confiabilidad se delega a TCP. |
+| **Adopción real** | Herramienta pedagógica y de diagnóstico universal. | Estándar real sobre el que funciona **Internet**. |
+
+</SolutionDrawer>

@@ -18,7 +18,7 @@
       "slug": "u02-transmision-datos",
       "name": "Transmisión de Datos y Sistemas de Comunicaciones",
       "order": 2,
-      "exerciseCount": 2,
+      "exerciseCount": 4,
       "inCatalog": true
     },
     {
@@ -32,7 +32,7 @@
       "slug": "u04-modelos-osi-tcpip",
       "name": "Modelos y Arquitecturas de Comunicación: OSI y TCP/IP",
       "order": 4,
-      "exerciseCount": 0,
+      "exerciseCount": 1,
       "inCatalog": true
     },
     {
@@ -46,7 +46,7 @@
       "slug": "u06-cobre-fibra",
       "name": "Infraestructura Física de Redes: Cobre y Fibra Óptica",
       "order": 6,
-      "exerciseCount": 7,
+      "exerciseCount": 8,
       "inCatalog": true
     },
     {
@@ -60,7 +60,7 @@
       "slug": "u08-ip-ipv4-ipv6",
       "name": "Arquitectura y Protocolos IP: IPv4 e IPv6",
       "order": 8,
-      "exerciseCount": 3,
+      "exerciseCount": 4,
       "inCatalog": true
     },
     {
@@ -74,21 +74,21 @@
       "slug": "u10-transporte-servicios",
       "name": "Protocolos de Transporte (TCP/UDP) y Servicios de Internet",
       "order": 10,
-      "exerciseCount": 6,
+      "exerciseCount": 7,
       "inCatalog": true
     },
     {
       "slug": "u11-inalambricas-iot-5g",
       "name": "Redes Inalámbricas, Comunicaciones Móviles, IoT y 5G",
       "order": 11,
-      "exerciseCount": 0,
+      "exerciseCount": 1,
       "inCatalog": true
     },
     {
       "slug": "u12-datacenter-cloud",
       "name": "Redes de Datacenter, Cloud y Edge Computing",
       "order": 12,
-      "exerciseCount": 6,
+      "exerciseCount": 7,
       "inCatalog": true
     },
     {
@@ -102,7 +102,7 @@
       "slug": "u14-sdn-nfv-sdwan",
       "name": "Redes Definidas por Software y Virtualización: SDN, NFV y SD-WAN",
       "order": 14,
-      "exerciseCount": 0,
+      "exerciseCount": 1,
       "inCatalog": true
     },
     {
@@ -124,8 +124,8 @@
     "physicalFiles": 18,
     "pdfs": 18,
     "nonPdfs": 0,
-    "catalogExercises": 38,
-    "parcialExercises": 38,
+    "catalogExercises": 47,
+    "parcialExercises": 47,
     "advancedExercises": 0,
     "interactiveWidgets": 1,
     "elaboratedNotes": 2,

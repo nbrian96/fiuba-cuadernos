@@ -1,0 +1,55 @@
+---
+id: "redes-ej-42"
+courseId: "redes"
+number: 42
+title: "Diferencias entre IoT e IIoT y Características de LoRaWAN"
+unit: "u11-inalambricas-iot-5g"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 2
+origin: "Final 09/12/2026 — Cátedra Volpi (Ejercicio 4)"
+isParcial: true
+examIds:
+  - "redes-examen-integrador"
+relatedResourceIds:
+  - "redes-presentacion-18"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar la diferencia entre IoT con IIoT. Mencionar las características de LoRaWAN.
+
+**Qué está evaluando la cátedra**  
+Distinción clara entre el enfoque de consumo/monitoreo de IoT y las exigencias críticas de entornos industriales OT en IIoT, junto con las características técnicas y arquitectónicas de LoRaWAN frente a otras tecnologías LPWAN.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-42">
+
+## 1. Diferencia entre IoT e IIoT
+
+| Criterio | IoT (*Internet of Things*) | IIoT (*Industrial Internet of Things*) |
+| :--- | :--- | :--- |
+| **Objetivo principal** | Conectar y monitorear objetos físicos cotidianos o comerciales (domótica, *wearables*, ciudad inteligente). | Supervisar, optimizar y automatizar **procesos productivos** en planta (mantenimiento predictivo, control y gestión de activos). |
+| **Entorno de operación** | Residencial, comercial o urbano (**IT / consumo**). | Entorno industrial (**OT**), con exigencias de robustez ambiental y electromagnética. |
+| **Criticidad y tolerancia a fallas** | Fallas moderadas; latencia y disponibilidad no suelen ser críticas para la seguridad física. | **Alta disponibilidad**, recuperación rápida ante fallas, baja latencia/jitter y **determinismo** cuando hay lazos de control. |
+| **Impacto de un fallo** | Incomodidad para el usuario o pérdida puntual de datos. | Parada de planta, pérdidas económicas graves, daño a maquinaria o riesgo para la seguridad humana. |
+| **Ciberseguridad y ciclo de vida** | Actualizaciones frecuentes; menor vida útil de dispositivos. | Ciclos de vida largos (10–20 años); segmentación IT/OT y normativa industrial (**IEC 62443**). |
+| **Tecnologías y protocolos** | Wi-Fi, BLE, Zigbee, LoRaWAN, HTTP/MQTT hacia la nube. | Gateways y buses industriales (**Modbus, HART, PROFINET, EtherNet/IP**), **OPC UA**, **MQTT** y **Edge Computing**. |
+
+---
+
+## 2. Características de LoRaWAN
+
+* **LoRa vs. LoRaWAN:** **LoRa** es la modulación de radio física basada en *Chirp Spread Spectrum* (**CSS**); **LoRaWAN** es el **protocolo de capa MAC y arquitectura de red** (tipo **LPWAN**) que opera sobre LoRa.
+* **Largo alcance y ultrabajo consumo:** cobertura de **2–5 km** en entornos urbanos y **10–15+ km** en zonas rurales, con autonomía de **años usando baterías** pequeñas.
+* **Bajo ancho de banda:** diseñado para mensajes pequeños y esporádicos (telemetría de sensores), no para video ni control determinístico en tiempo real.
+* **Espectro no licenciado:** opera en bandas **ISM sub-GHz** (por ejemplo, 915 MHz en América, 868 MHz en Europa), sin costo de licencia de espectro.
+* **Redes privadas o públicas:** permite desplegar infraestructura propia (a diferencia de **Sigfox**, que depende de conectividad administrada por operadores).
+* **Arquitectura estrella de estrellas:** los dispositivos finales transmiten por radio hacia **gateways**, que reenvían por IP hacia un **Network Server** y un **Application Server**.
+* **Comunicación bidireccional y seguridad:** soporta dispositivos **Clase A, B y C** según latencia de bajada vs. consumo, ajuste adaptativo de tasa (**ADR**) y cifrado **AES-128** extremo a extremo.
+
+</SolutionDrawer>

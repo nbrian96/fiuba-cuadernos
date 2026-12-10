@@ -1,0 +1,56 @@
+---
+id: "redes-ej-41"
+courseId: "redes"
+number: 41
+title: "Protocolos y Mecanismos de QoS para Transmisión de Voz (VoIP)"
+unit: "u10-transporte-servicios"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Final 09/12/2026 — Cátedra Volpi (Ejercicio 3)"
+isParcial: true
+examIds:
+  - "redes-primer-parcial"
+  - "redes-examen-integrador"
+relatedResourceIds:
+  - "redes-presentacion-10"
+  - "redes-presentacion-12"
+  - "redes-presentacion-13"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar protocolos de QoS usados para la transmisión de voz.
+
+**Qué está evaluando la cátedra**  
+Comprensión de los requerimientos de tiempo real de la voz sobre IP (latencia, *jitter* y pérdida) y dominio de los protocolos que permiten transportar, señalizar, clasificar y priorizar tráfico de voz en LAN, WAN y redes de operadores.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-41">
+
+## 1. Requisitos Críticos de la Transmisión de Voz (VoIP)
+
+El tráfico de voz en tiempo real es **sensible al retardo y a la variación del retardo**, pero tolera pequeñas pérdidas sin retransmisión:
+* **Latencia unidireccional (E2E):** $< 150\text{ ms}$.
+* **Jitter (variación del retardo):** $< 30\text{ ms}$.
+* **Pérdida de paquetes:** $< 1\%$.
+
+---
+
+## 2. Protocolos Usados para Transporte y QoS de Voz
+
+| Capa / Ámbito | Protocolo / Mecanismo | Función puntual en QoS para voz |
+| :--- | :--- | :--- |
+| **Transporte (L4)** | **UDP** | Protocolo sin conexión ni retransmisiones ni handshake; minimiza latencia y *overhead* (8 bytes). |
+| **Media en tiempo real** | **RTP** (*Real-time Transport Protocol*) | Corre sobre UDP; agrega **números de secuencia** y **marcas de tiempo (*timestamps*)** para reordenar paquetes, reconstruir la cadencia de audio y compensar el *jitter* mediante *jitter buffers*. |
+| **Control de calidad** | **RTCP** (*RTP Control Protocol*) | Acompaña a RTP intercambiando métricas de calidad (pérdida de paquetes, *jitter* y RTT) para ajustar códecs o monitorear SLA. |
+| **Red (L3 — Modelo DiffServ)** | **DiffServ / DSCP** | Marca los paquetes IP en la cabecera (campo DSCP) por clase de servicio sin mantener estado por flujo. La voz usa **EF (*Expedited Forwarding*, DSCP 46)** con cola de prioridad estricta (**LLQ**) para evitar demoras. |
+| **Red (L3 — Modelo IntServ)** | **IntServ + RSVP** | Reserva explícita de ancho de banda extremo a extremo por cada flujo antes de transmitir; garantiza QoS estricta pero escala mal en redes grandes. |
+| **Enlace LAN (L2)** | **IEEE 802.1p / CoS** | Prioriza tramas de voz en switches (campo PCP de 3 bits en tramas **802.1Q**, típicamente prioridad **5 — Voz**). |
+| **WAN / Operador** | **MPLS (EXP/TC) · SD-WAN · ATM CBR** | **MPLS** mapea prioridades en el campo EXP/TC de la etiqueta; **SD-WAN** enruta dinámicamente por SLA (latencia, *jitter*, pérdida); en redes *legacy*, **ATM CBR** garantizaba tasa constante. |
+
+</SolutionDrawer>
