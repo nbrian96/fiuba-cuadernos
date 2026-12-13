@@ -18,7 +18,7 @@ export function compileMcqRichText(text: string): string {
 
       return escapeHtml(segment)
         .replace(/`([^`\n]+?)`/g, "<code>$1</code>")
-        .replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*\*((?:(?!\*\*(?!\*))[^\n])+?)\*\*(?!\*)/g, "<strong>$1</strong>")
         .replace(/\*([^*\n]+?)\*/g, "<em>$1</em>")
         .replace(/\n\n+/g, "<br /><br />")
         .replace(/\n/g, "<br />");

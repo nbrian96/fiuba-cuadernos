@@ -38,7 +38,7 @@ function compileText(text: string): string {
         return renderInlineMathTextToHtml(segment);
       }
       return segment
-        .replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*\*((?:(?!\*\*(?!\*))[^\n])+?)\*\*(?!\*)/g, "<strong>$1</strong>")
         .replace(/`([^`\n]+?)`/g, "<code>$1</code>")
         .replace(/\n\n+/g, "<br /><br />")
         .replace(/\n/g, "<br />");

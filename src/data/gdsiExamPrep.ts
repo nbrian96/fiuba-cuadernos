@@ -49,7 +49,7 @@ function formatInlineMarkdownOutsideMath(text: string): string {
         return part;
       }
       return part
-        .replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*\*((?:(?!\*\*(?!\*))[^\n])+?)\*\*(?!\*)/g, "<strong>$1</strong>")
         .replace(/\*([^*\n]+?)\*/g, "<em>$1</em>")
         .replace(/\n\n+/g, "<br /><br />")
         .replace(/\n/g, "<br />");

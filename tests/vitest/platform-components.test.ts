@@ -19,6 +19,10 @@ import {
   getCheatsheetSections,
 } from "@/data/cheatsheets";
 import { getCompiledGdsiExamUnits } from "@/data/gdsiExamPrep";
+import {
+  getGdsiEval1Parciales,
+  getCompiledGdsiEval1Units,
+} from "@/data/gdsiEval1";
 import { ExamPrepControlBar } from "@/components/platform/ExamPrepControlBar";
 import { ActiveRecallCards } from "@/components/platform/ActiveRecallCards";
 import { InteractiveMcqDeck } from "@/components/platform/InteractiveMcqDeck";
@@ -561,5 +565,29 @@ describe("Platform pure utilities and SSR component rendering (Etapa 3)", () => 
       }),
     );
     expect(mcqHtml).toContain("Aciertos: 0 / 6");
+  });
+
+  it("renders nested bold+italic markdown cleanly in gdsiEval1 without stray asterisks", () => {
+    const ev1Units = getCompiledGdsiEval1Units();
+    const p1 = ev1Units[0]?.recallItems[0];
+    expect(p1).toBeDefined();
+    expect(p1!.answerHtml).toContain("<strong>Release (<em>Control by Release</em>):</strong>");
+    expect(p1!.answerHtml).toContain("<em>deadline</em>");
+    expect(p1!.answerHtml).not.toContain("*Release");
+    expect(p1!.answerHtml).not.toContain("deadline*");
+
+    for (const unit of ev1Units) {
+      for (const item of unit.recallItems) {
+        expect(item.answerHtml).not.toMatch(/(?<!\*)\*[A-Za-zÁÉÍÓÚáéíóú]/);
+      }
+    }
+
+    const parciales = getGdsiEval1Parciales();
+    for (const exam of parciales) {
+      for (const q of exam.questions) {
+        expect(q.solutionHtml).not.toContain("*Release");
+        expect(q.solutionHtml).not.toContain("deadline*");
+      }
+    }
   });
 });
