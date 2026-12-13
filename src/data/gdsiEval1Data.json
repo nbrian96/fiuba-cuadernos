@@ -1367,55 +1367,55 @@
   ],
   "checklist": [
     {
-      "id": "chk_gdsi_ev1_01",
+      "id": "chk_30f8bb060688c5d7",
       "sectionId": "checklist-evaluacion-1",
       "sectionTitle": "Checklist Innegociable — Evaluación 1 (Producto)",
       "label": "Distinguir **Proyecto, Producto y Proceso** y diagnosticar las **3 dimensiones de Artful Making** (Innovación, Repetición Confiable y Costo de Iteración) junto a *Control by Release* y *Play*."
     },
     {
-      "id": "chk_gdsi_ev1_02",
+      "id": "chk_13519e0a3ad4c375",
       "sectionId": "checklist-evaluacion-1",
       "sectionTitle": "Checklist Innegociable — Evaluación 1 (Producto)",
       "label": "Diferenciar **Output** (costo), **Outcome** (cambio de conducta observable) e **Impact** (negocio), y articular el **Product Vision Board** con los **4 riesgos de Marty Cagan**."
     },
     {
-      "id": "chk_gdsi_ev1_03",
+      "id": "chk_d31960871e3dd37a",
       "sectionId": "checklist-evaluacion-1",
       "sectionTitle": "Checklist Innegociable — Evaluación 1 (Producto)",
       "label": "Ubicar experimentos empíricos en el **ciclo de Jeff Patton** (*Sense, Focus, Discovery, Delivery*), aplicar **The Mom Test** y evitar las trampas **Usabilidad ≠ Deseabilidad** y **Concierge vs. Wizard of Oz** (ninguno valida factibilidad técnica)."
     },
     {
-      "id": "chk_gdsi_ev1_04",
+      "id": "chk_82f7b40d1fdb7aab",
       "sectionId": "checklist-evaluacion-1",
       "sectionTitle": "Checklist Innegociable — Evaluación 1 (Producto)",
       "label": "Aplicar **Slicing Vertical** (INVEST) frente al antipatrón horizontal y construir/diagnosticar un **Example Map** (Amarilla, Azul, Verde, Roja) reconociendo épicas (muchas azules) y falta de DoR (muchas rojas)."
     },
     {
-      "id": "chk_gdsi_ev1_05",
+      "id": "chk_4ebff012f338642c",
       "sectionId": "checklist-evaluacion-1",
       "sectionTitle": "Checklist Innegociable — Evaluación 1 (Producto)",
       "label": "Separar responsabilidades en **Scrum** (*PO vs. Developers*, *Product Goal*, *Sprint Goal*, **DoD**), no mostrar nunca trabajo sin 100% DoD en la **Sprint Review** y distinguir producto (**Review**) de proceso (**Retrospectiva**)."
     },
     {
-      "id": "chk_gdsi_ev1_06",
+      "id": "chk_e7ef5887b096e734",
       "sectionId": "checklist-evaluacion-1",
       "sectionTitle": "Checklist Innegociable — Evaluación 1 (Producto)",
       "label": "Construir un **User Story Map** bidimensional (Backbone cronológico **no priorizable** + costillas verticales priorizadas) definiendo un **Walking Skeleton / MVP** fin-a-fin y un **Release Plan** consistente."
     },
     {
-      "id": "chk_gdsi_ev1_07",
+      "id": "chk_886292fec4c6a8cc",
       "sectionId": "checklist-evaluacion-1",
       "sectionTitle": "Checklist Innegociable — Evaluación 1 (Producto)",
       "label": "Justificar la estimación relativa ante el **Cono de Incertidumbre** ($0.25\\times$ a $4\\times$) usando **Story Points**, **Planning Poker** (sin promediar divergencias), **Spikes** time-boxed y **Slack** transparente frente a colchones ocultos."
     },
     {
-      "id": "chk_gdsi_ev1_08",
+      "id": "chk_13a75473802e553e",
       "sectionId": "checklist-evaluacion-1",
       "sectionTitle": "Checklist Innegociable — Evaluación 1 (Producto)",
       "label": "Calcular la **Exposición al Riesgo** ($E = P \\times I$), seleccionar entre las **5 estrategias de tratamiento** (Mitigación, Evitación, Transferencia, Contingencia, Aceptación) y recortar alcance con **MoSCoW** ante fecha fija sin sacrificar la DoD."
     },
     {
-      "id": "chk_gdsi_ev1_09",
+      "id": "chk_e49e88c72d4dc7ff",
       "sectionId": "checklist-evaluacion-1",
       "sectionTitle": "Checklist Innegociable — Evaluación 1 (Producto)",
       "label": "Aplicar **Team Topologies** (4 tipos, 3 modos, **Maniobra Inversa de Conway** y **Consentimiento** de Tobias Mayer), las **5 fases de Retrospectiva** (Derby & Larsen) y diseñar métricas con **GQM** y **DORA** evitando métricas de vanidad, **falso flujo ágil** y la **Ley de Goodhart**."

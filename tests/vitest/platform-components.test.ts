@@ -20,9 +20,11 @@ import {
 } from "@/data/cheatsheets";
 import { getCompiledGdsiExamUnits } from "@/data/gdsiExamPrep";
 import {
+  getGdsiEval1Checklist,
   getGdsiEval1Parciales,
   getCompiledGdsiEval1Units,
 } from "@/data/gdsiEval1";
+import { createProgressStore, isValidChecklistId } from "@/stores/progressStore";
 import { ExamPrepControlBar } from "@/components/platform/ExamPrepControlBar";
 import { ActiveRecallCards } from "@/components/platform/ActiveRecallCards";
 import { InteractiveMcqDeck } from "@/components/platform/InteractiveMcqDeck";
@@ -30,6 +32,7 @@ import { AutomatonSimulator } from "@/components/simulators/tda/AutomatonSimulat
 import { TuringMachineSimulator } from "@/components/simulators/tda/TuringMachineSimulator";
 import {
   CheatsheetManifestSchema,
+  ChecklistIdSchema,
   InteractiveAndNotesManifestSchema,
   PROVENANCE_VALUES,
   ENTITY_TYPE_VALUES,
@@ -589,5 +592,25 @@ describe("Platform pure utilities and SSR component rendering (Etapa 3)", () => 
         expect(q.solutionHtml).not.toContain("deadline*");
       }
     }
+  });
+
+  it("validates and persists all gdsiEval1 checklist items in progressStore", () => {
+    const items = getGdsiEval1Checklist();
+    expect(items).toHaveLength(9);
+
+    const seenIds = new Set<string>();
+    const store = createProgressStore();
+    for (const item of items) {
+      expect(ChecklistIdSchema.safeParse(item.id).success).toBe(true);
+      expect(isValidChecklistId(item.id)).toBe(true);
+      expect(seenIds.has(item.id)).toBe(false);
+      seenIds.add(item.id);
+
+      const updated = store.setChecklistItem("gdsi", item.id, true);
+      expect(updated[item.id]).toBe(true);
+    }
+
+    const persisted = store.getChecklistState("gdsi");
+    expect(Object.keys(persisted)).toHaveLength(9);
   });
 });
