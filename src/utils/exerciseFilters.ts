@@ -1,5 +1,14 @@
-import type { CourseManifest, ExerciseFrontmatter, StudyMode } from "@/schemas/academic";
+import type {
+  CourseManifest,
+  ExerciseFrontmatter,
+  ParcialScope,
+  StudyMode,
+} from "@/schemas/academic";
 import { withBase } from "@/utils/paths";
+
+export function getParcialScopeLabel(scope: ParcialScope): string {
+  return scope === "primer-parcial" ? "1.º Parcial" : "2.º Parcial";
+}
 
 export interface ExerciseFilterItem {
   id: string;
@@ -14,6 +23,7 @@ export interface ExerciseFilterItem {
   difficulty: ExerciseFrontmatter["difficulty"];
   origin: string;
   isParcial: boolean;
+  parcialScope?: ParcialScope;
   detailHref: string;
   excerpt?: string;
 }
@@ -23,6 +33,7 @@ export interface ExerciseFilterCriteria {
   difficulty: "all" | 1 | 2 | 3 | 4 | 5;
   unit: "all" | string;
   onlyParcial: boolean;
+  parcialScope?: "all" | ParcialScope;
   query: string;
 }
 
@@ -33,6 +44,8 @@ export interface ExerciseFilterSummary {
   masteredVisibleCount: number;
   emergencyCount: number;
   tacticalCount: number;
+  parcial1Count: number;
+  parcial2Count: number;
   progressPercent: number;
 }
 
@@ -57,6 +70,13 @@ export function matchesExerciseQuery(
   const query = rawQuery.trim().toLowerCase();
   if (!query) return true;
 
+  const scopeTerms =
+    item.parcialScope === "primer-parcial"
+      ? "primer parcial 1er parcial 1.º parcial evaluacion 1"
+      : item.parcialScope === "segundo-parcial"
+        ? "segundo parcial 2do parcial 2.º parcial evaluacion 2"
+        : "";
+
   const haystack = [
     item.id,
     item.title,
@@ -64,6 +84,7 @@ export function matchesExerciseQuery(
     item.unit,
     item.unitName ?? "",
     item.excerpt ?? "",
+    scopeTerms,
     item.number !== null ? `ej ${item.number}` : "",
     item.number !== null ? `ejercicio ${item.number}` : "",
     item.number !== null ? `#${item.number}` : "",
@@ -92,6 +113,13 @@ export function filterExercises(
     if (criteria.onlyParcial && !item.isParcial) {
       return false;
     }
+    if (
+      criteria.parcialScope &&
+      criteria.parcialScope !== "all" &&
+      item.parcialScope !== criteria.parcialScope
+    ) {
+      return false;
+    }
     if (!matchesExerciseQuery(item, criteria.query)) {
       return false;
     }
@@ -107,11 +135,15 @@ export function computeFilterSummary(
   let emergencyCount = 0;
   let tacticalCount = 0;
   let masteredTotalCount = 0;
+  let parcial1Count = 0;
+  let parcial2Count = 0;
 
   for (const item of allItems) {
     if (item.priority === "imprescindible") emergencyCount++;
     if (matchesStudyMode(item, "tactical", masteredIds)) tacticalCount++;
     if (masteredIds.has(item.id)) masteredTotalCount++;
+    if (item.parcialScope === "primer-parcial") parcial1Count++;
+    if (item.parcialScope === "segundo-parcial") parcial2Count++;
   }
 
   let masteredVisibleCount = 0;
@@ -130,6 +162,8 @@ export function computeFilterSummary(
     masteredVisibleCount,
     emergencyCount,
     tacticalCount,
+    parcial1Count,
+    parcial2Count,
     progressPercent,
   };
 }
@@ -166,6 +200,7 @@ export function toExerciseFilterItems(
     difficulty: entry.data.difficulty,
     origin: entry.data.origin,
     isParcial: entry.data.isParcial,
+    parcialScope: entry.data.parcialScope,
     detailHref: withBase(`/${courseId}/ejercicios/${entry.data.id}/`),
   }));
 }

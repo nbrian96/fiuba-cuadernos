@@ -73,6 +73,10 @@ export const PracticeStatusSchema = z.enum(["solved", "todo", "guide"]);
 
 export const PrioritySchema = z.enum(["imprescindible", "importante"]);
 
+export const PARCIAL_SCOPE_VALUES = ["primer-parcial", "segundo-parcial"] as const;
+export const ParcialScopeSchema = z.enum(PARCIAL_SCOPE_VALUES);
+export type ParcialScope = z.infer<typeof ParcialScopeSchema>;
+
 export const DifficultySchema = z.number().int().min(1).max(5);
 
 export const UnitDefinitionSchema = z.object({
@@ -562,6 +566,7 @@ export const ExerciseFrontmatterSchema = z
     difficulty: DifficultySchema,
     origin: z.string().min(1),
     isParcial: z.boolean(),
+    parcialScope: ParcialScopeSchema.optional(),
     examIds: z.array(SlugSchema).optional(),
     relatedResourceIds: z.array(SlugSchema).optional(),
     legacyPage: z.string().min(1).optional(),

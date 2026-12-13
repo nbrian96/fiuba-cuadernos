@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import type { StudyMode } from "@/schemas/academic";
+import type { ParcialScope, StudyMode } from "@/schemas/academic";
 import { progressStore } from "@/stores/progressStore";
 import {
   computeFilterSummary,
@@ -21,6 +21,7 @@ export interface ExerciseFilterHUDProps {
   units: UnitFilterOption[];
   initialUnit?: string;
   initialOnlyParcial?: boolean;
+  initialParcialScope?: "all" | ParcialScope;
   showSolutionsToggle?: boolean;
 }
 
@@ -30,12 +31,16 @@ export function ExerciseFilterHUD({
   units,
   initialUnit = "all",
   initialOnlyParcial = false,
+  initialParcialScope = "all",
   showSolutionsToggle = false,
 }: ExerciseFilterHUDProps) {
   const [mode, setMode] = useState<StudyMode>("all");
   const [difficulty, setDifficulty] = useState<"all" | 1 | 2 | 3 | 4 | 5>("all");
   const [unit, setUnit] = useState<string>(initialUnit);
   const [onlyParcial, setOnlyParcial] = useState<boolean>(initialOnlyParcial);
+  const [parcialScope, setParcialScope] = useState<"all" | ParcialScope>(
+    initialParcialScope,
+  );
   const [query, setQuery] = useState<string>("");
   const [masteredIds, setMasteredIds] = useState<Set<string>>(() => new Set());
   const [bannerDismissed, setBannerDismissed] = useState(false);
@@ -77,9 +82,10 @@ export function ExerciseFilterHUD({
       difficulty,
       unit,
       onlyParcial,
+      parcialScope,
       query,
     }),
-    [mode, difficulty, unit, onlyParcial, query],
+    [mode, difficulty, unit, onlyParcial, parcialScope, query],
   );
 
   const visibleExercises = useMemo(
@@ -108,6 +114,7 @@ export function ExerciseFilterHUD({
     setDifficulty("all");
     setUnit(initialUnit);
     setOnlyParcial(initialOnlyParcial);
+    setParcialScope(initialParcialScope);
     setQuery("");
     setBannerDismissed(false);
     progressStore.setStudyMode(courseId, "all");
@@ -185,6 +192,45 @@ export function ExerciseFilterHUD({
             </div>
           </div>
         </div>
+
+        {summary.parcial1Count > 0 || summary.parcial2Count > 0 ? (
+          <div className="hud-row">
+            <div
+              className="hud-group"
+              role="group"
+              aria-label="Filtrar por instancia de parcial"
+            >
+              <span className="hud-label">Parcial:</span>
+              <button
+                type="button"
+                className={`btn filter-chip ${parcialScope === "all" ? "is-active" : ""}`.trim()}
+                aria-pressed={parcialScope === "all"}
+                onClick={() => setParcialScope("all")}
+                data-testid="parcial-scope-all"
+              >
+                Todos ({summary.totalExercises})
+              </button>
+              <button
+                type="button"
+                className={`btn filter-chip ${parcialScope === "primer-parcial" ? "is-active" : ""}`.trim()}
+                aria-pressed={parcialScope === "primer-parcial"}
+                onClick={() => setParcialScope("primer-parcial")}
+                data-testid="parcial-scope-primer-parcial"
+              >
+                1.º Parcial ({summary.parcial1Count})
+              </button>
+              <button
+                type="button"
+                className={`btn filter-chip ${parcialScope === "segundo-parcial" ? "is-active" : ""}`.trim()}
+                aria-pressed={parcialScope === "segundo-parcial"}
+                onClick={() => setParcialScope("segundo-parcial")}
+                data-testid="parcial-scope-segundo-parcial"
+              >
+                2.º Parcial ({summary.parcial2Count})
+              </button>
+            </div>
+          </div>
+        ) : null}
 
         <div className="hud-row">
           <div className="hud-group" role="group" aria-label="Filtrar por dificultad">

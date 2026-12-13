@@ -139,6 +139,51 @@ describe("Platform pure utilities and SSR component rendering (Etapa 3)", () => 
     expect(summary.visibleCount).toBe(1);
     expect(summary.masteredVisibleCount).toBe(1);
     expect(summary.progressPercent).toBe(100);
+    expect(summary.parcial1Count).toBe(0);
+    expect(summary.parcial2Count).toBe(0);
+  });
+
+  it("filters and renders parcialScope badges and HUD controls", () => {
+    const scopedExercises: ExerciseFilterItem[] = [
+      { ...SAMPLE_EXERCISES[0], id: "gdsi-ej-01", courseId: "gdsi", parcialScope: "primer-parcial" },
+      { ...SAMPLE_EXERCISES[1], id: "gdsi-ej-35", courseId: "gdsi", number: 35, parcialScope: "segundo-parcial" },
+    ];
+    const emptyMastered = new Set<string>();
+
+    const p1 = filterExercises(
+      scopedExercises,
+      { mode: "all", difficulty: "all", unit: "all", onlyParcial: false, parcialScope: "primer-parcial", query: "" },
+      emptyMastered,
+    );
+    expect(p1.map((e) => e.id)).toEqual(["gdsi-ej-01"]);
+
+    const p2ByQuery = filterExercises(
+      scopedExercises,
+      { mode: "all", difficulty: "all", unit: "all", onlyParcial: false, parcialScope: "all", query: "segundo parcial" },
+      emptyMastered,
+    );
+    expect(p2ByQuery.map((e) => e.id)).toEqual(["gdsi-ej-35"]);
+
+    const summary = computeFilterSummary(scopedExercises, scopedExercises, emptyMastered);
+    expect(summary.parcial1Count).toBe(1);
+    expect(summary.parcial2Count).toBe(1);
+
+    const cardHtml = renderToStaticMarkup(
+      createElement(ExerciseCard, { exercise: scopedExercises[1] }),
+    );
+    expect(cardHtml).toContain("2.º Parcial");
+    expect(cardHtml).toContain("meta-pill--parcial-2");
+
+    const gdsiHudHtml = renderToStaticMarkup(
+      createElement(ExerciseFilterHUD, {
+        courseId: "gdsi",
+        exercises: scopedExercises,
+        units: [{ slug: "greedy", name: "Greedy" }],
+      }),
+    );
+    expect(gdsiHudHtml).toContain("parcial-scope-primer-parcial");
+    expect(gdsiHudHtml).toContain("1.º Parcial (1)");
+    expect(gdsiHudHtml).toContain("2.º Parcial (1)");
   });
 
   it("runs the full 20-question quiz engine over tda-entrenador-30s.yaml", () => {
@@ -271,6 +316,7 @@ describe("Platform pure utilities and SSR component rendering (Etapa 3)", () => 
     );
     expect(hudHtml).toContain("Emergencia (1)");
     expect(hudHtml).toContain("Todos (2)");
+    expect(hudHtml).not.toContain("parcial-scope-primer-parcial");
 
     const quiz = QuizManifestSchema.parse(
       loadYaml(

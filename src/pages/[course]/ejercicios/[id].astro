@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import CourseLayout from "@/layouts/CourseLayout.astro";
 import ProvenanceBadge from "@/components/platform/ProvenanceBadge";
 import ExerciseMasteryToggle from "@/components/platform/ExerciseMasteryToggle";
+import { getParcialScopeLabel } from "@/utils/exerciseFilters";
 import { buildMaterialViewerUrl, withBase } from "@/utils/paths";
 
 export async function getStaticPaths() {
@@ -103,6 +104,19 @@ const stars = "★".repeat(entry.data.difficulty);
             {stars} ({entry.data.difficulty}/5)
           </span>
           <span class="meta-pill">{unitName}</span>
+          {
+            entry.data.parcialScope ? (
+              <span
+                class={`meta-pill ${
+                  entry.data.parcialScope === "primer-parcial"
+                    ? "meta-pill--parcial-1"
+                    : "meta-pill--parcial-2"
+                }`}
+              >
+                {getParcialScopeLabel(entry.data.parcialScope)}
+              </span>
+            ) : null
+          }
           {
             entry.data.isParcial ? (
               <span class="meta-pill meta-pill--parcial">Parcial real</span>

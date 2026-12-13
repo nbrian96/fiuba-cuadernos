@@ -427,6 +427,18 @@
     border-color: var(--info);
   }
 
+  .meta-pill--parcial-1 {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .meta-pill--parcial-2 {
+    background-color: var(--advanced-bg);
+    color: var(--advanced);
+    border-color: var(--advanced);
+  }
+
   .meta-pill--preserved {
     background-color: var(--success-bg);
     color: var(--success);

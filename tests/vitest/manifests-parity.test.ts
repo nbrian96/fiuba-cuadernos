@@ -350,6 +350,12 @@ describe("Multi-course content integrity", () => {
             catalogCount++;
             catalogCountByUnit.set(fm.unit, (catalogCountByUnit.get(fm.unit) ?? 0) + 1);
           }
+          if (fm.courseId === "gdsi") {
+            expect(
+              fm.parcialScope,
+              `[${course.id}] Ejercicio '${fm.id}' debe declarar parcialScope`,
+            ).toBeDefined();
+          }
           if (fm.isParcial) {
             parcialCount++;
           }

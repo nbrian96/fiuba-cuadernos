@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-import type { ExerciseFilterItem } from "@/utils/exerciseFilters";
+import {
+  getParcialScopeLabel,
+  type ExerciseFilterItem,
+} from "@/utils/exerciseFilters";
 import ProvenanceBadge from "./ProvenanceBadge";
 import ExerciseMasteryToggle from "./ExerciseMasteryToggle";
 import SolutionDrawer from "./SolutionDrawer";
@@ -37,11 +40,23 @@ export function ExerciseCard({
       data-unit={exercise.unit}
       data-difficulty={exercise.difficulty}
       data-parcial={exercise.isParcial ? "true" : "false"}
+      data-parcial-scope={exercise.parcialScope}
     >
       <header className="exercise-card-header">
         <div>
           <div className="exercise-card-title-row">
             <span className="exercise-number-tag">{numberLabel}</span>
+            {exercise.parcialScope ? (
+              <span
+                className={`meta-pill ${
+                  exercise.parcialScope === "primer-parcial"
+                    ? "meta-pill--parcial-1"
+                    : "meta-pill--parcial-2"
+                }`}
+              >
+                {getParcialScopeLabel(exercise.parcialScope)}
+              </span>
+            ) : null}
             <h2 className="exercise-card-title">{exercise.title}</h2>
           </div>
 
