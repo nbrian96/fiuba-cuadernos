@@ -15,7 +15,7 @@
       "slug": "dyc",
       "name": "División y Conquista",
       "order": 1,
-      "exerciseCount": 13,
+      "exerciseCount": 14,
       "inCatalog": true,
       "legacyRoute": "dyc.html"
     },
@@ -23,7 +23,7 @@
       "slug": "greedy",
       "name": "Algoritmos Greedy / Voraces",
       "order": 2,
-      "exerciseCount": 27,
+      "exerciseCount": 28,
       "inCatalog": true,
       "legacyRoute": "greedy.html"
     },
@@ -31,7 +31,7 @@
       "slug": "backtracking",
       "name": "Backtracking y Branch & Bound",
       "order": 3,
-      "exerciseCount": 15,
+      "exerciseCount": 17,
       "inCatalog": true,
       "legacyRoute": "backtracking.html"
     },
@@ -39,7 +39,7 @@
       "slug": "dp",
       "name": "Programación Dinámica",
       "order": 4,
-      "exerciseCount": 8,
+      "exerciseCount": 9,
       "inCatalog": true,
       "legacyRoute": "dp.html"
     },
@@ -47,7 +47,7 @@
       "slug": "pl",
       "name": "Programación Lineal y PLI",
       "order": 5,
-      "exerciseCount": 7,
+      "exerciseCount": 8,
       "inCatalog": true,
       "legacyRoute": "pl.html"
     },
@@ -95,14 +95,14 @@
     {
       "slug": "todos",
       "name": "Todos los Ejercicios",
-      "exerciseCount": 89,
+      "exerciseCount": 95,
       "legacyRoute": "todos.html",
       "targetRoute": "/tda/ejercicios/"
     },
     {
       "slug": "parciales",
       "name": "Exámenes Parciales Oficiales",
-      "exerciseCount": 35,
+      "exerciseCount": 41,
       "legacyRoute": "parciales.html",
       "targetRoute": "/tda/parciales/"
     }
@@ -111,8 +111,8 @@
     "physicalFiles": 99,
     "pdfs": 52,
     "nonPdfs": 47,
-    "catalogExercises": 89,
-    "parcialExercises": 35,
+    "catalogExercises": 95,
+    "parcialExercises": 41,
     "advancedExercises": 2,
     "interactiveWidgets": 8,
     "elaboratedNotes": 4,

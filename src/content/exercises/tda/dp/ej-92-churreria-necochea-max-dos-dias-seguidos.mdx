@@ -1,0 +1,103 @@
+---
+id: "tda-ej-92"
+courseId: "tda"
+number: 92
+title: "Churrería de Necochea: Ganancia Máxima sin Más de Dos Días Seguidos"
+unit: "dp"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Parcial 2026-2-3 (10/12/2026), Ejercicio 3"
+isParcial: true
+examIds:
+  - "tda-parcial-2026-2-3"
+relatedResourceIds:
+  - "tda-slide-08-programacion-dinamica-i"
+  - "tda-slide-09-programacion-dinamica-ii"
+  - "tda-slide-11b-practica-programacion-dinamica"
+  - "tda-guia-04-dp"
+legacyPage: "dp.html"
+legacyAnchor: "#ej-92"
+---
+
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Una conocida churrería de Necochea está organizando su trabajo para la próxima temporada. Tiene una lista de 31 elementos con la ganancia que espera obtener si vende churros en la playa cada día del mes de enero, del 1 al 31. Pero por las nuevas disposiciones municipales, **no puede vender churros más de dos días seguidos** (por ejemplo, si vende churros el 2 y el 3 de enero, el 4 no puede vender). Realizar un algoritmo de **Programación Dinámica** que indique la ganancia máxima que puede obtener y qué días debe trabajar para obtenerla. Indicar la complejidad del algoritmo desarrollado.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="tda-ej-92">
+
+#### 1. Idea y Justificación en Lenguaje Natural (Qué escribir en la hoja)
+
+* Sea $G[1 \dots n]$ el arreglo de ganancias (con $n = 31$ para enero, generalizable a cualquier $n$). Definimos el subproblema $OPT(i)$ como la **ganancia máxima** obtenible considerando los primeros $i$ días ($1 \dots i$) respetando la restricción de no trabajar 3 días consecutivos.
+* Al analizar el día $i$, existen exactamente **tres decisiones mutuamente excluyentes y exhaustivas**:
+  1. **No trabajar el día $i$:** la ganancia máxima es $OPT(i-1)$.
+  2. **Trabajar el día $i$ y descansar el día $i-1$:** nos habilita cualquier solución óptima hasta $i-2$, sumando $G[i] + OPT(i-2)$.
+  3. **Trabajar tanto el día $i$ como el día $i-1$:** como no podemos trabajar 3 días seguidos, obligatoriamente debemos **descansar el día $i-2$**, lo que da $G[i] + G[i-1] + OPT(i-3)$.
+* **Ecuación de recurrencia:**
+  $$OPT(i) = \max\Big(\,OPT(i-1),\;\; G[i] + OPT(i-2),\;\; G[i] + G[i-1] + OPT(i-3)\,\Big)$$
+  con casos base:
+  - $OPT(0) = 0$
+  - $OPT(1) = G[1]$
+  - $OPT(2) = G[1] + G[2]$ (suponiendo ganancias no negativas; en general $\max(G[1], G[2], G[1]+G[2])$).
+* **Reconstrucción de los días trabajados:** Recorriendo hacia atrás desde $i = n$ mientras $i > 0$, comparamos $OPT(i)$ con las tres opciones para saber si se trabajó el día $i$ (saltando a $i-1$, $i-2$ o $i-3$ respectivamente).
+
+#### 2. Semi-Pseudocódigo Simplificado
+
+```text
+Algoritmo ChurreriaDP(G):
+    n = longitud(G) // n = 31 (1-indexado para claridad)
+    si n == 0: retornar (0, [])
+    si n == 1: retornar (G[1], [1])
+
+    OPT = arreglo de tamaño n + 1 inicializado en 0
+    OPT[0] = 0
+    OPT[1] = max(0, G[1])
+    OPT[2] = max(OPT[1], G[2], G[1] + G[2])
+
+    para i desde 3 hasta n:
+        op1 = OPT[i - 1]                      // No trabaja día i
+        op2 = G[i] + OPT[i - 2]               // Trabaja i, descansa i-1
+        op3 = G[i] + G[i - 1] + OPT[i - 3]    // Trabaja i e i-1, descansa i-2
+        OPT[i] = max(op1, op2, op3)
+
+    // Reconstrucción de la solución
+    dias = []
+    i = n
+    mientras i >= 1:
+        si i == 1:
+            si OPT[1] > 0: agregar 1 a dias
+            i = 0
+        sino si i == 2:
+            si OPT[2] == G[1] + G[2]:
+                agregar 2 y 1 a dias
+            sino si OPT[2] == G[2]:
+                agregar 2 a dias
+            sino:
+                si OPT[1] > 0: agregar 1 a dias
+            i = 0
+        sino:
+            si OPT[i] == OPT[i - 1]:
+                i = i - 1
+            sino si OPT[i] == G[i] + OPT[i - 2]:
+                agregar i a dias
+                i = i - 2
+            sino:
+                agregar i y (i - 1) a dias
+                i = i - 3
+
+    invertir(dias)
+    retornar (OPT[n], dias)
+```
+
+#### 3. Justificación de Complejidad
+
+* **Complejidad temporal:** $O(n)$. Calcular cada estado $OPT(i)$ toma tiempo constante $O(1)$ (máximo de 3 valores) y hay $n$ estados. La reconstrucción realiza a lo sumo $n$ pasos hacia atrás en $O(n)$. Para enero ($n = 31$), el algoritmo es $O(31) = O(1)$ constante.
+* **Complejidad espacial:** $O(n)$ por el arreglo `OPT` necesario para reconstruir los días trabajados (o $O(1)$ si $n = 31$ es fijo).
+
+</SolutionDrawer>

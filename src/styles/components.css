@@ -439,6 +439,12 @@
     border-color: var(--advanced);
   }
 
+  .meta-pill--parcial-final {
+    background-color: var(--info-bg);
+    color: var(--info);
+    border-color: var(--info);
+  }
+
   .meta-pill--preserved {
     background-color: var(--success-bg);
     color: var(--success);

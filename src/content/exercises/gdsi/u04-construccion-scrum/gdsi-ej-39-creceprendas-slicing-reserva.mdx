@@ -1,0 +1,65 @@
+---
+id: "gdsi-ej-39"
+courseId: "gdsi"
+number: 39
+title: "CrecePrendas (P2): División Vertical vs. Horizontal de Reserva de Lote"
+unit: "u04-construccion-scrum"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 2
+origin: "Recuperatorio II Evaluación I: Producto (2C 2026 — 14/12/2026) · Caso CrecePrendas, Pregunta 2 (10%)"
+isParcial: true
+parcialScope: "primer-parcial"
+examIds:
+  - "gdsi-eval1-rec2-2026-12-14-creceprendas"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import InteractiveMcqDeck from "@/components/platform/InteractiveMcqDeck";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+import { getCompiledGdsiExerciseMcq } from "@/data/gdsiExerciseMcq";
+
+export const mcq = getCompiledGdsiExerciseMcq("gdsi-ej-39");
+
+<AcademicBlock kind="note" title="Contexto común — Caso CrecePrendas">
+
+En **CrecePrendas**, una familia busca ropa por talla y tipo de prenda, reserva el lote que necesita y coordina la entrega con la familia que lo publicó.
+
+</AcademicBlock>
+
+<AcademicBlock kind="statement" title="Enunciado — Pregunta 2 (10%)">
+
+<InteractiveMcqDeck
+  client:load
+  compact
+  courseId="gdsi"
+  storageScope="ejercicios-mcq"
+  unitId="gdsi-ej-39"
+  questions={mcq}
+/>
+
+*Nota: en el parcial también se solicita justificar la elección en dos o tres líneas.*
+
+**Qué está evaluando la cátedra**  
+Dominio del **Slicing Vertical** (*INVEST — Valuable, Small*) frente al corte horizontal por capas técnicas o por rol aislado sin interacción completa.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="gdsi-ej-39">
+
+## Respuesta Correcta: Opción **c**
+
+**Justificación sintética (para el parcial):**  
+La opción **c** aplica **slicing vertical** (*INVEST*): cada subhistoria atraviesa interfaz, lógica y datos para entregar un **incremento usable** en manos del usuario desde la primera entrega (primero reserva avisando por mensaje con confirmación manual, luego ventana de vencimiento y finalmente bloqueo automático de concurrencia).
+
+---
+
+## Descarte de las Opciones Incorrectas
+
+| Opción | Diagnóstico del error |
+| :--- | :--- |
+| **a)** | **Corte incompleto / técnico:** una pantalla de reserva sin bloqueo ni aviso real no resuelve el guardado del lote; además separa la persistencia/regla de negocio en una historia final separada. |
+| **b)** | **Corte por rol sin contraparte:** entregar la versión completa de quien busca sin que exista quien publica y confirma el lote no permite completar el flujo real de punta a punta. |
+| **d)** | **Slicing horizontal por capas técnicas:** crear primero tablas de base de datos, luego pantallas y por último validaciones no entrega absolutamente nada usable al usuario al terminar la primera historia. |
+
+</SolutionDrawer>

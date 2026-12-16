@@ -1,0 +1,58 @@
+---
+id: "redes-ej-57"
+courseId: "redes"
+number: 57
+title: "Cloud Computing vs. Edge Computing y Aplicaciones del Modelo Fog Computing"
+unit: "u12-datacenter-cloud"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Finales 1C2026 (5ª Fecha) — Cátedra Volpi (Ejercicio 3)"
+isParcial: true
+examIds:
+  - "redes-finales-1c2026"
+  - "redes-examen-integrador"
+relatedResourceIds:
+  - "redes-presentacion-15"
+  - "redes-presentacion-18"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar el modelo de **cloud computing** y su comparación con el modelo **edge computing**. Explique sintéticamente cómo se podría aplicar el modelo **fog computing** en aplicaciones actuales.
+
+**Qué está evaluando la cátedra**  
+Comprensión del continuo de cómputo **Cloud ↔ Fog ↔ Edge** según latencia, ancho de banda WAN, privacidad, autonomía local y capacidad de procesamiento.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-57">
+
+## 1. Cloud Computing vs. Edge Computing
+
+- **Cloud Computing:** concentra el cómputo, almacenamiento y analítica en **grandes Data Centers centralizados y remotos** (AWS, Azure, GCP), accesibles vía WAN/Internet bajo modelos IaaS/PaaS/SaaS. Ofrece escala masiva y bajo costo por capacidad, a costa de **mayor latencia de ida y vuelta** y dependencia continua del enlace WAN.
+- **Edge Computing:** acerca el procesamiento directamente al **borde de la red**, sobre los propios dispositivos finales, sensores, cámaras o micro-servidores locales junto a la fuente de datos, procesando en tiempo real sin enviar todo crudo a la nube.
+
+| Dimensión | **Cloud Computing** | **Edge Computing** |
+| :--- | :--- | :--- |
+| **Ubicación del cómputo** | Data Centers centralizados (a cientos/miles de km). | Dispositivos terminales, gateways o nodos locales junto al usuario/sensor. |
+| **Latencia** | Mayor ($20\text{–}150+\text{ ms}$ según distancia y red). | **Ultra baja** ($< 1\text{–}10\text{ ms}$, procesamiento local inmediato). |
+| **Uso de ancho de banda WAN** | Alto si se suben flujos crudos (video, telemetría masiva). | **Muy reducido:** filtra/procesa localmente y solo envía resúmenes o alertas. |
+| **Operación ante corte de Internet** | El servicio remoto queda inaccesible. | **Alta autonomía local:** sigue operando de forma desconectada. |
+| **Capacidad de cómputo y almacenamiento** | Prácticamente ilimitada (entrenamiento IA, Big Data histórico). | Limitada por energía, espacio y hardware local. |
+
+---
+
+## 2. Aplicación Práctica del Modelo Fog Computing
+
+El **Fog Computing** actúa como la **capa intermedia distribuida** entre el *Edge* puro (sensores) y el *Cloud* central: coloca nodos de cómputo/almacenamiento en la **red local o de acceso** (gateways industriales, routers de planta, micro-datacenters en subestaciones o nodos MEC de telecomunicaciones).
+
+**Aplicaciones actuales concretas:**
+1. **Industria 4.0 / IIoT (fábricas inteligentes):** un nodo *Fog* en la planta recolecta telemetría de cientos de sensores de vibración y temperatura de líneas de producción, ejecuta detección de anomalías en milisegundos para detener una máquina ante riesgo sin depender de la nube, y envía únicamente métricas agregadas al *Cloud* para mantenimiento predictivo histórico.
+2. **Ciudades Inteligentes y Tránsito (V2X / semáforos adaptativos):** nodos *Fog* instalados en intersecciones o gabinetes viales procesan video de múltiples cámaras en tiempo real para ajustar semáforos y detectar accidentes al instante, evitando saturar enlaces móviles/fibra enviando video HD crudo al Cloud.
+3. **Telemedicina y Hospitales:** servidores *Fog* en el edificio hospitalario procesan señales de monitores multiparamétricos de terapia intensiva localmente (garantizando baja latencia y privacidad de datos sensibles) mientras sincronizan historiales anonimizados en la nube.
+
+</SolutionDrawer>

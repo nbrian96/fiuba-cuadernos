@@ -1,0 +1,59 @@
+---
+id: "redes-ej-58"
+courseId: "redes"
+number: 58
+title: "Clases de Direccionamiento IPv4 y Cálculo de Subred /29"
+unit: "u08-ip-ipv4-ipv6"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 2
+origin: "Finales 2C2025 (1ª Fecha) — Cátedra Volpi (Ejercicio 1)"
+isParcial: true
+examIds:
+  - "redes-finales-2c2025"
+  - "redes-primer-parcial"
+relatedResourceIds:
+  - "redes-presentacion-09"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Definir las **clases de direccionamiento IP** y en qué rango está comprendida cada una de ellas. Dado un bloque de direccionamiento definido como **`/29`**, ¿cuántas direcciones IP serían **utilizables**?
+
+**Qué está evaluando la cátedra**  
+Conocimiento del esquema histórico de clases IPv4 (*classful addressing*, rangos del primer octeto y prefijos por defecto) y cálculo exacto de hosts utilizables en CIDR/VLSM.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-58">
+
+## 1. Clases de Direccionamiento IPv4 (*Classful*)
+
+En el esquema clásico IPv4 (32 bits), el rango se divide en **5 clases** identificadas por los primeros bits del primer octeto:
+
+| Clase | Bits iniciales | Rango del 1.º octeto | Rango completo de direcciones | Máscara por defecto | Uso principal |
+| :---: | :---: | :---: | :--- | :---: | :--- |
+| **A** | `0` | $0\text{ – }127$ *(1–126 públicas)* | `0.0.0.0` – `127.255.255.255` | `/8` (`255.0.0.0`) | Redes muy grandes ($\sim 16{,}7\text{ millones}$ de hosts). `127.0.0.0/8` reservada a *loopback*. |
+| **B** | `10` | $128\text{ – }191$ | `128.0.0.0` – `191.255.255.255` | `/16` (`255.255.0.0`) | Redes medianas/grandes ($65.534$ hosts por red). |
+| **C** | `110` | $192\text{ – }223$ | `192.0.0.0` – `223.255.255.255` | `/24` (`255.255.255.0`) | Redes pequeñas ($254$ hosts por red). |
+| **D** | `1110` | $224\text{ – }239$ | `224.0.0.0` – `239.255.255.255` | N/A | **Multicast** (grupos de envío uno-a-muchos, ej. OSPF `224.0.0.5`). |
+| **E** | `1111` | $240\text{ – }255$ | `240.0.0.0` – `255.255.255.255` | N/A | Reservada para uso experimental / investigación (y `255.255.255.255` broadcast limitado). |
+
+*(Nota: hoy las redes operan sin clases mediante **CIDR**, RFC 4632).*
+
+---
+
+## 2. Direcciones IP Utilizables en un Bloque `/29`
+
+- Una dirección IPv4 tiene **$32$ bits**. En un bloque `/29`, quedan disponibles para hosts:
+  $$h = 32 - 29 = 3\text{ bits}$$
+- Cantidad total de direcciones IP en el bloque:
+  $$2^3 = 8\text{ direcciones totales}$$
+- Se restan **2 direcciones reservadas** (la primera es la **dirección de red** y la última es la **dirección de broadcast**):
+  $$\text{IPs utilizables} = 2^3 - 2 = 8 - 2 = \mathbf{6\text{ direcciones IP utilizables}}$$
+- **Máscara de subred equivalente:** `255.255.255.248`. *(Ejemplo para `192.168.1.0/29`: red `.0`, utilizables `.1` a `.6`, broadcast `.7`).*
+
+</SolutionDrawer>

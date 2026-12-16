@@ -1,0 +1,138 @@
+---
+id: "gdsi-ej-49"
+courseId: "gdsi"
+number: 49
+title: "Final Integrador (P6): Crítica y Rediseño de Corte de Story Map (Cooperativa de Huerteros)"
+unit: "u06-planificacion-release"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 4
+origin: "Examen Final Integrador GDSI (2C 2026 — 14/12/2026), Pregunta 6 (15%)"
+isParcial: true
+parcialScope: "final"
+examIds:
+  - "gdsi-final-integrador-2026-12-14"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+import StoryMapBoard from "@/components/gdsi/StoryMapBoard";
+
+<AcademicBlock kind="statement" title="Enunciado — Pregunta 6 (15%)">
+
+El equipo armó un **Story Map** con estas actividades:
+
+```text
+Ver qué trae el bolsón -> Encargar -> Pagar -> Retirar en el nodo (consumidor)
+Definir el cupo de la semana -> Armar los bolsones -> Rendir lo cobrado (coordinadora y responsable de nodo)
+```
+
+Para el primer release proponen: *"Hagamos primero todo lo de la coordinadora (pronóstico de cosecha por cultivo, control de stock, reportes de ventas por producto y por nodo, gestión de productores), porque es lo que más le duele a la cooperativa. Los consumidores siguen con el formulario y WhatsApp hasta el release 2."*
+
+- **a.** ¿Qué contras le ves a ese corte? *(7%)*
+- **b.** Proponé un **corte alternativo** para el primer release y justificá el criterio que usaste. *(8%)*
+
+**Qué está evaluando la cátedra**  
+Comprensión del concepto de **Walking Skeleton** (corte transversal fin-a-fin sobre todas las columnas del *Backbone* que resuelve los dolores principales) frente al antipatrón de construir primero un *backoffice* pesado aislado.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="gdsi-ej-49">
+
+## Parte (a): Contras del corte propuesto
+
+1. **Rompe el principio de *Walking Skeleton* (no hay flujo completo de punta a punta):** al dejar afuera a los consumidores (que siguen con formulario + WhatsApp) y a la entrega en nodos, **la coordinadora sigue teniendo que transcribir a mano** los pedidos de WhatsApp a la planilla/sistema, por lo que **no elimina la causa raíz** de su mayor dolor.
+2. **No ataca los tres problemas más frecuentes del escenario:**
+   - Siguen llegando **pedidos tarde o perdidos en el chat** (WhatsApp).
+   - No controla cupos en tiempo real ni evita **bolsones sin retirar**.
+   - No resuelve las **diferencias de plata al rendir lo cobrado** en los nodos.
+3. **Sobre-construcción y desperdicio (*Gold Plating* / *Big Design Up Front*):** construir pronósticos de cosecha por cultivo, control de stock y reportes avanzados antes de ordenar la captura de pedidos y entregas consume muchos sprints en funcionalidades complejas de bajo impacto inmediato.
+
+---
+
+## Parte (b): Corte alternativo (Walking Skeleton End-to-End)
+
+* **Criterio utilizado:** construir una **rebanada vertical mínima de punta a punta** que atraviese las actividades críticas de todos los roles (consumidor, coordinadora y responsable de nodo) para resolver los **tres dolores principales** (pedidos perdidos/tardíos, cupos/armado y rendición de caja), difiriendo analítica compleja y automatizaciones secundarias a *Release 2*.
+
+<StoryMapBoard
+  client:load
+  title="Story Map Alternativo — Cooperativa de Huerteros"
+  subtitle="Roles: Consumidor, Coordinadora y Responsable de Nodo"
+  activities={[
+    {
+      id: "hu-act-1",
+      title: "1. Cupo y Oferta",
+      roles: ["Coordinadora"],
+      mvpStories: [
+        {
+          text: "Definir el cupo semanal global, límite por nodo (25) y fecha/hora de cierre (jueves 20:00) con descripción simple del bolsón.",
+          role: "Coordinadora",
+        },
+      ],
+      release2Stories: [
+        {
+          text: "Pronóstico de cosecha por cultivo, control de stock por productor y gestión completa de productores.",
+          role: "Coordinadora",
+        },
+      ],
+    },
+    {
+      id: "hu-act-2",
+      title: "2. Ver y Encargar",
+      roles: ["Consumidor"],
+      mvpStories: [
+        {
+          text: "Ver composición del bolsón de la semana y encargar eligiendo nodo (validando cierre jueves 20:00 y cupo disponible, reemplazando WhatsApp).",
+          role: "Consumidor",
+        },
+      ],
+      release2Stories: [
+        {
+          text: "Suscripciones semanales automáticas, personalización de verduras y recordatorios push.",
+          role: "Consumidor",
+        },
+      ],
+    },
+    {
+      id: "hu-act-3",
+      title: "3. Pagar",
+      roles: ["Consumidor"],
+      mvpStories: [
+        {
+          text: "Registrar modalidad de pago acordada (efectivo al retirar o comprobante manual si avanzó el piloto de pago adelantado).",
+          role: "Consumidor",
+        },
+      ],
+      release2Stories: [
+        {
+          text: "Pasarela de pago online integrada con conciliación automática.",
+          role: "Consumidor",
+        },
+      ],
+    },
+    {
+      id: "hu-act-4",
+      title: "4. Armar, Retirar y Rendir",
+      roles: ["Coordinadora", "Responsable de Nodo"],
+      mvpStories: [
+        {
+          text: "Consultar lista consolidada de pedidos cerrados por nodo para armar los bolsones el viernes sin transcribir chats.",
+          role: "Coordinadora",
+        },
+        {
+          text: "Marcar bolsones retirados/no retirados y registrar el total cobrado en efectivo del nodo para evitar diferencias al rendir.",
+          role: "Responsable de Nodo",
+        },
+      ],
+      release2Stories: [
+        {
+          text: "Reportes históricos de ventas por producto/nodo y panel financiero completo.",
+          role: "Coordinadora",
+        },
+      ],
+    },
+  ]}
+  cutRationale="Este corte entrega valor inmediato a los tres actores: elimina los pedidos perdidos en WhatsApp y fuera de horario, genera automáticamente la lista de armado del viernes para la coordinadora y ordena el registro de retiros y cobros en cada nodo."
+/>
+
+</SolutionDrawer>

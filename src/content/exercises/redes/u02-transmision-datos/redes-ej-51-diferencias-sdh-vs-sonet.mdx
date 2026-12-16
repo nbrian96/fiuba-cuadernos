@@ -1,0 +1,51 @@
+---
+id: "redes-ej-51"
+courseId: "redes"
+number: 51
+title: "Diferencias entre Redes de Transmisión SDH y SONET"
+unit: "u02-transmision-datos"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "importante"
+difficulty: 2
+origin: "Finales 1C2026 (1ª y 3ª Fecha) — Cátedra Volpi (Ejercicio 5)"
+isParcial: true
+examIds:
+  - "redes-finales-1c2026"
+  - "redes-primer-parcial"
+relatedResourceIds:
+  - "redes-presentacion-02"
+  - "redes-presentacion-06"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar las diferencias entre las redes de transmisión **SDH** y **SONET**.
+
+**Qué está evaluando la cátedra**  
+Conocimiento de los estándares de transmisión óptica síncrona por TDM (región, organismo, trama base y jerarquía de velocidades).
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-51">
+
+## 1. Contexto Común
+
+Tanto **SONET** (*Synchronous Optical Network*) como **SDH** (*Synchronous Digital Hierarchy*) son estándares de **Capa 1 (Física)** basados en multiplexación síncrona por división de tiempo (**TDM**) sobre fibra óptica, diseñados para transporte troncal confiable con anillos de protección automática (< $50\text{ ms}$ de conmutación ante corte).
+
+---
+
+## 2. Diferencias Principales
+
+| Criterio | **SONET** | **SDH** |
+| :--- | :--- | :--- |
+| **Organismo y región** | **ANSI** (Telcordia) — Norteamérica (EE. UU. / Canadá). | **UIT-T** (*ITU-T*) — Europa, Latinoamérica (incluida Argentina) y resto del mundo. |
+| **Señal y trama base** | **STS-1** (eléctrica) / **OC-1** (óptica) a **$51{,}84\text{ Mbps}$** ($810$ bytes cada $125\,\mu\text{s}$). | **STM-1** a **$155{,}52\text{ Mbps}$** ($2430$ bytes cada $125\,\mu\text{s}$). |
+| **Relación de velocidades** | $\text{OC-3} = 3 \times 51{,}84 = 155{,}52\text{ Mbps}$. | $\text{STM-1} \equiv \text{OC-3 / STS-3c}$ ($155{,}52\text{ Mbps}$). |
+| **Jerarquía de múltiplos** | OC-1 ($51{,}84\text{ Mbps}$), OC-3 ($155{,}52\text{ Mbps}$), OC-12 ($622{,}08\text{ Mbps}$), OC-48 ($2{,}488\text{ Gbps}$), OC-192 ($9{,}953\text{ Gbps}$), OC-768 ($39{,}81\text{ Gbps}$). | STM-1 ($155{,}52\text{ Mbps}$), STM-4 ($622{,}08\text{ Mbps}$), STM-16 ($2{,}488\text{ Gbps}$), STM-64 ($9{,}953\text{ Gbps}$), STM-256 ($39{,}81\text{ Gbps}$). |
+| **Tributarios Legacy** | Optimizado para jerarquía norteamericana (**T1** de $1{,}544\text{ Mbps}$). | Optimizado para jerarquía europea/UIT (**E1** de $2{,}048\text{ Mbps}$), aunque también soporta T1. |
+| **Compatibilidad** | Compatible con SDH a partir de $155{,}52\text{ Mbps}$ (OC-3 $\leftrightarrow$ STM-1). | Interoperable con SONET en los niveles equivalentes ($\text{STM-}N \leftrightarrow \text{OC-}3N$). |
+
+</SolutionDrawer>

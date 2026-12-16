@@ -1,0 +1,73 @@
+---
+id: "gdsi-ej-38"
+courseId: "gdsi"
+number: 38
+title: "CrecePrendas (P1): Interpretación de Experimento Presencial (Feria de Trueque)"
+unit: "u03-metodos-empiricos"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 2
+origin: "Recuperatorio II Evaluación I: Producto (2C 2026 — 14/12/2026) · Caso CrecePrendas, Pregunta 1 (10%)"
+isParcial: true
+parcialScope: "primer-parcial"
+examIds:
+  - "gdsi-eval1-rec2-2026-12-14-creceprendas"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import InteractiveMcqDeck from "@/components/platform/InteractiveMcqDeck";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+import { getCompiledGdsiExerciseMcq } from "@/data/gdsiExerciseMcq";
+
+export const mcq = getCompiledGdsiExerciseMcq("gdsi-ej-38");
+
+<AcademicBlock kind="note" title="Contexto común — Caso CrecePrendas">
+
+**CrecePrendas** es una idea de app para que familias con hijos chicos se den entre sí la ropa y los accesorios (mamelucos, zapatos, sillitas) que les quedaron chicos, en vez de comprar todo nuevo para usarlo apenas unos meses. Hoy esto se coordina en grupos de WhatsApp o Facebook del barrio o del jardín: alguien publica una foto con la talla, espera que alguien la quiera, coordina por mensaje privado la entrega, y muchas veces terminan juntando bolsas enteras de ropa que no son de la talla que cada familia necesita en ese momento.
+
+La propuesta es que cualquier familia pueda publicar un lote de prendas (talla, estado, fotos), que otra familia busque por talla y tipo de prenda, reserve el lote que necesita y coordine la entrega desde la app. El lote se puede dar, intercambiar por otro lote o entregar a cambio de un precio simbólico, según lo que decida quien lo publica. Al finalizar la entrega, ambas familias se califican.
+
+</AcademicBlock>
+
+<AcademicBlock kind="statement" title="Enunciado — Pregunta 1 (10%)">
+
+<InteractiveMcqDeck
+  client:load
+  compact
+  courseId="gdsi"
+  storageScope="ejercicios-mcq"
+  unitId="gdsi-ej-38"
+  questions={mcq}
+/>
+
+*Nota: en el parcial también se solicita justificar la elección en dos o tres líneas.*
+
+**Qué está evaluando la cátedra**  
+Criterio empírico para distinguir qué hipótesis valida realmente un experimento presencial de bajo costo (*Concierge* / prueba de concepto física) y qué aspectos del producto digital permanecen sin validar.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="gdsi-ej-38">
+
+## Respuesta Correcta: Opción **b**
+
+**Justificación sintética (para el parcial):**  
+La feria de trueque demuestra que existe **interés real y coincidencia de oferta y demanda** ($33/40 = 82{,}5\%$ encontró prendas útiles) en un entorno presencial y sincrónico. Sin embargo, ese contexto elimina las fricciones clave de la app (sacar fotos, publicar lotes, buscar por talla, reservar y coordinar entregas individuales), por lo que **no alcanza** para dar por validado el uso sostenido de la plataforma digital.
+
+---
+
+## Descarte de las Opciones Incorrectas
+
+| Opción | Diagnóstico del error |
+| :--- | :--- |
+| **a)** | **Generalización indebida (salto de canal):** asume que la adopción en una feria presencial se traslada automáticamente a una app con mayor fricción asincrónica, promoviendo construir toda la solución sin validar el flujo digital. |
+| **c)** | **Lectura errónea de la tasa de éxito:** que $33$ de $40$ familias ($82{,}5\%$) se lleven prendas útiles y $28$ ($70\%$) quieran volver es una señal positiva fuerte de demanda, no una refutación. |
+| **d)** | **Atribución imposible:** en la feria presencial no existió ningún sistema de calificación mutua; es imposible haberlo validado con ese experimento. |
+
+<AcademicBlock kind="trap" title="Trampa frecuente en el parcial">
+
+- **Confundir validar el problema con validar la solución digital:** una feria en el patio reduce a cero el costo de publicar y coordinar; el siguiente paso lógico sería un experimento **Concierge** o **Wizard of Oz** acotado (por ejemplo, catálogo simple en planilla/WhatsApp estructurado) que sí ponga a prueba la búsqueda por talla, reserva y coordinación asincrónica.
+
+</AcademicBlock>
+
+</SolutionDrawer>

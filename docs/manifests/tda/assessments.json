@@ -127,6 +127,24 @@
         "tda-ej-85"
       ],
       "notes": "Enunciado real reconstruido mediante generate_pdf.py; incorpora los 6 ejercicios 80..85 al catálogo."
+    },
+    {
+      "id": "tda-parcial-2026-2-3",
+      "courseId": "tda",
+      "title": "Parcial 2026-2 — 3ª Oportunidad (10 de diciembre de 2026)",
+      "date": "2026-12-10",
+      "term": "2026-2C",
+      "entityType": "ReconstructedExamPDF",
+      "provenance": "reconstructed_exam_statement",
+      "catalogExerciseIds": [
+        "tda-ej-90",
+        "tda-ej-91",
+        "tda-ej-92",
+        "tda-ej-93",
+        "tda-ej-94",
+        "tda-ej-95"
+      ],
+      "notes": "Enunciado real del 10/12/2026 (3ª Oportunidad); incorpora los 6 ejercicios 90..95 al catálogo (DyC mayoría, Backtracking K servidores, DP churrería, Greedy churrería, PLI K servidores y 5 reinas dominación)."
     }
   ],
   "unassignedGenericParcialExerciseIds": [

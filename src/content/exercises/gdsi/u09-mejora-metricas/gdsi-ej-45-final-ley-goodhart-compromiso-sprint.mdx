@@ -1,0 +1,57 @@
+---
+id: "gdsi-ej-45"
+courseId: "gdsi"
+number: 45
+title: "Final Integrador (P2): Ley de Goodhart en el Cumplimiento del Compromiso del Sprint"
+unit: "u09-mejora-metricas"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 4
+origin: "Examen Final Integrador GDSI (2C 2026 — 14/12/2026), Pregunta 2 (15%)"
+isParcial: true
+parcialScope: "final"
+examIds:
+  - "gdsi-final-integrador-2026-12-14"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado — Pregunta 2 (15%)">
+
+La gerencia de una empresa mide a sus equipos por el **porcentaje de cumplimiento del compromiso del sprint** (*puntos terminados / puntos comprometidos en la planificación*). Publica un ranking mensual, y los equipos que quedan por debajo del $90\%$ tienen que presentar un plan de acción. A los dos meses, todos los equipos están entre $98\%$ y $100\%$, y la gerencia lo celebra como una mejora general.
+
+¿Qué pudo haber pasado? ¿Es una buena noticia? ¿Qué mirarías en cambio? Justificá usando los criterios de buenas métricas vistos en la materia.
+
+**Qué está evaluando la cátedra**  
+Comprensión de la **Ley de Goodhart** (*cuando una medida se convierte en objetivo, deja de ser una buena medida*), efectos perversos de rankings punitivos sobre métricas locales (*output* / estimación) y diseño de un tablero balanceado orientado a flujo, calidad y *outcomes*.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="gdsi-ej-45">
+
+## 1. Qué pudo haber pasado y si es una buena noticia
+
+* **Diagnóstico — Ley de Goodhart y *Gaming*:** al transformar una métrica de seguimiento interno (cumplimiento del Sprint) en un **objetivo con ranking público y castigo** (presentar plan de acción si baja del $90\%$), los equipos optimizan el número y **no la entrega real de valor**.
+* **Comportamientos disfuncionales esperables:**
+  1. **Sub-compromiso (*sandbagging*):** comprometer menos puntos de los que realmente pueden hacer para garantizar llegar al $100\%$.
+  2. **Inflación de estimaciones:** asignar más Story Points a historias simples para tener margen cómodo.
+  3. **Recorte de calidad (*Definition of Done*):** dar por *"terminadas"* historias con pruebas incompletas, deuda técnica o bugs ocultos para no bajar del $90\%$.
+  4. **Aversión al riesgo y aprendizaje:** evitar historias con incertidumbre técnica o de producto (no explorar), eligiendo solo tareas seguras aunque aporten menos valor.
+* **¿Es una buena noticia?** **No.** Un $98\text{–}100\%$ sistemático suele indicar **pérdida de transparencia, menor ritmo de entrega real o deterioro oculto de calidad**, no una mejora genuina.
+
+---
+
+## 2. Qué mirar en cambio (Criterios de Buenas Métricas)
+
+Una buena métrica debe ser un **espejo de la realidad** (no un instrumento de control punitivo), difícil de manipular (*anti-gaming*), accionable para el equipo, orientada a **outcomes** e **equilibrada** (si medís velocidad sin calidad, se degrada la calidad):
+
+1. **Métricas de Flujo y Entrega (DORA / Kanban):**
+   - **Lead Time / Cycle Time** (tiempo real desde que un ítem entra en trabajo hasta producción) y **Throughput** (ítems entregados por unidad de tiempo), medidos en tendencia y percentiles sin rankings entre equipos.
+   - **Deployment Frequency** (frecuencia real de puestas en producción).
+2. **Métricas de Calidad y Estabilidad (contrapeso obligatorio):**
+   - **Change Failure Rate** (porcentaje de despliegues que generan fallas/rollbacks) y **defectos escapados a producción**.
+3. **Métricas de Outcome / Impacto de Producto (GQM):**
+   - Uso efectivo de las funcionalidades entregadas, conversión, retención o reducción del problema de negocio que motivó el desarrollo.
+
+</SolutionDrawer>

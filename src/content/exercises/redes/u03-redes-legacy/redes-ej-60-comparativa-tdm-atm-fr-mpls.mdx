@@ -1,0 +1,57 @@
+---
+id: "redes-ej-60"
+courseId: "redes"
+number: 60
+title: "Comparativa de Transporte WAN: TDM vs. ATM y MPLS vs. ATM vs. Frame Relay"
+unit: "u03-redes-legacy"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Finales 1C2025 (2ª Fecha) y 2C2025 (3ª/4ª Fecha) — Cátedra Volpi"
+isParcial: true
+examIds:
+  - "redes-finales-1c2025"
+  - "redes-finales-2c2025"
+  - "redes-primer-parcial"
+relatedResourceIds:
+  - "redes-presentacion-08"
+  - "redes-presentacion-13"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+1. Explicar las diferencias entre una red **TDM** y una red **ATM** *(1C2025 2ª Fecha / 2C2025 3ª Fecha)*.
+2. Comparar **MPLS**, **ATM** y **Frame Relay** *(2C2025 4ª Fecha)*.
+
+**Qué está evaluando la cátedra**  
+Evolución de las tecnologías de conmutación y transporte WAN: desde canales rígidos por ranuras de tiempo (**TDM**), pasando por conmutación de paquetes/celdas de Capa 2 (**Frame Relay**, **ATM**), hasta la conmutación por etiquetas convergente sobre IP (**MPLS**).
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-60">
+
+## 1. Diferencias entre Red TDM y Red ATM
+
+| Criterio | **Red TDM** (*Time Division Multiplexing*) | **Red ATM** (*Asynchronous Transfer Mode*) |
+| :--- | :--- | :--- |
+| **Naturaleza del canal** | **Conmutación de circuitos síncrona:** asigna ranuras de tiempo (*timeslots*) fijas y dedicadas a cada usuario. | **Conmutación de celdas estadística/asíncrona:** asigna ancho de banda bajo demanda mediante multiplexación estadística. |
+| **Unidad de datos** | Flujo continuo de bits en tramas periódicas (ej. E1/T1, SDH). | **Celdas de tamaño fijo de $53\text{ bytes}$** ($5\text{ bytes}$ de cabecera + $48\text{ bytes}$ de carga útil). |
+| **Eficiencia en tráfico en ráfagas (datos)** | **Baja:** si un usuario no transmite, su ranura de tiempo se desperdicia. | **Alta:** las celdas de distintos usuarios comparten el enlace dinámicamente sin desperdiciar capacidad ociosa. |
+| **Garantía de retardo / voz** | Determinista (sin *jitter* ni colas). | Soporta **QoS estricta** (CBR, VBR, ABR, UBR) gracias a celdas cortas y fijas que evitan retardos por paquetes grandes. |
+
+---
+
+## 2. Comparativa: Frame Relay vs. ATM vs. MPLS
+
+| Característica | **Frame Relay** | **ATM** | **MPLS** |
+| :--- | :--- | :--- | :--- |
+| **Capa / Posición** | Capa 2 (Enlace de Datos). | Capa 2 (Enlace de Datos). | **Capa 2.5** (entre Enlace de Datos y Red). |
+| **Unidad de conmutación** | **Tramas de longitud variable** (DLCI). | **Celdas de longitud fija ($53\text{ bytes}$)** (VPI/VCI). | **Paquetes IP con etiqueta (*Shim Header* de 4 bytes)**. |
+| **Velocidades típicas** | Bajas/medias ($64\text{ kbps}$ a $2\text{–}45\text{ Mbps}$). | Medias/altas ($155\text{ Mbps}$ a $622\text{ Mbps}$ / $2{,}5\text{ Gbps}$). | Muy altas ($10\text{ Gbps}$, $100\text{ Gbps}$, $400\text{ Gbps}+$ sobre Ethernet/óptica). |
+| **Soporte de QoS y multimedia** | Básico (bits DE, FECN/BECN); débil para voz/video bajo congestión. | **Excelente** (clases CBR/VBR diseñadas para voz, video y datos). | **Excelente** (3 bits `EXP`/TC para DiffServ + Ingeniería de Tráfico MPLS-TE). |
+| **Estado actual** | **Legacy / en desuso.** | **Legacy** (reemplazado por IP/MPLS y Carrier Ethernet). | **Estándar vigente** en backbones de operadores y VPNs corporativas (L2VPN / L3VPN). |
+
+</SolutionDrawer>

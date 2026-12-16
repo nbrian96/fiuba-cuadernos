@@ -1,0 +1,58 @@
+---
+id: "redes-ej-54"
+courseId: "redes"
+number: 54
+title: "NFV: Concepto, Aplicaciones Prácticas y Relación con SD-WAN"
+unit: "u14-sdn-nfv-sdwan"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Finales 1C2026 (2ª, 4ª y 5ª Fecha) — Cátedra Volpi"
+isParcial: true
+examIds:
+  - "redes-finales-1c2026"
+  - "redes-examen-integrador"
+relatedResourceIds:
+  - "redes-presentacion-16"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar **NFV** (*Network Functions Virtualization*), dar al menos **3 aplicaciones prácticas** de su uso actual y mencionar **cómo se relaciona con SD-WAN**.
+
+**Qué está evaluando la cátedra**  
+Comprensión del paradigma NFV (desacoplar funciones de red del hardware propietario hacia VMs/contenedores sobre COTS), casos reales en operadores/empresas y su sinergia con SD-WAN.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-54">
+
+## 1. Concepto de NFV (*Network Functions Virtualization*)
+
+**NFV** es una arquitectura que reemplaza equipos de red propietarios dedicados (*appliances* físicos como firewalls, routers o balanceadores) por **Funciones de Red Virtualizadas (VNF/CNF)** ejecutadas como software (en máquinas virtuales o contenedores) sobre servidores estándar de propósito general (**COTS** — *Commercial Off-The-Shelf*).
+- Se apoya en tres pilares: **NFVI** (infraestructura de cómputo/red/almacenamiento), **VNFs** (el software de red) y **MANO** (*Management and Orchestration*).
+- **Beneficios:** reduce CAPEX/OPEX, acelera el despliegue de nuevos servicios (de meses a minutos), permite escalado elástico y evita el *vendor lock-in*.
+
+---
+
+## 2. Aplicaciones Prácticas Actuales de NFV (al menos 3)
+
+1. **vCPE / uCPE (*Virtual Customer Premises Equipment*):** en lugar de instalar múltiples cajas físicas en la sucursal de un cliente (router, firewall, acelerador WAN), se instala un único servidor COTS (*white-box*) o se alojan las funciones en la nube del operador.
+2. **V-RAN y Core 5G Virtualizado (vEPC / 5GC):** operadores móviles ejecutan funciones de banda base (DU/CU) y del núcleo móvil (gestión de sesiones, planos de usuario UPF) como contenedores *cloud-native* (CNFs).
+3. **Seguridad Virtualizada (vFW / vIDS / vWAF):** firewalls de próxima generación, sistemas de detección de intrusos y proxies seguros desplegados bajo demanda en Data Centers o nubes públicas para proteger tráfico mediante *Service Function Chaining*.
+4. **vRouter / vBNG / Balanceadores de carga virtuales:** enrutadores de borde y balanceadores L4/L7 elásticos para nubes y proveedores de internet.
+
+---
+
+## 3. Relación entre NFV y SD-WAN
+
+**SD-WAN** (*Software-Defined WAN*) y **NFV** son tecnologías complementarias que suelen converger en la sucursal y en la nube:
+- **SD-WAN aplica SDN al borde WAN:** separa el plano de control centralizado del plano de datos para enrutar dinámicamente tráfico entre enlaces heterogéneos (MPLS, fibra internet, 4G/5G) según latencia, pérdida o aplicación.
+- **Cómo se apoyan mutuamente:**
+  - El **edge de SD-WAN** suele implementarse precisamente como una **VNF** (sobre un equipo **uCPE** basado en NFV en la sucursal o como instancia virtual en AWS/Azure), compartiendo el mismo hardware COTS junto con otras VNFs (por ejemplo, un **vFirewall** o optimizador WAN).
+  - Así, **NFV** aporta la plataforma virtualizada para ejecutar múltiples servicios de red sin hardware dedicado, mientras **SD-WAN** aporta la inteligencia de control de tráfico multi-enlace y gestión centralizada *zero-touch*.
+
+</SolutionDrawer>

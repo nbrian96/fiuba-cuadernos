@@ -73,7 +73,7 @@ export const PracticeStatusSchema = z.enum(["solved", "todo", "guide"]);
 
 export const PrioritySchema = z.enum(["imprescindible", "importante"]);
 
-export const PARCIAL_SCOPE_VALUES = ["primer-parcial", "segundo-parcial"] as const;
+export const PARCIAL_SCOPE_VALUES = ["primer-parcial", "segundo-parcial", "final"] as const;
 export const ParcialScopeSchema = z.enum(PARCIAL_SCOPE_VALUES);
 export type ParcialScope = z.infer<typeof ParcialScopeSchema>;
 

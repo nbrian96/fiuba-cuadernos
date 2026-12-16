@@ -1768,6 +1768,175 @@
           "exerciseHref": "../../ejercicios/gdsi-ej-16/"
         }
       ]
+    },
+    {
+      "examId": "gdsi-eval1-rec2-2026-12-14-creceprendas",
+      "title": "Recuperatorio II Evaluación 1 (2C 2026) — Caso CrecePrendas",
+      "dateLabel": "14/12/2026 · Aprobación nota 4 con 60%",
+      "passThresholdPercent": 60,
+      "examNotes": [
+        "Aprobación (nota 4) con 60%.",
+        "Explicitá tus hipótesis.",
+        "Validá que lo que escribís cumpla lo pedido en el enunciado."
+      ],
+      "caseTitle": "Caso común — CrecePrendas",
+      "caseContext": "CrecePrendas es una idea de app para que familias con hijos chicos se den entre sí la ropa y los accesorios (mamelucos, zapatos, sillitas) que les quedaron chicos. Hoy se coordina en grupos de WhatsApp o Facebook del barrio/jardín. La propuesta permite publicar un lote (talla, estado, fotos), buscar por talla y tipo de prenda, reservar y coordinar la entrega (dar, intercambiar o precio simbólico) y calificarse al finalizar.",
+      "questions": [
+        {
+          "id": "cr-p1",
+          "numberLabel": "Pregunta 1",
+          "title": "Interpretación de Experimento Presencial (Feria de Trueque)",
+          "weightPercent": 10,
+          "kind": "mcq",
+          "prompt": "Para probar la idea sin programar nada, el equipo organizó una feria de trueque en el patio de un jardín. Asistieron 40 familias, 33 se fueron con al menos una prenda útil y 28 dijeron que volverían. ¿Cuál es la conclusión más defendible?",
+          "options": [
+            {
+              "key": "a",
+              "text": "Quedó validado que las familias van a usar la app para intercambiar ropa, así que se puede construir la funcionalidad completa tal como está pensada."
+            },
+            {
+              "key": "b",
+              "text": "Hay evidencia de que, entre esas familias, hay interés real en darse y conseguir ropa usada y de que encuentran prendas útiles cara a cara; no dice si ese mismo resultado se sostiene cuando la búsqueda, la reserva y la coordinación de la entrega las tiene que hacer una app en vez de una feria con todo junto en un patio."
+            },
+            {
+              "key": "c",
+              "text": "Como 7 de 40 familias no se llevaron nada útil, la demanda de ropa usada es baja y conviene descartar la idea."
+            },
+            {
+              "key": "d",
+              "text": "El resultado demuestra que el sistema de calificación mutua funciona, porque las familias quedaron conformes con el trueque."
+            }
+          ],
+          "correctKey": "b",
+          "solution": "**Opción correcta: b).**\n\nLa feria presencial valida interés y coincidencia de oferta/demanda cara a cara (33/40 = 82,5%), pero elimina la fricción asincrónica de sacar fotos, buscar por talla, reservar y coordinar entregas desde una app.",
+          "exerciseHref": "../../ejercicios/gdsi-ej-38/"
+        },
+        {
+          "id": "cr-p2",
+          "numberLabel": "Pregunta 2",
+          "title": "División Vertical vs. Horizontal de Reserva de Lote",
+          "weightPercent": 10,
+          "kind": "mcq",
+          "prompt": "La historia \"Como familia que busca ropa quiero reservar un lote de una talla específica para que me lo guarden mientras coordino el retiro\" no entra en una entrega. ¿Con cuál de estas divisiones, al terminar cada historia, queda algo que se le puede poner en las manos a un usuario?",
+          "options": [
+            {
+              "key": "a",
+              "text": "Primero la pantalla de búsqueda por talla; después la pantalla de reserva; por último el bloqueo del lote en la base de datos."
+            },
+            {
+              "key": "b",
+              "text": "Primero la versión completa para la familia que busca ropa; después la versión completa para la familia que dona."
+            },
+            {
+              "key": "c",
+              "text": "Primero reservar avisando por mensaje a la familia que publicó el lote, que confirma a mano si todavía lo tiene disponible; después agregar un tiempo límite para que esa familia responda; por último el bloqueo automático para que nadie más pueda reservar el mismo lote mientras se coordina la entrega."
+            },
+            {
+              "key": "d",
+              "text": "Primero las tablas de lotes y reservas; después las pantallas de reserva; por último las validaciones de disponibilidad."
+            }
+          ],
+          "correctKey": "c",
+          "solution": "**Opción correcta: c).**\n\nAplica **Slicing Vertical** (*INVEST*): cada historia entrega un incremento utilizable de extremo a extremo desde el primer corte (aviso con confirmación manual -> tiempo límite -> bloqueo automático).",
+          "exerciseHref": "../../ejercicios/gdsi-ej-39/"
+        },
+        {
+          "id": "cr-p3",
+          "numberLabel": "Pregunta 3",
+          "title": "Evaluación Crítica del Plan de Envío a Domicilio",
+          "weightPercent": 20,
+          "kind": "open",
+          "prompt": "El equipo quiere sumar envío a domicilio en 2 semanas: (1) encuestar \"¿Pagarías un envío...?\" y \"¿Cuánto pagarías?\"; (2) ofrecer 10 envíos gratis en moto por un integrante; (3) contratar delivery externo pago para todos. Completá para cada punto preocupante: \"Veo este posible riesgo: ... Creo que lo podríamos evaluar mejor si hacemos: ...\"",
+          "rubric": [
+            {
+              "label": "Paso 1 — Sesgo de encuesta hipotética (7%)",
+              "detail": "Detecta violación de The Mom Test y propone entrevistas sobre hechos pasados + prueba conductual con precio real."
+            },
+            {
+              "label": "Paso 2 — Envío gratis distorsivo (7%)",
+              "detail": "Señala que regalar el envío oculta la disposición a pagar y propone Concierge pago acotado."
+            },
+            {
+              "label": "Paso 3 — Contratación prematura a escala (6%)",
+              "detail": "Evita salto Big Bang y define criterios previos de éxito/pivote en piloto antes de contratar delivery externo."
+            }
+          ],
+          "solution": "- **Paso 1:** Veo riesgo de sesgo de cortesía e intención hipotética (*The Mom Test*). Mejor entrevistar sobre intercambios pasados frustrados y medir clics/reservas mostrando el precio real.\n- **Paso 2:** Veo riesgo de invalidar la disposición a pagar al hacerlo gratis. Mejor usar el Concierge en moto cobrando el costo real estimado.\n- **Paso 3:** Veo riesgo de compromiso fijo prematuro (*Big Bang*). Mejor validar primero en 1 jardín piloto con umbral explícito de conversión paga antes de contratar servicio externo.",
+          "exerciseHref": "../../ejercicios/gdsi-ej-40/"
+        },
+        {
+          "id": "cr-p4",
+          "numberLabel": "Pregunta 4",
+          "title": "User Story Map y Release Plan ante Ciclo Lectivo (5 Semanas)",
+          "weightPercent": 30,
+          "kind": "open",
+          "prompt": "Parte (a) (20%): Construí el Story Map de CrecePrendas (2-3 historias por actividad, considerando al menos Familia que publica y Familia que busca) y justificá el corte de Release 1. Parte (b) (10%): En 5 semanas (2,5 Sprints) arranca el ciclo lectivo y los jardines ofrecen mandar la app en el newsletter, pero el corte inicial lleva 4-5 Sprints. ¿Qué modificarías?",
+          "rubric": [
+            {
+              "label": "Parte (a) — Backbone y roles completos (10%)",
+              "detail": "Cubre Publicar -> Buscar -> Reservar/Coordinar -> Entregar para ambos roles."
+            },
+            {
+              "label": "Parte (a) — Corte MVP y justificación (10%)",
+              "detail": "Walking Skeleton usable punta a punta, difiriendo chat/pagos/calificaciones a Release 2."
+            },
+            {
+              "label": "Parte (b) — Ajuste a 2,5 Sprints (10%)",
+              "detail": "Recorta alcance (MoSCoW) al mínimo usable en 1,5-2 Sprints con buffer, adelanta piloto al Sprint 1 y protege DoD."
+            }
+          ],
+          "solution": "Ver Story Map detallado en el ejercicio resuelto. Para llegar en 5 semanas (2,5 Sprints), reducir el Release 1 al Walking Skeleton estricto (solo dar gratis, coordinación vía WhatsApp sin chat interno, sin calificaciones), probar con 5-10 familias tras Sprint 1 y proteger la DoD sin sumar devs (Ley de Brooks).",
+          "exerciseHref": "../../ejercicios/gdsi-ej-41/"
+        },
+        {
+          "id": "cr-p5",
+          "numberLabel": "Pregunta 5",
+          "title": "Example Mapping de Publicación de Lote y Diagnóstico de Sesión",
+          "weightPercent": 20,
+          "kind": "open",
+          "prompt": "Parte (a) (15%): Construí el Example Mapping de \"Como familia quiero publicar un lote de prendas indicando talla, estado y si lo doy, lo intercambio por otro lote o pido un precio simbólico\" (>=3 reglas, 1-2 ejemplos por regla, >=1 pregunta). Parte (b) (5%): Otra historia terminó con 4 reglas, 1 ejemplo total y 0 preguntas; el PO quiere pasarla al Sprint. ¿Qué opinás?",
+          "rubric": [
+            {
+              "label": "Parte (a) — Reglas y ejemplos concretos (12%)",
+              "detail": "Define >=3 reglas claras con 1-2 ejemplos verificables y casos borde."
+            },
+            {
+              "label": "Parte (a) — Preguntas abiertas (3%)",
+              "detail": "Plantea al menos 1 duda real de negocio (tope precio simbólico, tallas mezcladas, accesorios)."
+            },
+            {
+              "label": "Parte (b) — Rechazo de falso consenso (5%)",
+              "detail": "Detecta 3 reglas sin ejemplos ni exploración (0 preguntas), riesgo de Accidental Discovery y rechazo hasta refinar."
+            }
+          ],
+          "solution": "Parte (a): 4 reglas (campos obligatorios, modalidad única, tope precio simbólico, tallas por lote) con ejemplos concretos y preguntas abiertas. Parte (b): Es una señal de alerta roja (falso consenso / incumple DoR); no debe entrar al Sprint sin ejemplificar todas las reglas.",
+          "exerciseHref": "../../ejercicios/gdsi-ej-42/"
+        },
+        {
+          "id": "cr-p6",
+          "numberLabel": "Pregunta 6",
+          "title": "Métrica de Vanidad (800 Prendas) vs. Outcomes con GQM",
+          "weightPercent": 10,
+          "kind": "open",
+          "prompt": "Tres meses después del lanzamiento en los dos jardines, el equipo dice: \"Vamos muy bien: ya se publicaron 800 prendas.\" ¿Qué opinás de esa métrica? Proponé qué medirías vos y explicá cómo llegaste a esas métricas.",
+          "rubric": [
+            {
+              "label": "Crítica a métrica de vanidad (4%)",
+              "detail": "Explica que es un acumulado de oferta/output que no mide intercambios concretados ni retención."
+            },
+            {
+              "label": "Derivación con GQM (3%)",
+              "detail": "Aplica Goal -> Question -> Metric de arriba hacia abajo."
+            },
+            {
+              "label": "Métricas propuestas (3%)",
+              "detail": "Propone tasa de lotes entregados, familias activas con entregas y retención/recurrencia."
+            }
+          ],
+          "solution": "800 prendas publicadas es una métrica de vanidad (acumulado histórico de oferta sin medir match ni entrega real). Usando **GQM**, medir tasa de lotes efectivamente entregados, tiempo hasta entrega, familias activas que concretan retiros y retención a 30/60 días.",
+          "exerciseHref": "../../ejercicios/gdsi-ej-43/"
+        }
+      ]
     }
   ]
 }

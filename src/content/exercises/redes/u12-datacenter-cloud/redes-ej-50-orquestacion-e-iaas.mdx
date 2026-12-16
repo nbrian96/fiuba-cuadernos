@@ -1,0 +1,50 @@
+---
+id: "redes-ej-50"
+courseId: "redes"
+number: 50
+title: "Concepto de Orquestación e Infraestructura como Servicio (IaaS)"
+unit: "u12-datacenter-cloud"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 2
+origin: "Finales 1C2026 (1ª y 3ª Fecha) — Cátedra Volpi (Ejercicio 4)"
+isParcial: true
+examIds:
+  - "redes-finales-1c2026"
+  - "redes-examen-integrador"
+relatedResourceIds:
+  - "redes-presentacion-15"
+  - "redes-presentacion-16"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar el concepto de **Orquestación** e **IaaS** (*Infrastructure as a Service*).
+
+**Qué está evaluando la cátedra**  
+Comprensión de los modelos de servicio en la nube (IaaS) y del rol de la orquestación automatizada en entornos cloud y de redes virtualizadas (NFV/SDN).
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-50">
+
+## 1. IaaS (*Infrastructure as a Service*)
+
+**IaaS** es el modelo de computación en la nube en el que un proveedor entrega **recursos de infraestructura virtualizados bajo demanda** a través de internet o enlaces dedicados:
+- **Qué provee la plataforma:** cómputo (máquinas virtuales / instancias), almacenamiento (bloques, objetos), redes virtuales (VPC, subredes, *load balancers*, firewalls virtuales) y hardware físico subyacente.
+- **Qué gestiona el cliente:** sistema operativo, middleware, runtime, aplicaciones y datos.
+- **Beneficios:** modelo de pago por uso (*OPEX* en lugar de *CAPEX*), elasticidad rápida, aprovisionamiento por APIs y alta disponibilidad geográfica.
+- **Ejemplos:** Amazon EC2 / VPC (AWS), Google Compute Engine, Azure Virtual Machines.
+
+---
+
+## 2. Orquestación (*Orchestration*)
+
+La **Orquestación** es la **coordinación, aprovisionamiento y gestión automatizada de extremo a extremo** de múltiples recursos, servicios o flujos de trabajo interdependientes (cómputo, red y almacenamiento) a partir de políticas o plantillas declarativas:
+- **Diferencia frente a automatización simple:** automatizar es ejecutar una tarea puntual (ej. crear una VM o aplicar una regla); **orquestar** es coordinar la secuencia completa, dependencias, ciclo de vida, escalado automático (*autoscaling*) y recuperación ante fallos de todo un servicio compuesto.
+- **En redes y Cloud/NFV (MANO):** el orquestador (ej. **NFVO** en ETSI NFV o **Kubernetes** para contenedores) decide dónde instanciar cada función virtual (VNF/CNF), cómo interconectarlas mediante redes virtuales/SDN (*service chaining*) y cómo escalar o migrar cargas ante picos de tráfico o caídas de nodos.
+
+</SolutionDrawer>

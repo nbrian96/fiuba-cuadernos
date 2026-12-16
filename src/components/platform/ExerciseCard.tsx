@@ -51,7 +51,9 @@ export function ExerciseCard({
                 className={`meta-pill ${
                   exercise.parcialScope === "primer-parcial"
                     ? "meta-pill--parcial-1"
-                    : "meta-pill--parcial-2"
+                    : exercise.parcialScope === "segundo-parcial"
+                      ? "meta-pill--parcial-2"
+                      : "meta-pill--parcial-final"
                 }`}
               >
                 {getParcialScopeLabel(exercise.parcialScope)}

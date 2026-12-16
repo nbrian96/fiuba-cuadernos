@@ -1,0 +1,101 @@
+---
+id: "tda-ej-90"
+courseId: "tda"
+number: 90
+title: "Elección Presidencial por Mayoría Estricta (Más de N/2 Votos)"
+unit: "dyc"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Parcial 2026-2-3 (10/12/2026), Ejercicio 1"
+isParcial: true
+examIds:
+  - "tda-parcial-2026-2-3"
+relatedResourceIds:
+  - "tda-slide-02-division-y-conquista"
+  - "tda-slide-07-practica-dc-greedy-backtracking"
+  - "tda-guia-01-dyc"
+legacyPage: "dyc.html"
+legacyAnchor: "#ej-90"
+---
+
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Se tiene una lista de $N$ votos para elegir al próximo presidente de un club de fútbol. Según el estatuto, para ser elegido presidente, debe obtener **MÁS** de la mitad de los votos (no alcanza con tener la mitad). Realizar un algoritmo de **División y Conquista** que lea la lista de votos y diga el nombre del ganador (o que nadie alcanzó los votos necesarios). No se permite ordenar la lista ni utilizar diccionarios. Indicar la complejidad del algoritmo desarrollado.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="tda-ej-90">
+
+#### 1. Idea y Justificación en Lenguaje Natural (Qué escribir en la hoja)
+
+* **Propiedad fundamental (Teorema de la Mayoría por Mitades):** Si un candidato $c$ aparece estrictamente más de $N/2$ veces en el arreglo completo $V[0 \dots N-1]$, entonces **necesariamente** $c$ debe ser candidato mayoritario (aparecer más de la mitad de las veces) en **al menos una** de las dos mitades ($V[0 \dots \lfloor N/2 \rfloor - 1]$ o $V[\lfloor N/2 \rfloor \dots N-1]$).
+  * *Demostración por absurdo:* Si $c$ apareciera $\le \lfloor N/4 \rfloor$ veces en la mitad izquierda y $\le \lceil N/4 \rceil$ en la derecha, en total tendría a lo sumo $N/2$ votos, contradiciendo que supera $N/2$.
+* **Estrategia de División y Conquista:**
+  1. **Caso base:** Si el subarreglo tiene un único elemento ($ini = fin$), ese elemento es el candidato mayoritario local.
+  2. **División:** Partimos el subarreglo en dos mitades iguales $V[ini \dots medio]$ y $V[medio+1 \dots fin]$.
+  3. **Conquista:** Obtenemos recursivamente el candidato mayoritario de la mitad izquierda ($cand_{izq}$) y de la mitad derecha ($cand_{der}$).
+  4. **Combinación:**
+     - Si $cand_{izq} = cand_{der}$, ese mismo candidato es el mayoritario del subarreglo completo (no hace falta contar).
+     - Si son distintos (o alguno es `null`), contamos en tiempo lineal $O(n)$ cuántas veces aparece $cand_{izq}$ y cuántas $cand_{der}$ dentro del rango actual $[ini \dots fin]$. Si alguno supera estrictamente $(fin - ini + 1) / 2$, lo retornamos; de lo contrario retornamos `null` (ninguno alcanzó más de la mitad en este rango).
+* No se ordena el arreglo ni se utilizan diccionarios ni tablas de hash: solo comparaciones de igualdad entre nombres y contadores escalares.
+
+#### 2. Semi-Pseudocódigo Simplificado
+
+```text
+Algoritmo EleccionPresidente(V):
+    si longitud(V) == 0:
+        retornar "Nadie alcanzó los votos necesarios"
+    ganador = MayoriaDyC(V, 0, longitud(V) - 1)
+    si ganador == null:
+        retornar "Nadie alcanzó los votos necesarios"
+    retornar ganador
+
+Algoritmo MayoriaDyC(V, ini, fin):
+    // Caso base: un único voto
+    si ini == fin:
+        retornar V[ini]
+
+    medio = (ini + fin) // 2
+    cand_izq = MayoriaDyC(V, ini, medio)
+    cand_der = MayoriaDyC(V, medio + 1, fin)
+
+    // Si ambas mitades coinciden, sigue siendo mayoría estricta
+    si cand_izq == cand_der:
+        retornar cand_izq
+
+    // Contar apariciones de ambos candidatos en [ini..fin] en O(n)
+    cont_izq = 0
+    cont_der = 0
+    para k desde ini hasta fin:
+        si cand_izq != null y V[k] == cand_izq:
+            cont_izq += 1
+        si cand_der != null y V[k] == cand_der:
+            cont_der += 1
+
+    tam = fin - ini + 1
+    si cont_izq > tam / 2:
+        retornar cand_izq
+    si cont_der > tam / 2:
+        retornar cand_der
+    retornar null
+```
+
+#### 3. Justificación de Complejidad
+
+* **Ecuación de Recurrencia:**
+  - En cada paso dividimos el problema en **$a = 2$ subproblemas** de tamaño **$n/2$** ($b = 2$).
+  - El trabajo de combinación recorre el subarreglo completo $[ini \dots fin]$ a lo sumo una vez para contar los dos candidatos, lo cual insume tiempo **$f(n) = O(n)$** ($c = 1$).
+  - Recurrencia:
+    $$T(n) = 2\,T\!\left(\frac{n}{2}\right) + O(n)$$
+* **Aplicación del Teorema Maestro:**
+  - Calculamos el exponente crítico: $\log_b(a) = \log_2(2) = 1$.
+  - Como $f(n) = \Theta(n^1) = \Theta(n^{\log_b a})$, aplicamos el **Caso 2 del Teorema Maestro**:
+    $$T(n) = \Theta(n \log n)$$
+* **Complejidad espacial:** $O(\log n)$ por la pila de recursión (no se crean copias del arreglo).
+
+</SolutionDrawer>

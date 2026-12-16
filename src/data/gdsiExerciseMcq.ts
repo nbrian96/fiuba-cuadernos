@@ -173,6 +173,60 @@ const RAW_GDSI_EXERCISES: Record<string, RawExerciseMcq> = {
     justification:
       "En la *Kata de Mejora* (*Improvement Kata*), la **condición objetivo** (*Target Condition*) define el estado operativo deseado del proceso en una fecha cercana, al cual nos acercamos mediante experimentos rápidos (ciclos PDCA) sobre el obstáculo actual —no es un plan de tareas con fechas ni la visión de largo plazo (*Challenge*).",
   },
+  "gdsi-ej-38": {
+    id: "gdsi-ej-38-q1",
+    number: 1,
+    prompt:
+      "Para probar la idea sin programar nada, el equipo organizó un sábado a la mañana una feria de trueque en el patio de uno de los jardines: cada familia podía llevar una bolsa con ropa que ya no usaba y llevarse a cambio lo que necesitara, sin plata de por medio. Asistieron **40 familias**. De esas 40, **33 se fueron con al menos una prenda útil** para su hijo o hija, y en una encuesta a la salida, **28 dijeron que volverían** a una feria así.\n\n¿Cuál es la conclusión más defendible?",
+    options: [
+      {
+        key: "A",
+        text: "Quedó validado que las familias van a usar la app para intercambiar ropa, así que se puede construir la funcionalidad completa tal como está pensada.",
+      },
+      {
+        key: "B",
+        text: "Hay evidencia de que, entre esas familias, hay interés real en darse y conseguir ropa usada y de que encuentran prendas útiles cara a cara; no dice si ese mismo resultado se sostiene cuando la búsqueda, la reserva y la coordinación de la entrega las tiene que hacer una app en vez de una feria con todo junto en un patio.",
+      },
+      {
+        key: "C",
+        text: "Como 7 de 40 familias no se llevaron nada útil, la demanda de ropa usada es baja y conviene descartar la idea.",
+      },
+      {
+        key: "D",
+        text: "El resultado demuestra que el sistema de calificación mutua funciona, porque las familias quedaron conformes con el trueque.",
+      },
+    ],
+    correctKey: "B",
+    justification:
+      "La feria presencial valida la **propuesta de valor básica** (hay oferta, demanda e interés en intercambiar ropa útil), pero **no valida el canal digital ni la fricción operativa de la app**: buscar por fotos/talla, reservar y coordinar entregas 1-a-1 tiene mucha más fricción que elegir cara a cara en un patio.",
+  },
+  "gdsi-ej-39": {
+    id: "gdsi-ej-39-q1",
+    number: 2,
+    prompt:
+      "La historia *\"Como familia que busca ropa quiero reservar un lote de una talla específica para que me lo guarden mientras coordino el retiro\"* no entra en una entrega, así que el equipo la va a dividir en historias más chicas que se terminan una después de otra. Hay cuatro propuestas de división.\n\n¿Con cuál de ellas, **al terminar cada historia**, queda algo que se le puede poner en las manos a un usuario?",
+    options: [
+      {
+        key: "A",
+        text: "Primero la pantalla de búsqueda por talla; después la pantalla de reserva; por último el bloqueo del lote en la base de datos.",
+      },
+      {
+        key: "B",
+        text: "Primero la versión completa para la familia que busca ropa; después la versión completa para la familia que dona.",
+      },
+      {
+        key: "C",
+        text: "Primero reservar avisando por mensaje a la familia que publicó el lote, que confirma a mano si todavía lo tiene disponible; después agregar un tiempo límite para que esa familia responda; por último el bloqueo automático para que nadie más pueda reservar el mismo lote mientras se coordina la entrega.",
+      },
+      {
+        key: "D",
+        text: "Primero las tablas de lotes y reservas; después las pantallas de reserva; por último las validaciones de disponibilidad.",
+      },
+    ],
+    correctKey: "C",
+    justification:
+      "La opción **C** aplica **Slicing Vertical** cumpliendo **INVEST** (*Valuable*): cada historia atraviesa interfaz, lógica y persistencia para entregar un flujo utilizable desde el primer incremento (aviso con confirmación manual → vencimiento temporal → bloqueo automático), mientras que A, B y D dejan piezas desconectadas o por capas técnicas sin valor utilizable.",
+  },
 };
 
 const COMPILED_GDSI_EXERCISES: Record<string, CompiledMcqItem[]> = Object.fromEntries(

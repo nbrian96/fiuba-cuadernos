@@ -1,0 +1,65 @@
+---
+id: "gdsi-ej-48"
+courseId: "gdsi"
+number: 48
+title: "Final Integrador (P5): Riesgo de Atractivo y Experimento Previo (Pago Adelantado)"
+unit: "u03-metodos-empiricos"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 4
+origin: "Examen Final Integrador GDSI (2C 2026 — 14/12/2026), Pregunta 5 (20%)"
+isParcial: true
+parcialScope: "final"
+examIds:
+  - "gdsi-final-integrador-2026-12-14"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="note" title="Escenario común — Cooperativa de Huerteros">
+
+Una duda grande del equipo: **no saben si los consumidores, acostumbrados a pagar al retirar en efectivo en el nodo, van a aceptar pagar por adelantado al encargar** (lo cual ayudaría a reducir bolsones no retirados y diferencias de caja en los nodos).
+
+</AcademicBlock>
+
+<AcademicBlock kind="statement" title="Enunciado — Pregunta 5 (20%)">
+
+El equipo tiene la incertidumbre mencionada en el escenario: **no sabe si los consumidores van a aceptar pagar por adelantado al encargar**. Un integrante propone: *"Integremos la pasarela de pago y hagamos el pago online obligatorio desde el primer release; si no funciona, lo sacamos."*
+
+- **a.** ¿Qué tipo de riesgo es (**de negocio, de atractivo o técnico**)? Justificá. ¿Qué problema tiene la propuesta del integrante como forma de despejarlo? *(6%)*
+- **b.** Proponé un **experimento** para mitigar ese riesgo **antes de construir** la integración de pagos. Definí la **hipótesis** que querés validar, qué harías concretamente, qué **métrica** mirarías, y qué resultado te haría **avanzar** y cuál **pivotar**. Nombrá el **tipo de experimento** que estás usando. *(14%)*
+
+**Qué está evaluando la cátedra**  
+Clasificación de riesgos de producto (Marty Cagan / Patton: atractivo/deseabilidad vs. viabilidad de negocio vs. factibilidad técnica) y diseño completo de un experimento empírico barato y falsable antes de escribir código costoso.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="gdsi-ej-48">
+
+## Parte (a): Tipo de riesgo y crítica a la propuesta del integrante
+
+* **Tipo de riesgo:** es principalmente un **riesgo de atractivo / deseabilidad** (*value / desirability risk*): se desconoce si los consumidores aceptarán o rechazarán la propuesta de pagar anticipadamente antes de ver la verdura, teniendo en cuenta que ya están acostumbrados a pagar en efectivo al retirar. *(Secundariamente impacta en el **riesgo de negocio / viabilidad** de la cooperativa, porque una caída fuerte de pedidos afectaría sus ventas).* No es un riesgo técnico: integrar una pasarela estándar es técnicamente conocido.
+* **Problema de la propuesta del integrante:**
+  1. **Construir para aprender al costo más alto:** desarrollar la integración completa con una pasarela (APIs, webhooks, conciliación, reintegros, comisiones) insume tiempo y dinero significativos que se tiran a la basura si luego hay que sacarla.
+  2. **Riesgo de daño comercial (*Big Bang* obligatorio):** volver el pago online **obligatorio** de golpe para todos los clientes sin evidencia previa puede hacer caer bruscamente los pedidos semanales y romper la relación de confianza con compradores habituales.
+
+---
+
+## Parte (b): Experimento previo sin construir la integración
+
+* **Tipo de experimento:** **Experimento Concierge / Prueba piloto controlada** (con flujo manual apoyado en transferencia bancaria / link de pago existente, sin programar pasarela).
+* **Hipótesis falsable:**  
+  *"Creemos que al menos el **70%** de los consumidores habituales de la cooperativa aceptará pagar el bolsón por adelantado (vía transferencia/link manual antes del cierre del jueves) si se les garantiza la reserva del cupo, reduciendo además los bolsones sin retirar."*
+* **Qué haríamos concretamente (durante 2 semanas en 1 o 2 nodos piloto):**
+  1. Tomar una muestra acotada de **1 o 2 nodos** (manteniendo el resto de los nodos como grupo de control/comparación).
+  2. Al completar el formulario actual (o por WhatsApp), indicarles a quienes eligen esos nodos que para confirmar el pedido deben enviar el pago adelantado por transferencia/alias o link manual antes del jueves a las 20:00 (verificado manualmente por la coordinadora).
+  3. Registrar cuántos inician/consultan el pedido, cuántos pagan efectivamente antes del cierre y cuántos bolsones quedan sin retirar el sábado. *(Opcionalmente, ofrecer un pequeño incentivo o explicar que asegura su bolsón cuando hay cupo limitado, sin inventar funcionalidades).*
+* **Métricas a observar:**
+  - **Métrica principal:** **Tasa de conversión / retención de pedidos pagados por adelantado** respecto al promedio histórico de esos mismos nodos ($\frac{\text{pedidos pagados en piloto}}{\text{pedidos promedio históricos del nodo}}$).
+  - **Métricas secundarias:** tasa de abandono tras ver el requisito de pago anticipado y porcentaje de **bolsones no retirados** el sábado.
+* **Criterios explícitos de decisión:**
+  - **Avanzar (construir integración de pagos):** si $\ge 70\%$ de la demanda habitual completa el pago por adelantado (o la caída frente al control es $< 15\%$) y los no-retiros bajan cerca de cero.
+  - **Pivotar (no hacerlo obligatorio):** si la conversión cae por debajo del $50\text{–}60\%$ o hay rechazo explícito masivo. En ese caso, pivotar a **pago online opcional** (ej. con descuento/prioridad frente al efectivo en el nodo) o **seña parcial** en vez de pago $100\%$ obligatorio.
+
+</SolutionDrawer>

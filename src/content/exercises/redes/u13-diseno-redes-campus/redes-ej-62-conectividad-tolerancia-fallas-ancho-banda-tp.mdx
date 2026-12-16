@@ -1,0 +1,60 @@
+---
+id: "redes-ej-62"
+courseId: "redes"
+number: 62
+title: "Conectividad, Tolerancia a Fallas y Cálculo de Ancho de Banda por Aplicación (TP)"
+unit: "u13-diseno-redes-campus"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Finales 1C2025 (3ª Fecha) y 2C2025 (1ª Fecha) — Cátedra Volpi"
+isParcial: true
+examIds:
+  - "redes-finales-1c2025"
+  - "redes-finales-2c2025"
+  - "redes-primer-parcial"
+relatedResourceIds:
+  - "redes-presentacion-12"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+1. Explicar el concepto de **conectividad** y **tolerancia a fallas** *(Final 1C2025 3ª Fecha)*.
+2. Sobre el Trabajo Práctico, describir en detalle cómo se realiza el **cálculo de ancho de banda para cada aplicación utilizada** *(Final 2C2025 1ª Fecha)*.
+
+**Qué está evaluando la cátedra**  
+Criterios de diseño de redes empresariales resilientes (eliminación de puntos únicos de falla y redundancia) y metodología cuantitativa de dimensionamiento de tráfico por perfil de aplicación (voz, video, datos, concurrencia y *overhead*).
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-62">
+
+## 1. Concepto de Conectividad y Tolerancia a Fallas
+
+- **Conectividad:** capacidad de la infraestructura de red para interconectar de forma continua y eficiente a los usuarios, dispositivos y sistemas con sus servicios internos (LAN/Data Center) y externos (Internet/Nube/Sucursales), cumpliendo los requisitos de ancho de banda, latencia y disponibilidad del negocio.
+- **Tolerancia a Fallas (*Fault Tolerance*):** capacidad de una red para **seguir operando sin interrupción perceptible del servicio** (o con degradación mínima controlada) ante la caída de un componente físico o lógico (corte de fibra, fallo de switch, router, placa de red o ISP):
+  - **Eliminación de Puntos Únicos de Falla (SPOF):** duplicar enlaces físicos (caminos disjuntos), fuentes de alimentación, switches de núcleo/distribución (stacking, MLAG/vPC) y routers de borde (**HSRP/VRRP**).
+  - **Redundancia de acceso WAN (*Multihoming*):** al menos dos proveedores (ISPs) distintos o tecnología de respaldo (ej. Fibra + 4G/5G o SD-WAN) con enrutamiento dinámico (**BGP / OSPF / RSTP**).
+
+---
+
+## 2. Metodología de Cálculo de Ancho de Banda por Aplicación (Criterio del TP)
+
+Para dimensionar el enlace WAN o troncal de una red corporativa se calcula el tráfico agregado por **cada aplicación**, considerando usuarios concurrentes, tasas de bits reales y *overhead* de protocolo:
+
+$$\text{BW}_{\text{app}} = N_{\text{usuarios}} \times F_{\text{concurrencia}} \times \text{Tasa}_{\text{por sesión (con overhead)}}$$
+
+1. **Voz sobre IP (VoIP — Ej. Codec G.711 o G.729):**
+   - Tasa bruta del codec (ej. G.711 = $64\text{ kbps}$, G.729 = $8\text{ kbps}$) + cabeceras **RTP/UDP/IP/Ethernet** (paquetes cada $20\text{ ms}$ $\to$ $\sim 87{,}2\text{ kbps}$ reales por llamada G.711 en Ethernet o $\sim 31{,}2\text{ kbps}$ en G.729).
+   - Multiplicado por cantidad máxima de **llamadas simultáneas** (ej. $20$ llamadas $\times 87{,}2\text{ kbps} \approx 1{,}75\text{ Mbps}$ simétricos, con **QoS prioritaria**).
+2. **Videoconferencia / Streaming / CCTV:**
+   - Según resolución y compresión (H.264/H.265): ej. videollamada HD $1{,}5\text{–}3\text{ Mbps}$ por flujo simultáneo; cámaras CCTV IP $2\text{–}4\text{ Mbps}$ continuos en *uplink* hacia el NVR/central.
+3. **Aplicaciones Transaccionales / ERP / Web / Correo:**
+   - Se estima el tamaño promedio de transacción o página (ej. $50\text{–}500\text{ KB}$ por operación), la frecuencia por usuario en hora pico y el factor de concurrencia (típicamente $20\%\text{–}40\%$ en oficina), convirtiendo bytes a bits ($\times 8$) y sumando margen de *overhead* TCP/TLS ($\sim 10\text{–}15\%$).
+4. **Agregación y Margen de Crecimiento (*Headroom*):**
+   - Se suman los requerimientos de todas las aplicaciones en **hora pico**, discriminando **bajada (*download*) y subida (*upload*)**, y se aplica un **factor de crecimiento / seguridad del $25\%\text{–}30\%$** para absorber ráfagas y evitar saturación (> $70\text{–}80\%$ de utilización degrada colas y *jitter*).
+
+</SolutionDrawer>

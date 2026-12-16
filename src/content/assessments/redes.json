@@ -51,7 +51,15 @@
         "redes-ej-44",
         "redes-ej-45",
         "redes-ej-46",
-        "redes-ej-47"
+        "redes-ej-47",
+        "redes-ej-51",
+        "redes-ej-53",
+        "redes-ej-55",
+        "redes-ej-58",
+        "redes-ej-59",
+        "redes-ej-60",
+        "redes-ej-61",
+        "redes-ej-62"
       ],
       "notes": "Abarca los contenidos teóricos y prácticos de las Presentaciones 1 a 12: Fundamentos de Telecomunicaciones, Transmisión de Datos, Modelo de Capas (OSI/TCP-IP), Tecnologías de Cobre y Fibra Óptica, Redes en el Centro de Datos, Redes Legacy/Capa 2, Protocolo IP (Capa 3), Transporte (Capa 4), Aplicación (Capas 5-7) y Dimensionamiento de Red Corporativa."
     },
@@ -82,9 +90,128 @@
         "redes-ej-40",
         "redes-ej-41",
         "redes-ej-42",
-        "redes-ej-43"
+        "redes-ej-43",
+        "redes-ej-48",
+        "redes-ej-49",
+        "redes-ej-50",
+        "redes-ej-52",
+        "redes-ej-54",
+        "redes-ej-56",
+        "redes-ej-57"
       ],
       "notes": "Instancia obligatoria para la aprobación de la materia. Abarca con énfasis específico las Presentaciones 13 a 18 (MPLS, Redes Wi-Fi, RAN Móvil 2G-5G, Virtualización de Funciones de Red NFV, SD-WAN, IoT y Redes Industriales IIoT/OT) articuladas transversalmente con la totalidad de los contenidos de la cursada."
+    },
+    {
+      "id": "redes-final-2026-12-09",
+      "courseId": "redes",
+      "title": "Examen Final — 09/12",
+      "date": "2026-12-09",
+      "term": "2C 2026 · Final",
+      "entityType": "ReconstructedExamPDF",
+      "provenance": "reconstructed_exam_statement",
+      "catalogExerciseIds": [
+        "redes-ej-39",
+        "redes-ej-40",
+        "redes-ej-41",
+        "redes-ej-42",
+        "redes-ej-43"
+      ],
+      "notes": "Examen Final del 09/12 (5 preguntas): Modelo OSI vs TCP/IP, Virtualización 2.0 y NFV, QoS para voz, IoT vs IIoT con LoRaWAN y TDM/FDM vs WDM."
+    },
+    {
+      "id": "redes-eval-escrita-2026-12-09",
+      "courseId": "redes",
+      "title": "Evaluación Escrita (4 Preguntas — 09/12)",
+      "date": "2026-12-09",
+      "term": "2C 2026 · Evaluación Escrita",
+      "entityType": "ReconstructedExamPDF",
+      "provenance": "reconstructed_exam_statement",
+      "catalogExerciseIds": [
+        "redes-ej-44",
+        "redes-ej-45",
+        "redes-ej-46",
+        "redes-ej-47"
+      ],
+      "notes": "Evaluación Escrita (4 preguntas): Capa 3 del modelo OSI, Centros de Datos (tipos y ejemplos), Fibra MMF vs SMF y Transmisión SDH y velocidades."
+    },
+    {
+      "id": "redes-finales-1c2025",
+      "courseId": "redes",
+      "title": "Finales 1C 2025 (3 Fechas: 03/07, 14/07 y 04/08)",
+      "date": "2025-07-03",
+      "term": "1C 2025 · Finales",
+      "entityType": "ReconstructedExamPDF",
+      "provenance": "reconstructed_exam_statement",
+      "catalogExerciseIds": [
+        "redes-ej-39",
+        "redes-ej-41",
+        "redes-ej-40",
+        "redes-ej-05",
+        "redes-ej-37",
+        "redes-ej-13",
+        "redes-ej-27",
+        "redes-ej-59",
+        "redes-ej-60",
+        "redes-ej-62"
+      ],
+      "notes": "Compilado de las 3 fechas de Finales 1C 2025 (03/07/25, 14/07/25 y 04/08/25): OSI vs TCP/IP, QoS voz, Virtualización 2.0/NFV, Hamming (detección/corrección), FO MMF/SMF y OM4/OM5, ATM vs TDM, MPLS, conectividad y tolerancia a fallas, y BGP."
+    },
+    {
+      "id": "redes-finales-2c2025",
+      "courseId": "redes",
+      "title": "Finales 2C 2025 (5 Fechas: 09/12/25 al 02/03/26)",
+      "date": "2025-12-09",
+      "term": "2C 2025 · Finales",
+      "entityType": "ReconstructedExamPDF",
+      "provenance": "reconstructed_exam_statement",
+      "catalogExerciseIds": [
+        "redes-ej-08",
+        "redes-ej-13",
+        "redes-ej-39",
+        "redes-ej-40",
+        "redes-ej-41",
+        "redes-ej-43",
+        "redes-ej-05",
+        "redes-ej-37",
+        "redes-ej-26",
+        "redes-ej-27",
+        "redes-ej-24",
+        "redes-ej-44",
+        "redes-ej-56",
+        "redes-ej-58",
+        "redes-ej-59",
+        "redes-ej-60",
+        "redes-ej-61",
+        "redes-ej-62"
+      ],
+      "notes": "Compilado de las 5 fechas de Finales 2C 2025 (09/12/25, 16/12/25, 11/02/25 Temas 1 y 2, 18/02/26 y 02/03/26): Clases IP y /29, MPLS/ATM/FR, Ethernet 802.3, BGP vs OSPF, cálculo de ancho de banda del TP, OSI vs TCP/IP, QoS, Hamming 1101011, FDM vs WDM, Datacenter Tiers y capas, OM4 vs OM5, TCP vs UDP."
+    },
+    {
+      "id": "redes-finales-1c2026",
+      "courseId": "redes",
+      "title": "Finales 1C 2026 (5 Fechas: 29/06/26 al 11/08/26)",
+      "date": "2026-06-29",
+      "term": "1C 2026 · Finales",
+      "entityType": "ReconstructedExamPDF",
+      "provenance": "reconstructed_exam_statement",
+      "catalogExerciseIds": [
+        "redes-ej-37",
+        "redes-ej-28",
+        "redes-ej-35",
+        "redes-ej-05",
+        "redes-ej-46",
+        "redes-ej-48",
+        "redes-ej-49",
+        "redes-ej-50",
+        "redes-ej-51",
+        "redes-ej-52",
+        "redes-ej-53",
+        "redes-ej-54",
+        "redes-ej-55",
+        "redes-ej-56",
+        "redes-ej-57"
+      ],
+      "notes": "Compilado de las 5 fechas de Finales 1C 2026 (29/06, 06/07, 13/07, 03/08 y 11/08/26): RAN/V-RAN/PSK, Wi-Fi 4/5/6, OM4 vs OM5, Orquestación e IaaS, SDH vs SONET, Tránsito IP vs Peering, VPN IP vs MPLS, OS2 vs OM3/OM4, NFV y SD-WAN, Par trenzado Cat 6 vs Cat 6A, BGP vs OSPF, Cloud/Edge/Fog y Hamming 5 bits (00011)."
     }
   ],
   "unassignedGenericParcialExerciseIds": [],
@@ -96,7 +223,9 @@
       "entityType": "OfficialTPAssessment",
       "provenance": "official_source",
       "preservedIntact": false,
-      "resourceIds": ["redes-presentacion-12"],
+      "resourceIds": [
+        "redes-presentacion-12"
+      ],
       "notes": "Trabajo en equipo para el diseño, dimensionamiento y justificación tecnológica de una red ante una necesidad puntual empresaria propuesta por los alumnos, integrando voz, datos, video y servicios corporativos."
     }
   ]

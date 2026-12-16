@@ -1,0 +1,61 @@
+---
+id: "redes-ej-56"
+courseId: "redes"
+number: 56
+title: "Protocolo de Enrutamiento BGP vs. OSPF: Comparativa y Ejemplos de Uso"
+unit: "u09-enrutamiento-bgp-mpls"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Finales 2C2025 (1ª Fecha) y 1C2026 (5ª Fecha) — Cátedra Volpi"
+isParcial: true
+examIds:
+  - "redes-finales-2c2025"
+  - "redes-finales-1c2026"
+  - "redes-examen-integrador"
+relatedResourceIds:
+  - "redes-presentacion-09"
+  - "redes-presentacion-13"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar el protocolo de enrutamiento **BGP** y compararlo con **OSPF**. Dar un ejemplo de su uso en ambos casos.
+
+**Qué está evaluando la cátedra**  
+Distinción entre enrutamiento **EGP** (inter-dominio por políticas y vector de caminos: **BGP-4**) e **IGP** (intra-dominio por estado de enlace y métrica técnica: **OSPF**).
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-56">
+
+## 1. Protocolo BGP (*Border Gateway Protocol*, BGP-4)
+
+**BGP** es el protocolo estándar de enrutamiento **inter-dominio (EGP)** que conecta **Sistemas Autónomos (AS)** en Internet:
+- Funciona mediante **Vector de Caminos (*Path Vector*)**: cada anuncio de prefijo IP lleva la lista completa de AS atravesados (`AS_PATH`), evitando bucles de enrutamiento de forma determinista.
+- Opera sobre **TCP (puerto 179)** para sesiones confiables entre pares (*peers* eBGP entre AS distintos e iBGP dentro de un mismo AS).
+- No elige rutas solo por distancia mínima: selecciona el mejor camino aplicando **políticas comerciales y atributos** (`LOCAL_PREF`, `AS_PATH`, `MED`, acuerdos de *peering* vs. *tránsito*).
+
+---
+
+## 2. Comparativa: BGP vs. OSPF
+
+| Criterio | **BGP (BGP-4)** | **OSPF (v2 / v3)** |
+| :--- | :--- | :--- |
+| **Ámbito de operación** | **EGP** (*Exterior Gateway Protocol*) — **entre** Sistemas Autónomos distintos. | **IGP** (*Interior Gateway Protocol*) — **dentro** de un mismo Sistema Autónomo / red corporativa. |
+| **Algoritmo / Tipo** | **Vector de Caminos (*Path Vector*)** con políticas. | **Estado de Enlace (*Link-State*)** — algoritmo de **Dijkstra (SPF)**. |
+| **Transporte** | **TCP puerto 179** (unicast explícito entre *neighbors*). | Directamente sobre **IP (protocolo 89)** (multicast `224.0.0.5` / `224.0.0.6`). |
+| **Criterio de mejor ruta** | Políticas de negocio y atributos (`LOCAL_PREF`, menor `AS_PATH`, `MED`). | Métrica técnica objetiva: **costo basado en ancho de banda** de los enlaces. |
+| **Escalabilidad y convergencia** | Escala a toda la tabla global de Internet ($\sim 950\text{k}+$ prefijos IPv4); convergencia controlada para estabilidad. | Escala por áreas jerárquicas (Área 0 backbone); convergencia **muy rápida** ante caídas internas. |
+
+---
+
+## 3. Ejemplos de Uso en Ambos Casos
+
+- **Ejemplo de uso de BGP:** Una empresa u operador ISP (con su propio ASN y prefijo público `/22`) se conecta con **dos proveedores de Tránsito IP distintos** (*multihoming*) y con el **IXP CABASE**; utiliza **eBGP** para anunciar sus prefijos y preferir el tráfico nacional vía CABASE (`LOCAL_PREF` más alto) en lugar de enviarlo por tránsito internacional pago.
+- **Ejemplo de uso de OSPF:** Una universidad o banco con 5 edificios en un campus o red WAN interna interconectados por fibra óptica ejecuta **OSPF** (con Área 0 en el núcleo y áreas por edificio) para que todos los routers internos conozcan la topología completa y reconverjan en segundos por el enlace de mayor ancho de banda si se corta una fibra.
+
+</SolutionDrawer>

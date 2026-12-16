@@ -1,0 +1,96 @@
+---
+id: "gdsi-ej-42"
+courseId: "gdsi"
+number: 42
+title: "CrecePrendas (P5): Example Mapping de Publicación de Lote y Criterio de Refinamiento"
+unit: "u04-construccion-scrum"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 4
+origin: "Recuperatorio II Evaluación I: Producto (2C 2026 — 14/12/2026) · Caso CrecePrendas, Pregunta 5 (20%)"
+isParcial: true
+parcialScope: "primer-parcial"
+examIds:
+  - "gdsi-eval1-rec2-2026-12-14-creceprendas"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import ExampleMappingBoard from "@/components/gdsi/ExampleMappingBoard";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado — Pregunta 5 (20%)">
+
+**Parte (a) — Example Mapping (15%):**  
+Tomá la historia: *"Como familia quiero publicar un lote de prendas indicando talla, estado y si lo doy, lo intercambio por otro lote o pido un precio simbólico"*.  
+Construí su **Example Mapping**: al menos **3 reglas**, **1 o 2 ejemplos concretos por regla** y al menos **1 pregunta abierta**.
+
+**Parte (b) — Diagnóstico de sesión (5%):**  
+En otra historia, el equipo terminó la sesión de Example Mapping con **4 reglas** y **un solo ejemplo en total**, **sin preguntas**. El Product Owner dice: *"Está clarísima, pasémosla igual al próximo Sprint."* ¿Qué opinás?
+
+**Qué está evaluando la cátedra**  
+Capacidad para concretar reglas de negocio en ejemplos verificables con casos borde (*Discovery* de BDD / *Example Mapping*) y para detectar señales de falso consenso o falta de refinamiento (*Definition of Ready*) antes de comprometer una historia en el Sprint.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="gdsi-ej-42">
+
+## Parte (a): Example Mapping — Publicación de Lote en CrecePrendas
+
+<ExampleMappingBoard
+  client:load
+  title="Example Mapping — Publicar Lote de Prendas"
+  story="Como familia quiero publicar un lote de prendas indicando talla, estado y si lo doy, lo intercambio por otro lote o pido un precio simbólico."
+  expectedAction="ready"
+  diagnosis="La historia cuenta con 4 reglas concretas, ejemplos verificables con casos límite y preguntas abiertas claras para cerrar con negocio antes de entrar al Sprint."
+  rules={[
+    {
+      id: "cp-r1",
+      title: "Regla 1: Campos obligatorios del lote (talla, estado y al menos 1 foto)",
+      examples: [
+        "Una familia carga 2 mamelucos talle 6-9 meses, estado 'Muy bueno', y sube 2 fotos → el lote se publica como 'Disponible'.",
+        "Caso borde: intenta publicar indicando talle 2 años y estado 'Usado', pero sin subir ninguna foto → el sistema impide publicar y solicita al menos 1 foto."
+      ]
+    },
+    {
+      id: "cp-r2",
+      title: "Regla 2: Modalidad única obligatoria (Dar gratis, Intercambiar o Precio simbólico)",
+      examples: [
+        "Elige modalidad 'Precio simbólico' e ingresa ARS 3.000 → el lote se publica mostrando '$3.000'.",
+        "Caso borde: elige modalidad 'Intercambio' y además intenta escribir un precio en pesos → solo puede quedar activa una modalidad; si elige 'Dar gratis', el campo precio se oculta/deshabilita."
+      ]
+    },
+    {
+      id: "cp-r3",
+      title: "Regla 3: Límite máximo para 'precio simbólico'",
+      examples: [
+        "Publica una campera infantil bajo modalidad 'Precio simbólico' a ARS 4.000 (dentro del tope permitido de ARS 10.000) → se publica correctamente.",
+        "Caso borde: ingresa ARS 0 o ARS 50.000 en 'Precio simbólico' → el sistema rechaza ARS 0 (sugiriendo 'Dar gratis') y rechaza superar el tope máximo permitido."
+      ]
+    },
+    {
+      id: "cp-r4",
+      title: "Regla 4: Prendas de distinta talla dentro de un mismo lote",
+      examples: [
+        "Publica un lote con etiqueta principal 'Talle 12-18 meses' → aparece al buscar por talle 12-18 meses."
+      ]
+    }
+  ]}
+  questions={[
+    "¿Cuál es el monto o criterio exacto que define el tope máximo de 'precio simbólico' (monto fijo o porcentaje)?",
+    "¿Un lote puede contener prendas de distintas tallas mezcladas o todas deben corresponder a una única talla?",
+    "¿Se permite publicar accesorios sin talla numérica (ej. sillita de auto o cochecito) usando una categoría especial?"
+  ]}
+/>
+
+---
+
+## Parte (b): Sesión con 4 reglas, 1 solo ejemplo y 0 preguntas
+
+- **No debería pasar al próximo Sprint** tal como está: es una **señal de alerta roja (falso consenso)**.
+- **Por qué:**
+  1. **Reglas sin concretar:** tener 4 reglas y apenas 1 ejemplo significa que **al menos 3 reglas no tienen ningún ejemplo concreto** que verifique cómo se comportan en la realidad ni sus casos límite.
+  2. **Ausencia sospechosa de preguntas (0 tarjetas rojas):** cuando casi no hay ejemplos, que no surja ninguna duda indica que el equipo **no exploró realmente** los casos borde (o que no participaron los *3 Amigos*: PO, Dev y QA) y está asumiendo que todos entienden lo mismo sobre palabras ambiguas.
+  3. **Incumplimiento de la *Definition of Ready* (INVEST — Testable):** si entra así al Sprint, las dudas aparecerán recién al programar o probar (**Accidental Discovery**), provocando bloqueos, retrabajo y riesgo de no completar el incremento.
+- **Acción recomendada:** dedicar 15–20 minutos en refinamiento a escribir al menos 1 o 2 ejemplos concretos por cada una de las 4 reglas; si aparecen dudas, resolverlas con el PO antes de comprometer la historia en la *Sprint Planning*.
+
+</SolutionDrawer>

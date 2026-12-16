@@ -1,0 +1,53 @@
+---
+id: "redes-ej-49"
+courseId: "redes"
+number: 49
+title: "Evolución de Wi-Fi y Comparativa entre Wi-Fi 4, Wi-Fi 5 y Wi-Fi 6"
+unit: "u11-inalambricas-iot-5g"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Finales 1C2026 (1ª y 3ª Fecha) — Cátedra Volpi (Ejercicio 2)"
+isParcial: true
+examIds:
+  - "redes-finales-1c2026"
+  - "redes-examen-integrador"
+relatedResourceIds:
+  - "redes-presentacion-14"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar brevemente la evolución de **Wi-Fi** y comparar **Wi-Fi 4, 5 y 6**.
+
+**Qué está evaluando la cátedra**  
+Evolución del estándar IEEE 802.11 desde las primeras generaciones hasta los estándares modernos de alta densidad, identificando bandas, anchos de canal, modulación y tecnologías clave (MIMO, MU-MIMO, OFDMA).
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-49">
+
+## 1. Breve Evolución de Wi-Fi (IEEE 802.11)
+
+- **802.11 original / 802.11b (1997–1999):** banda de $2{,}4\text{ GHz}$, hasta $11\text{ Mbps}$ (DSSS/CCK).
+- **802.11a / 802.11g (1999–2003):** introducción de **OFDM**, alcanzando $54\text{ Mbps}$ ($5\text{ GHz}$ en *a*, $2{,}4\text{ GHz}$ en *g*).
+- **Salto moderno (Wi-Fi 4 → 5 → 6 → 6E/7):** incorporación de múltiples antenas (**MIMO**), canales más anchos, modulaciones QAM densas y acceso multiusuario (**MU-MIMO**, **OFDMA**) orientado no solo a mayor velocidad pico sino a **alta densidad de dispositivos**.
+
+---
+
+## 2. Comparativa: Wi-Fi 4 vs. Wi-Fi 5 vs. Wi-Fi 6
+
+| Característica | **Wi-Fi 4** | **Wi-Fi 5** | **Wi-Fi 6** |
+| :--- | :--- | :--- | :--- |
+| **Estándar IEEE** | **802.11n** | **802.11ac** | **802.11ax** |
+| **Bandas de frecuencia** | $2{,}4\text{ GHz}$ y $5\text{ GHz}$ | Solo $5\text{ GHz}$ | $2{,}4\text{ GHz}$ y $5\text{ GHz}$ *(6E suma $6\text{ GHz}$)* |
+| **Ancho de canal máx.** | $20 / 40\text{ MHz}$ | $20 / 40 / 80 / 160\text{ MHz}$ | Hasta $160\text{ MHz}$ |
+| **Modulación máxima** | $64\text{-QAM}$ | $256\text{-QAM}$ | $1024\text{-QAM}$ |
+| **MIMO / Multiusuario** | **SU-MIMO** (hasta $4 \times 4$) | **MU-MIMO** (hasta $8 \times 8$, solo *downlink*) | **MU-MIMO** (*uplink* y *downlink*) + **OFDMA** |
+| **Velocidad teórica máx.** | Hasta $\sim 600\text{ Mbps}$ | Hasta $\sim 3{,}5\text{–}6{,}9\text{ Gbps}$ | Hasta $\sim 9{,}6\text{ Gbps}$ |
+| **Eficiencia / IoT** | Sin ahorro avanzado ni *scheduling* multiusuario | Mejor ancho de banda, pero sigue compitiendo por turno (CSMA/CA) | **OFDMA** (subportadoras simultáneas), **BSS Coloring** (reduce interferencia co-canal) y **TWT** (*Target Wake Time*, ahorro energético para IoT). |
+
+</SolutionDrawer>

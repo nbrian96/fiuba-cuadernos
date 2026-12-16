@@ -193,7 +193,7 @@ export function ExerciseFilterHUD({
           </div>
         </div>
 
-        {summary.parcial1Count > 0 || summary.parcial2Count > 0 ? (
+        {summary.parcial1Count > 0 || summary.parcial2Count > 0 || summary.finalCount > 0 ? (
           <div className="hud-row">
             <div
               className="hud-group"
@@ -228,6 +228,17 @@ export function ExerciseFilterHUD({
               >
                 2.º Parcial ({summary.parcial2Count})
               </button>
+              {summary.finalCount > 0 ? (
+                <button
+                  type="button"
+                  className={`btn filter-chip ${parcialScope === "final" ? "is-active" : ""}`.trim()}
+                  aria-pressed={parcialScope === "final"}
+                  onClick={() => setParcialScope("final")}
+                  data-testid="parcial-scope-final"
+                >
+                  Examen Final ({summary.finalCount})
+                </button>
+              ) : null}
             </div>
           </div>
         ) : null}

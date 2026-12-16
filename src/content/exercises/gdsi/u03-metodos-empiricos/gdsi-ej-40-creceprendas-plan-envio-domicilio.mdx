@@ -1,0 +1,67 @@
+---
+id: "gdsi-ej-40"
+courseId: "gdsi"
+number: 40
+title: "CrecePrendas (P3): Evaluación Crítica del Plan de Envío a Domicilio"
+unit: "u03-metodos-empiricos"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 4
+origin: "Recuperatorio II Evaluación I: Producto (2C 2026 — 14/12/2026) · Caso CrecePrendas, Pregunta 3 (20%)"
+isParcial: true
+parcialScope: "primer-parcial"
+examIds:
+  - "gdsi-eval1-rec2-2026-12-14-creceprendas"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado — Pregunta 3 (20%)">
+
+El equipo quiere sumar el **envío a domicilio** para las familias que no puedan coordinar un punto de encuentro (hoy, si no se pueden encontrar, directamente no se hace el intercambio). El plan para las próximas dos semanas es:
+
+1. Encuestar a familias de los dos jardines: *"¿Pagarías un envío a domicilio para no tener que coordinar un punto de encuentro?"* y *"¿Cuánto pagarías por un envío dentro del mismo barrio?"*.
+2. Ofrecerles a diez familias un envío gratis *"a modo de prueba"*, que un integrante del equipo coordina y lleva personalmente en moto.
+3. Si los resultados dan bien, contratar un servicio de delivery externo y habilitar el envío pago para todas las familias.
+
+**¿Qué opinás del plan?** Para cada punto que te preocupe, completá:  
+> *Veo este posible riesgo: … Creo que lo podríamos evaluar mejor si hacemos: …*
+
+Usá y nombrá las herramientas y conceptos de la materia que apliques.
+
+**Qué está evaluando la cátedra**  
+Capacidad para detectar sesgos en la recolección de evidencia (*The Mom Test*, preguntas hipotéticas, gratuidad distorsiva) y evitar compromisos prematuros de escala sin validar disposición real a pagar y viabilidad unitaria.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="gdsi-ej-40">
+
+## Evaluación Crítica Paso a Paso
+
+### Punto 1 — Encuesta con preguntas hipotéticas (*"¿Pagarías…?"*, *"¿Cuánto pagarías…?"*)
+
+- **Veo este posible riesgo:** las preguntas sobre comportamiento futuro hipotético y sin costo real violan **The Mom Test** (Rob Fitzpatrick). Las familias responden por cortesía o intención idealizada (*"sí, pagaría"*) o inventan un monto sin enfrentar la fricción real de sacar dinero del bolsillo, generando **falsos positivos de deseabilidad y precio**.
+- **Creo que lo podríamos evaluar mejor si hacemos:** **entrevistas cualitativas basadas en hechos pasados** (preguntar cuántas veces en los últimos meses dejaron caer un intercambio por no poder encontrarse, qué hicieron para resolverlo y si alguna vez pagaron un cadete/envío para algo similar) combinadas con una **prueba de precio real** (*Fake Door* o *Smoke Test* mostrando el costo concreto del envío antes de confirmar).
+
+---
+
+### Punto 2 — Diez envíos gratis *"a modo de prueba"* en moto propia
+
+- **Veo este posible riesgo:** al ser **gratis**, el experimento elimina justamente la variable crítica que se necesita validar: **la disposición a pagar (riesgo de negocio / viabilidad)** por un lote de ropa usada cuyo valor percibido puede ser menor al costo del envío. Además, al llevarlo un integrante en moto sin tarifas reales, no se prueba la **puntualidad, embalaje ni economía unitaria** del servicio real. *(Nota: como experimento tipo **Concierge** sí sirve para observar logística y fricción de entrega, pero no para validar el modelo pago).*
+- **Creo que lo podríamos evaluar mejor si hacemos:** mantener el experimento **Concierge** acotado con un integrante en moto (para aprender rápido sin contratar nada), pero **cobrando el costo real o estimado del envío** desde la prueba (o haciendo un **test A/B / Smoke Test** donde las familias tengan que aceptar el precio del envío al momento de reservar el lote) y midiendo la **tasa real de aceptación/conversión**.
+
+---
+
+### Punto 3 — Contratar un servicio de delivery externo y habilitar envío pago para todas las familias
+
+- **Veo este posible riesgo:** dar un salto prematuro (*Big Bang* operativo y contractual) basándose en evidencia sesgada por envíos gratuitos. Si la tasa de adopción con envío pago es baja o el costo del delivery supera lo que las familias aceptan pagar por ropa gratuita/simbólica, se asume un **compromiso fijo y desperdicio** (*Output* sin *Outcome* viable).
+- **Creo que lo podríamos evaluar mejor si hacemos:** primero validar con el **Concierge pago** en un piloto acotado (por ejemplo, en un solo jardín durante 2 semanas) definiendo de antemano **criterios explícitos de éxito y pivote** (ej. al menos X% de los intercambios que antes se caían ahora se concretan pagando el envío); recién si se cumple ese umbral, habilitar el servicio externo de forma **gradual / por oleadas** antes de escalar a toda la base.
+
+<AcademicBlock kind="trap" title="Trampa frecuente en el parcial">
+
+- **Elogiar el Punto 2 sin ver el problema del precio:** llevar los paquetes personalmente en moto es una buena técnica *Concierge* para la logística, pero **regalarlo** destruye la validez de la prueba respecto al Punto 3 (envío **pago**). Siempre hay que señalar la brecha entre *"gratis"* y *"pago"*.
+
+</AcademicBlock>
+
+</SolutionDrawer>

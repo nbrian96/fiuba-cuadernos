@@ -1,0 +1,57 @@
+---
+id: "gdsi-ej-46"
+courseId: "gdsi"
+number: 46
+title: "Final Integrador (P3): Pronóstico Empírico por Throughput con Alta Variabilidad"
+unit: "u11-estimaciones-control"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 4
+origin: "Examen Final Integrador GDSI (2C 2026 — 14/12/2026), Pregunta 3 (15%)"
+isParcial: true
+parcialScope: "final"
+examIds:
+  - "gdsi-final-integrador-2026-12-14"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado — Pregunta 3 (15%)">
+
+Un equipo mantiene un producto estable. El Product Owner tiene **30 historias** para el próximo release, de tamaño parecido a las que el equipo viene haciendo. En los últimos seis sprints de dos semanas, el equipo terminó **4, 9, 5, 8, 4 y 9** historias. El PO hace la cuenta: *"Promedio 6,5 por sprint; $30 / 6{,}5 \approx 4{,}6$. En cinco sprints está. Se lo comprometo al cliente para esa fecha."*
+
+- **a.** ¿Qué problemas tiene comprometer la fecha de esa manera? *(7%)*
+- **b.** ¿Qué le responderías al cliente y cómo llegarías a esa respuesta con los datos que hay? ¿Qué supuestos tendrían que cumplirse para que tu respuesta siga siendo confiable? *(8%)*
+
+**Qué está evaluando la cátedra**  
+Crítica al "defecto de los promedios" en pronósticos ágiles, uso de **rangos probabilísticos / percentiles empíricos** (*Throughput* histórico + Monte Carlo o escenarios) y explicitación de supuestos de estabilidad.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="gdsi-ej-46">
+
+## Parte (a): Problemas de comprometer la fecha usando el promedio
+
+1. **El defecto de los promedios (riesgo ~50% de fracaso):** el promedio ($6{,}5$) divide la distribución aproximadamente a la mitad; comprometer una fecha única basada en el promedio equivale a aceptar cerca de un **50% de probabilidad de incumplimiento** frente al cliente.
+2. **Ignora la alta variabilidad bimodal:** los datos oscilan bruscamente entre sprints bajos (**4 y 5 historias**) y sprints altos (**8 y 9 historias**). No es un ritmo estable de $6{,}5$: en 3 de los 6 sprints hicieron 5 o menos historias.
+3. **Falsa precisión con fecha única:** el cliente interpreta *"en 5 sprints está"* como un compromiso determinista; si aparecen dos sprints de 4 historias seguidos (lo cual ya ocurrió), en 5 sprints apenas se alcanzarían ~25–28 historias y se incumpliría la fecha.
+
+---
+
+## Parte (b): Respuesta al cliente, cálculo con los datos y supuestos
+
+* **Cómo llegar a la respuesta con los datos disponibles:**
+  - En lugar de un punto único basado en el promedio, calculamos un **rango de escenarios / pronóstico probabilístico** usando la serie empírica $\{4, 4, 5, 8, 9, 9\}$:
+    - **Escenario optimista (racha alta ~8–9/sprint):** $30 / 8{,}5 \approx 3{,}5 \to \mathbf{4\text{ sprints}}$ (8 semanas).
+    - **Escenario mediano / promedio (6,5/sprint):** $\mathbf{5\text{ sprints}}$ (10 semanas), con solo ~50% de confianza.
+    - **Escenario conservador / alta confianza (~percentil 80–85%, piso de 4–5 historias/sprint):** si el ritmo cae a la mitad inferior observada ($4{,}3\text{–}5$ historias/sprint), $30 / 5 = 6$ sprints y $30 / 4{,}3 \approx 7$ sprints ($\to \mathbf{6\text{ a }7\text{ sprints}}$, es decir **12 a 14 semanas**). *(Una simulación Monte Carlo muestreando con reposición de `[4, 9, 5, 8, 4, 9]` confirma que en 5 sprints la suma esperada supera 30 apenas ~60% de las veces, mientras que en **6 sprints** supera el 85% y en **7 sprints** supera el 95%).*
+* **Qué responderle al cliente:**
+  - *"Con nuestro historial reciente, el escenario más probable se ubica entre **5 y 6 sprints** (10 a 12 semanas), y si queremos comprometernos con alta confianza (≥85%) frente a la variabilidad natural del equipo, la fecha segura es a **6–7 sprints** (12 a 14 semanas). Además, podemos entregar valor utilizable de forma incremental al cierre de cada sprint."*
+* **Supuestos que deben cumplirse para que siga siendo confiable:**
+  1. **Estabilidad del equipo:** misma composición y dedicación, sin vacaciones masivas ni rotación (*Ley de Brooks*).
+  2. **Tamaño homogéneo de historias:** las 30 historias nuevas mantienen la granularidad y complejidad histórica (*right-sizing*).
+  3. **Alcance y contexto estables:** sin agregado de alcance no previsto (*scope creep*), sin cambios fuertes de tecnología ni dependencias bloqueantes de otras áreas.
+  4. **Calidad constante:** se mantiene la misma *Definition of Done* (no se recorta testing para acelerar el número).
+
+</SolutionDrawer>

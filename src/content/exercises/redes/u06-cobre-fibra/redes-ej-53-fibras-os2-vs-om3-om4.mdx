@@ -1,0 +1,46 @@
+---
+id: "redes-ej-53"
+courseId: "redes"
+number: 53
+title: "Diferencias entre Fibras Ópticas OS2 (Monomodo) y OM3/OM4 (Multimodo)"
+unit: "u06-cobre-fibra"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Finales 1C2026 (2ª y 4ª Fecha) — Cátedra Volpi (Ejercicio 3)"
+isParcial: true
+examIds:
+  - "redes-finales-1c2026"
+  - "redes-primer-parcial"
+relatedResourceIds:
+  - "redes-presentacion-06"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar las diferencias entre fibras ópticas **OS2** y **OM3/OM4**.
+
+**Qué está evaluando la cátedra**  
+Distinción técnica entre fibra óptica monomodo de exteriores/larga distancia (**OS2**) y fibras multimodo optimizadas para láser en datacenters y campus (**OM3/OM4**).
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-53">
+
+## Comparativa Técnica: OS2 vs. OM3 / OM4
+
+| Parámetro | **OS2 (Monomodo — SMF)** | **OM3 (Multimodo — MMF)** | **OM4 (Multimodo — MMF)** |
+| :--- | :--- | :--- | :--- |
+| **Diámetro del núcleo / revestimiento** | **$9 / 125\,\mu\text{m}$** (un solo modo de propagación). | **$50 / 125\,\mu\text{m}$** (múltiples modos, optimizada para láser). | **$50 / 125\,\mu\text{m}$** (múltiples modos, mayor ancho de banda modal). |
+| **Fuente de luz** | **Láser** monomodo (transceivers LR/ER/ZR, más costosos). | **VCSEL** ($850\text{ nm}$, transceivers SR más económicos). | **VCSEL** ($850\text{ nm}$, transceivers SR más económicos). |
+| **Longitud de onda** | $1310\text{ nm}$ / $1550\text{ nm}$ (bajo pico de agua). | $850\text{ nm}$ (y $1300\text{ nm}$). | $850\text{ nm}$ (y $1300\text{ nm}$). |
+| **Ancho de banda modal (EMB)** | Prácticamente ilimitado (sin dispersión modal). | $2000\text{ MHz}\cdot\text{km}$ a $850\text{ nm}$. | $4700\text{ MHz}\cdot\text{km}$ a $850\text{ nm}$. |
+| **Alcance a $10\text{ Gbps}$** | Hasta **$10\text{–}40+\text{ km}$**. | Hasta **$300\text{ m}$**. | Hasta **$400\text{–}550\text{ m}$**. |
+| **Alcance a $40 / 100\text{ Gbps}$** | $10\text{ km}$ o más (ej. 100GBASE-LR4). | Hasta **$100\text{ m}$** (MPO). | Hasta **$150\text{ m}$** (MPO). |
+| **Color de cubierta estándar** | **Amarillo** | **Aqua** (celeste) | **Aqua** o **Violeta/Magenta** (Erika Violet) |
+| **Aplicación típica** | Enlaces WAN, MAN, troncales entre edificios/campus y FTTH. | Enlaces cortos internos en Data Centers y *backbone* de edificio. | Enlaces de alta velocidad ($40\text{G}/100\text{G}$) dentro de Data Centers modernos. |
+
+</SolutionDrawer>

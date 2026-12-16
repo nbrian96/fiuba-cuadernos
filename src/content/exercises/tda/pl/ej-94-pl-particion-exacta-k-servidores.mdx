@@ -1,0 +1,71 @@
+---
+id: "tda-ej-94"
+courseId: "tda"
+number: 94
+title: "Modelo de Programación Lineal para Partición Exacta en K Servidores"
+unit: "pl"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Parcial 2026-2-3 (10/12/2026), Ejercicio 5"
+isParcial: true
+examIds:
+  - "tda-parcial-2026-2-3"
+relatedResourceIds:
+  - "tda-slide-12-programacion-lineal-i"
+  - "tda-slide-13-programacion-lineal-ii"
+  - "tda-slide-16-practica-pl-y-rf"
+  - "tda-guia-05-pl"
+legacyPage: "pl.html"
+legacyAnchor: "#ej-94"
+---
+
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Realizar un modelo de **Programación Lineal** que resuelva el problema del punto 2 ($N$ tareas independientes con tiempos enteros positivos $T = [t_1, \dots, t_n]$ y $K$ servidores idénticos, distribuyendo todas las tareas de modo que la carga total sea exactamente la misma en los $K$ servidores). Indicar la **cantidad y tipo de variables** del problema, y la **cantidad de restricciones** del mismo.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="tda-ej-94">
+
+#### 1. Definición de Variables y Parámetros
+
+* **Parámetros conocidos (constantes):**
+  - $N$: cantidad de tareas ($i \in \{1, \dots, N\}$).
+  - $K$: cantidad de servidores ($j \in \{1, \dots, K\}$).
+  - $t_i \in \mathbb{Z}^+$: tiempo de ejecución de la tarea $i$.
+  - $C = \frac{1}{K}\sum_{i=1}^{N} t_i$: carga objetivo exacta por servidor (si $\sum t_i$ no es divisible por $K$, el modelo es infactible).
+* **Variables de decisión:**
+  $$x_{i,j} \in \{0, 1\} \qquad \forall\, i \in \{1, \dots, N\},\; \forall\, j \in \{1, \dots, K\}$$
+  donde $x_{i,j} = 1$ si la tarea $i$ se asigna al servidor $j$, y $0$ en caso contrario.
+* **Cantidad y tipo de variables:**
+  - **$N \cdot K$ variables binarias** (modelo de Programación Lineal Entera Binaria — **PLI**).
+
+#### 2. Función Objetivo y Restricciones
+
+* **Función objetivo:** Como se trata de un problema de **factibilidad** (decisión), cualquier función objetivo constante sirve, por ejemplo:
+  $$\min \; 0 \quad (\text{o } \max \sum_{i=1}^{N} \sum_{j=1}^{K} x_{i,j})$$
+* **Restricciones:**
+  1. **Asignación única de cada tarea** (cada tarea debe ir a exactamente un servidor):
+     $$\sum_{j=1}^{K} x_{i,j} = 1 \qquad \forall\, i \in \{1, \dots, N\}$$
+     *(Aporta $N$ restricciones de igualdad).*
+  2. **Carga idéntica en los $K$ servidores** (la suma de tiempos en cada servidor debe igualar la carga objetivo $C$):
+     $$\sum_{i=1}^{N} t_i \cdot x_{i,j} = C \qquad \forall\, j \in \{1, \dots, K\}$$
+     *(Aporta $K$ restricciones de igualdad; nota: si se exige que cada servidor reciba al menos una tarea y $t_i > 0$, esto queda garantizado automáticamente cuando $C > 0$, ya que ninguna suma vacía puede igualar $C$).*
+
+#### 3. Resumen de Dimensiones del Modelo
+
+| Componente | Cantidad | Tipo / Detalle |
+| :--- | :---: | :--- |
+| **Variables** | $N \cdot K$ | Binarias ($x_{i,j} \in \{0, 1\}$) |
+| **Restricciones de asignación** | $N$ | Igualdades ($\sum_j x_{i,j} = 1$) |
+| **Restricciones de carga** | $K$ | Igualdades ($\sum_i t_i x_{i,j} = \frac{\sum t_i}{K}$) |
+| **Total de restricciones** | **$N + K$** | Sin contar las restricciones de dominio binario $x_{i,j} \in \{0,1\}$ |
+
+*(Nota: también es válido definir una variable continua auxiliar $L \ge 0$ para la carga común y escribir $\sum_{i=1}^N t_i x_{i,j} = L$, resultando en $N \cdot K + 1$ variables y las mismas $N + K$ restricciones, aunque al ser la carga fija $C = \frac{\sum t_i}{K}$ la versión directa con constante $C$ es más compacta).*
+
+</SolutionDrawer>

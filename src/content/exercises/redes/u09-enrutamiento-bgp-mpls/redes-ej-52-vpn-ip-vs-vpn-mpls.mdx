@@ -1,0 +1,50 @@
+---
+id: "redes-ej-52"
+courseId: "redes"
+number: 52
+title: "Comparativa: VPN IP (Internet) vs. VPN MPLS (Características, Seguridad, Jitter y Latencia)"
+unit: "u09-enrutamiento-bgp-mpls"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Finales 1C2026 (2ª y 4ª Fecha) — Cátedra Volpi (Ejercicio 2)"
+isParcial: true
+examIds:
+  - "redes-finales-1c2026"
+  - "redes-examen-integrador"
+relatedResourceIds:
+  - "redes-presentacion-13"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar **VPN IP** y **VPN MPLS**. Diferencias entre características, seguridad, **jitter** y **latencias**.
+
+**Qué está evaluando la cátedra**  
+Contraste arquitectónico y operativo entre túneles cifrados sobre Internet pública (IPsec/SSL VPN) y redes privadas virtuales gestionadas por un operador sobre backbone MPLS (L3VPN/L2VPN).
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-52">
+
+## 1. Definición de Ambos Modelos
+
+- **VPN IP (sobre Internet pública):** establece túneles cifrados (típicamente **IPsec**, OpenVPN o WireGuard) entre sedes o usuarios sobre la red pública de Internet (*best effort*), usando cualquier ISP de acceso.
+- **VPN MPLS (gestionada por carrier):** utiliza una red troncal privada del operador basada en conmutación de etiquetas (**MPLS**, RFC 4364 para L3VPN con MP-BGP y VRF), aislando el tráfico de cada cliente mediante tablas de enrutamiento virtuales independientes (**VRF**) y rutas con ingeniería de tráfico.
+
+---
+
+## 2. Tabla Comparativa: Características, Seguridad, Jitter y Latencia
+
+| Dimensión | **VPN IP (Internet + IPsec)** | **VPN MPLS (Operador)** |
+| :--- | :--- | :--- |
+| **Medio y alcance** | Corre sobre **Internet pública**; conectividad global y económica desde cualquier acceso. | Corre sobre **backbone privado del operador**; mayor costo por enlace dedicado. |
+| **Seguridad** | **Cifrado fuerte extremo a extremo** (AES/IPsec, autenticación, integridad) indispensable porque atraviesa redes públicas no confiables. | **Aislamiento lógico por VRF y etiquetas** dentro de la red del proveedor (no cifra por defecto la carga útil; si se requiere confidencialidad estricta, se suma IPsec encima). |
+| **Latencia** | **Variable e impredecible:** depende del enrutamiento BGP público de Internet y de la congestión en múltiples AS intermedios. | **Baja, estable y predecible:** caminos fijos/optimizados con Ingeniería de Tráfico (MPLS-TE) dentro de un único proveedor. |
+| **Jitter (variación de retardo)** | **Alto / variable**, sin garantías *end-to-end* de QoS en Internet pública; puede degradar voz y video en tiempo real. | **Muy bajo y acotado**, con soporte nativo de **QoS (DiffServ / EXP bits)** y **SLAs** contractuales garantizados. |
+| **Uso típico** | Trabajo remoto, sucursales pequeñas o respaldo económico (y transporte *underlay* en **SD-WAN**). | Interconexión corporativa crítica (banca, ERP, VoIP, telemedicina) que exige SLA estricto. |
+
+</SolutionDrawer>

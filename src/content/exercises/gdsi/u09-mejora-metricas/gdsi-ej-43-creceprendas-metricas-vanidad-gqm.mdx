@@ -1,0 +1,52 @@
+---
+id: "gdsi-ej-43"
+courseId: "gdsi"
+number: 43
+title: "CrecePrendas (P6): Métrica de Vanidad (800 Prendas) vs. Outcomes con GQM"
+unit: "u09-mejora-metricas"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Recuperatorio II Evaluación I: Producto (2C 2026 — 14/12/2026) · Caso CrecePrendas, Pregunta 6 (10%)"
+isParcial: true
+parcialScope: "primer-parcial"
+examIds:
+  - "gdsi-eval1-rec2-2026-12-14-creceprendas"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado — Pregunta 6 (10%)">
+
+Tres meses después del lanzamiento en los dos jardines, el equipo presenta en la Review: *"Vamos muy bien: ya se publicaron 800 prendas."*  
+¿Qué opinás de esa métrica para saber si a **CrecePrendas** le está yendo bien? Proponé qué medirías vos y explicá cómo llegaste a esas métricas.
+
+**Qué está evaluando la cátedra**  
+Distinción entre **métricas de vanidad / output** y **métricas de outcome / impacto**, junto con la derivación estructurada de indicadores mediante **GQM (*Goal–Question–Metric*)**.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="gdsi-ej-43">
+
+## 1. Opinión sobre *"800 prendas publicadas"*
+
+- Es una **métrica de vanidad** (y un **acumulado histórico de oferta/output**): siempre crece con el tiempo aunque el producto no esté generando valor real.
+- **Qué oculta:**
+  - No dice cuántas de esas 800 prendas fueron **reservadas y efectivamente entregadas** a otra familia (puede haber 800 prendas acumuladas sin ningún intercambio concreto, o ropa en tallas que nadie busca).
+  - No dice si las prendas se publicaron en un único pico inicial (el día del newsletter) y hace dos meses que **nadie más usa la app** (retención).
+  - No permite tomar decisiones de producto accionables (*espejo de realidad*).
+
+---
+
+## 2. Propuesta de Métricas y Cómo Llegar a Ellas (**GQM — Goal–Question–Metric**)
+
+Aplicando el enfoque **GQM** (de arriba hacia abajo: **Objetivo → Pregunta → Métrica**) alineado con los objetivos de CrecePrendas:
+
+| Nivel | Objetivo (*Goal*) | Pregunta (*Question*) | Métricas propuestas (*Metrics*) |
+| :--- | :--- | :--- | :--- |
+| **Outcome de Match (Valor central)** | Lograr que la ropa publicada efectivamente llegue a familias que la necesitan. | ¿Los lotes publicados se reservan y completan su entrega en mano? | **Tasa de lotes efectivamente entregados** ($\frac{\text{lotes entregados}}{\text{lotes publicados}}$) y **tiempo mediano desde publicación hasta reserva/entrega**. |
+| **Adopción y Retención** | Sostener una comunidad activa en ambos jardines más allá de la novedad inicial. | ¿Las familias vuelven a buscar o publicar en los meses siguientes? | **Familias activas mensuales (MAU)** que concretan al menos 1 entrega/retiro y **tasa de retención a 30/60 días** (o recurrencia por cohorte). |
+| **Calidad de la experiencia** | Evitar fricciones de coordinación o prendas en mal estado que frustren a los usuarios. | ¿Las reservas terminan en entregas satisfactorias sin cancelaciones ni conflictos? | **Tasa de reservas canceladas / vencidas sin entrega** y **satisfacción post-entrega** (calificación positiva o reclamos). |
+
+</SolutionDrawer>

@@ -1,0 +1,56 @@
+---
+id: "redes-ej-55"
+courseId: "redes"
+number: 55
+title: "Cable de Par Trenzado: Tipos de Blindaje y Diferencias entre Cat 6 y Cat 6A"
+unit: "u06-cobre-fibra"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 2
+origin: "Finales 1C2026 (2ª y 4ª Fecha) — Cátedra Volpi (Ejercicio 5)"
+isParcial: true
+examIds:
+  - "redes-finales-1c2026"
+  - "redes-primer-parcial"
+relatedResourceIds:
+  - "redes-presentacion-06"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar los tipos de cable de **par trenzado** y diferencias entre **Cat 6** y **Cat 6A**.
+
+**Qué está evaluando la cátedra**  
+Conocimiento de la nomenclatura ISO/IEC de blindaje en cableado de cobre (UTP, FTP, STP, S/FTP) y de los límites de frecuencia, velocidad, distancia e interferencia (Alien Crosstalk) entre Categoría 6 y 6A.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-55">
+
+## 1. Tipos de Cable de Par Trenzado (según Apantallamiento)
+
+El trenzado de los pares cancela la diafonía (*crosstalk*) e interferencia electromagnética (EMI). Según ISO/IEC 11801 (`X/YTP`, donde `X` = pantalla global e `Y` = pantalla individual por par):
+
+| Tipo | Pantalla global | Pantalla por par | Características y uso |
+| :--- | :---: | :---: | :--- |
+| **UTP** (*U/UTP*) | No | No | Sin blindaje; económico, liviano y fácil de instalar. Estándar en oficinas con baja EMI. |
+| **FTP** (*F/UTP*) | Lámina metálica (*Foil*) | No | Protege contra EMI externa; requiere puesta a tierra correcta. |
+| **STP** (*U/FTP* o *F/FTP*) | No / Lámina | Lámina por par | Aísla cada par entre sí (reduce *crosstalk* interno y *Alien Crosstalk*). |
+| **S/FTP** | Malla trenzada (*Shield*) | Lámina por par (*Foil*) | Máxima inmunidad contra EMI y *Alien Crosstalk*; usado en Data Centers ($10\text{–}40\text{ Gbps}$) y entornos industriales. |
+
+---
+
+## 2. Diferencias entre Categoría 6 (Cat 6) y Categoría 6A (Cat 6A)
+
+| Característica | **Cat 6** | **Cat 6A (*Augmented*)** |
+| :--- | :--- | :--- |
+| **Ancho de banda (Frecuencia máx.)** | **$250\text{ MHz}$** | **$500\text{ MHz}$** (el doble de capacidad). |
+| **Soporte para $10\text{ Gbps}$ (10GBASE-T)** | Limitado a **$37\text{–}55\text{ metros}$** (según niveles de *Alien Crosstalk* en mazos de cables). | Soporta **$10\text{ Gbps}$ hasta los $100\text{ metros}$ completos** del canal TIA-568. |
+| **Mitigación de *Alien Crosstalk* (ANEXT)** | Vulnerable en mazos densos a alta frecuencia. | Diseñado específicamente contra ANEXT (mayor diámetro, separador interno o blindaje F/UTP / U/FTP). |
+| **Diámetro, radio de curvatura y costo** | Más fino, flexible y económico. | Más grueso, rígido, requiere canalizaciones con mayor espacio y mayor cuidado de instalación; mayor costo. |
+| **PoE de alta potencia (802.3bt)** | Mayor calentamiento en mazos densos. | Mejor disipación térmica para **PoE++ ($60\text{–}90\text{ W}$)** en haces. |
+
+</SolutionDrawer>

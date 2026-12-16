@@ -1,0 +1,52 @@
+---
+id: "redes-ej-61"
+courseId: "redes"
+number: 61
+title: "Protocolos de Transporte TCP y UDP: Funcionamiento y Comparativa"
+unit: "u10-transporte-servicios"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 2
+origin: "Finales 2C2025 (5ª Fecha) — Cátedra Volpi (Ejercicio 5)"
+isParcial: true
+examIds:
+  - "redes-finales-2c2025"
+  - "redes-primer-parcial"
+relatedResourceIds:
+  - "redes-presentacion-10"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar **TCP** y **UDP**, comparar ambos.
+
+**Qué está evaluando la cátedra**  
+Comprensión de los dos protocolos principales de la Capa 4 (Transporte): entrega confiable orientada a conexión vs. datagramas rápidos sin conexión, y criterio para elegir cada uno según la aplicación.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-61">
+
+## 1. Definición de Ambos Protocolos (Capa 4 — Transporte)
+
+- **TCP (*Transmission Control Protocol*):** protocolo **orientado a conexión**, **confiable** y basado en flujo de bytes (*byte stream*). Establece la sesión mediante *Three-Way Handshake* (`SYN`, `SYN-ACK`, `ACK`), garantiza entrega ordenada y sin pérdidas mediante números de secuencia, *ACKs* y retransmisiones, e implementa **control de flujo** (ventana deslizante) y **control de congestión** (*Slow Start*, AIMD).
+- **UDP (*User Datagram Protocol*):** protocolo **no orientado a conexión** (*connectionless*) y de mínimo *overhead*. Envía datagramas independientes (*best effort*) sin establecimiento previo de sesión, sin garantías de entrega ni orden y sin control de congestión integrado, delegando cualquier confiabilidad a la capa de aplicación si fuera necesaria.
+
+---
+
+## 2. Tabla Comparativa: TCP vs. UDP
+
+| Característica | **TCP** | **UDP** |
+| :--- | :--- | :--- |
+| **Conexión** | **Orientado a conexión** (*3-way handshake* y *4-way teardown*). | **Sin conexión** (envío inmediato de datagramas). |
+| **Confiabilidad y orden** | **Garantizada:** retransmisión de pérdidas, detección de duplicados y reordenamiento. | **No garantizada (*best effort*):** los datagramas pueden perderse, duplicarse o llegar desordenados. |
+| **Tamaño de cabecera** | **$20\text{ bytes}$** mínimos (hasta $60\text{ bytes}$ con opciones). | **$8\text{ bytes}$** fijos (origen, destino, longitud, checksum). |
+| **Control de flujo y congestión** | **Sí** (*Sliding Window*, *Slow Start*, *Congestion Avoidance*). | **No** (puede saturar al receptor o a la red si la aplicación no lo regula). |
+| **Latencia / *Jitter*** | Mayor por handshake, ACKs y *Head-of-Line Blocking*. | **Mínima latencia** y sin bloqueos por retransmisiones. |
+| **Multicast / Broadcast** | No (estrictamente punto a punto unicast). | **Sí** soporta broadcast y multicast. |
+| **Aplicaciones típicas** | HTTP/HTTPS, SSH, SMTP, FTP, transferencias de archivos, bases de datos. | **VoIP (RTP)**, videoconferencia en tiempo real, **DNS**, DHCP, juegos online, **QUIC/HTTP3**. |
+
+</SolutionDrawer>

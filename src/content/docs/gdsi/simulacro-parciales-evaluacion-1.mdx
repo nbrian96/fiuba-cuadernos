@@ -9,6 +9,7 @@ sectionIds:
   - como-funciona-el-simulacro
   - reciclaplus
   - clubplay
+  - creceprendas
 ---
 import AcademicBlock from "@/components/platform/AcademicBlock";
 import ExampleMappingBoard from "@/components/gdsi/ExampleMappingBoard";
@@ -18,6 +19,7 @@ import { getGdsiEval1Parcial } from "@/data/gdsiEval1";
 
 export const parcialReciclaPlus = getGdsiEval1Parcial("gdsi-eval1-2026-05-18-reciclaplus");
 export const parcialClubPlay = getGdsiEval1Parcial("gdsi-eval1-2026-10-26-clubplay");
+export const parcialCrecePrendas = getGdsiEval1Parcial("gdsi-eval1-rec2-2026-12-14-creceprendas");
 
 > **Universidad de Buenos Aires — Facultad de Ingeniería (FIUBA)**  
 > **Asignatura:** Gestión del Desarrollo de Sistemas Informáticos (`GDSI`) · **Cátedra Fontdevila — Gabardini**  
@@ -195,3 +197,9 @@ export const parcialClubPlay = getGdsiEval1Parcial("gdsi-eval1-2026-10-26-clubpl
   diagnosis="Con 3 reglas acotadas, ejemplos concretos y solo 1 pregunta abierta puntual, la historia está bien delimitada tras responder esa duda. En contraste (Pregunta 5b), una historia con 6 tarjetas rojas abiertas NO cumple Definition of Ready y debe rechazarse del Sprint para evitar Accidental Discovery."
   expectedAction="ready"
 />
+
+---
+
+<h2 id="creceprendas">Parcial 3 (Recuperatorio II) — Caso CrecePrendas (14/12/2026)</h2>
+
+<ParcialSimulator client:load {...parcialCrecePrendas} />

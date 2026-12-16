@@ -1,0 +1,113 @@
+---
+id: "gdsi-ej-47"
+courseId: "gdsi"
+number: 47
+title: "Final Integrador (P4): Clasificación de Example Mapping (Cooperativa de Huerteros)"
+unit: "u04-construccion-scrum"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 4
+origin: "Examen Final Integrador GDSI (2C 2026 — 14/12/2026), Pregunta 4 (20%)"
+isParcial: true
+parcialScope: "final"
+examIds:
+  - "gdsi-final-integrador-2026-12-14"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import ExampleMappingBoard from "@/components/gdsi/ExampleMappingBoard";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="note" title="Escenario común — Cooperativa de Huerteros (Preguntas 4, 5 y 6)">
+
+Una cooperativa de huerteros del conurbano vende bolsones semanales de verdura agroecológica. Hoy los consumidores encargan por un formulario online y por WhatsApp; los pedidos cierran el jueves, la coordinadora de la cooperativa pasa todo a mano a una planilla, decide cuánto cosechar y el viernes arman los bolsones. El sábado los bolsones se retiran en nodos (la casa de un vecino, un club de barrio), donde un responsable de nodo los entrega y cobra en efectivo. Los problemas más repetidos: pedidos que llegan tarde o se pierden en el chat, bolsones que nadie retira (y la verdura se pierde) y diferencias de plata al rendir lo cobrado en los nodos. Una duda grande del equipo: no saben si los consumidores, acostumbrados a pagar al retirar, van a aceptar pagar por adelantado al encargar.
+
+</AcademicBlock>
+
+<AcademicBlock kind="statement" title="Enunciado — Pregunta 4 (20%)">
+
+El equipo va a trabajar la historia *"Como consumidor, quiero encargar un bolsón para la semana"*. Durante el refinamiento anotaron estas siete tarjetas, todas mezcladas:
+
+1. Los pedidos de la semana cierran el jueves a las 20:00.
+2. Lucía intenta encargar un bolsón el jueves 10/12 a las 20:05 → el sistema no toma el pedido y le ofrece anotarlo para la semana siguiente.
+3. ¿Un consumidor puede modificar su pedido después del cierre si todavía no se armó su bolsón?
+4. Cada semana hay un cupo de bolsones según lo que se cosecha; cuando se completa, no se aceptan más pedidos.
+5. Martín encarga dos bolsones grandes para retirar en el nodo del club el sábado.
+6. Cada nodo de retiro puede recibir como máximo 25 bolsones por semana.
+7. ¿Qué hacemos con un bolsón que no se retira el sábado: se dona, se cobra igual o se reprograma?
+
+- **a.** Nombrá los **cuatro elementos del Mapa de Ejemplos** y clasificá cada una de las siete tarjetas. *(12%)*
+- **b.** Una de las tarjetas pretende ser un ejemplo pero **no funciona como tal**. Identificala, explicá qué le falta y reescribila para que sea un buen ejemplo de una de las reglas. *(8%)*
+
+**Qué está evaluando la cátedra**  
+Distinción precisa entre **Historia, Reglas, Ejemplos y Preguntas** en *Example Mapping*, y capacidad para detectar ejemplos incompletos (sin condición ni resultado esperado verificable) y reescribirlos como especificaciones ejecutables.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="gdsi-ej-47">
+
+## Parte (a): Los 4 elementos del Example Mapping y clasificación
+
+Los cuatro elementos del Mapa de Ejemplos (*Example Mapping*, Matt Wynne) son:
+1. **Historia de Usuario** (*tarjeta amarilla*): la necesidad o funcionalidad bajo análisis (*"Como consumidor, quiero encargar un bolsón para la semana"*).
+2. **Reglas de negocio** (*tarjetas azules*): criterios o restricciones generales que debe cumplir el sistema.
+3. **Ejemplos concretos** (*tarjetas verdes*): instancias específicas con datos y resultado esperado que ilustran o prueban una regla.
+4. **Preguntas abiertas / dudas** (*tarjetas rojas*): incógnitas sin respuesta que deben resolverse con el negocio/PO.
+
+**Clasificación de las 7 tarjetas:**
+- **Tarjeta 1:** **Regla** *(azul)* — define el horario de corte semanal (jueves 20:00).
+- **Tarjeta 2:** **Ejemplo** *(verde)* — ilustra la Regla 1 con fecha/hora concreta (10/12 20:05) y comportamiento esperado del sistema.
+- **Tarjeta 3:** **Pregunta** *(roja)* — duda de negocio sobre modificaciones post-cierre.
+- **Tarjeta 4:** **Regla** *(azul)* — define el cupo semanal global según cosecha.
+- **Tarjeta 5:** **Intento de Ejemplo (defectuoso)** *(verde incompleta)* — pretende ser ejemplo pero no especifica condición ni resultado esperado.
+- **Tarjeta 6:** **Regla** *(azul)* — define el límite de capacidad por nodo (25 bolsones/semana).
+- **Tarjeta 7:** **Pregunta** *(roja)* — duda de negocio sobre bolsones no retirados el sábado.
+
+<ExampleMappingBoard
+  client:load
+  title="Mapa de Ejemplos — Encargar Bolsón Semanal"
+  story="Como consumidor, quiero encargar un bolsón para la semana."
+  expectedAction="ready"
+  diagnosis="Una vez corregido el ejemplo 5 y respondidas las 2 tarjetas rojas (3 y 7) con la cooperativa, la historia queda clara y verificable."
+  rules={[
+    {
+      id: "hu-r1",
+      title: "Regla (1): Los pedidos de la semana cierran el jueves a las 20:00.",
+      examples: [
+        "Tarjeta 2: Lucía intenta encargar un bolsón el jueves 10/12 a las 20:05 → el sistema no toma el pedido y le ofrece anotarlo para la semana siguiente."
+      ]
+    },
+    {
+      id: "hu-r4",
+      title: "Regla (4): Cupo semanal según cosecha; cuando se completa, no se aceptan más pedidos.",
+      examples: [
+        "Ejemplo reescrito (ver Parte b) o caso con cupo semanal completo."
+      ]
+    },
+    {
+      id: "hu-r6",
+      title: "Regla (6): Cada nodo de retiro puede recibir como máximo 25 bolsones por semana.",
+      examples: [
+        "Tarjeta 5 (reescrita): El nodo del club ya tiene 24 bolsones encargados esta semana (límite 25) y el jueves a las 18:00 Martín intenta encargar 2 bolsones grandes → el sistema rechaza el pedido indicando que solo queda 1 lugar disponible en ese nodo."
+      ]
+    }
+  ]}
+  questions={[
+    "Tarjeta 3: ¿Un consumidor puede modificar su pedido después del cierre si todavía no se armó su bolsón?",
+    "Tarjeta 7: ¿Qué hacemos con un bolsón que no se retira el sábado: se dona, se cobra igual o se reprograma?"
+  ]}
+/>
+
+---
+
+## Parte (b): Tarjeta defectuosa y reescritura
+
+* **Tarjeta identificada:** **Tarjeta 5** (*"Martín encarga dos bolsones grandes para retirar en el nodo del club el sábado."*).
+* **Qué le falta:**
+  1. **No está vinculada a ninguna regla ni plantea un contexto con precondiciones verificables** (ej. horario respecto al jueves 20:00, estado del cupo semanal o ocupación actual del nodo del club; además menciona *"bolsón grande"* cuando ninguna regla habla de tamaños).
+  2. **Carece de resultado esperado (*Entonces / →*)**: no dice qué hace el sistema ante esa acción (¿lo confirma? ¿lo rechaza? ¿descuenta 2 lugares del cupo del nodo?). Un ejemplo debe seguir la estructura **Dado (contexto) → Cuando (acción) → Entonces (resultado observable)**.
+* **Reescritura válida (ilustrando la Regla 6 — límite de 25 bolsones por nodo):**  
+  > *"El miércoles a las 15:00 (con cupo semanal disponible), el nodo del club ya tiene **24 bolsones** encargados para el sábado. Martín intenta encargar **2 bolsones** para ese nodo → el sistema **no confirma el pedido** y le informa que el nodo del club solo tiene **1 lugar disponible** (sugiriendo encargar 1 o elegir otro nodo)."*  
+  *(También sería válido reescribirla para el caso exitoso: el nodo tiene 20/25 bolsones y Martín encarga 2 el miércoles → el pedido se confirma y el cupo del nodo pasa a 22/25).*
+
+</SolutionDrawer>

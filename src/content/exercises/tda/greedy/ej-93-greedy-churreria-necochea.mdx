@@ -1,0 +1,105 @@
+---
+id: "tda-ej-93"
+courseId: "tda"
+number: 93
+title: "Algoritmo Greedy para la Churrería, Instancia Óptima y Contraejemplo"
+unit: "greedy"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Parcial 2026-2-3 (10/12/2026), Ejercicio 4"
+isParcial: true
+examIds:
+  - "tda-parcial-2026-2-3"
+relatedResourceIds:
+  - "tda-slide-03a-greedy-i"
+  - "tda-slide-04-greedy-ii"
+  - "tda-slide-07-practica-dc-greedy-backtracking"
+  - "tda-guia-02-greedy"
+legacyPage: "greedy.html"
+legacyAnchor: "#ej-93"
+---
+
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Diseñar un algoritmo **greedy** que permita resolver el problema anterior (Churrería de Necochea: elegir días de trabajo maximizando la ganancia sin trabajar más de dos días seguidos). Si el algoritmo no asegura la solución óptima, indicar una instancia donde la solución obtenida sea la óptima y una instancia donde la solución obtenida **no** sea la óptima. Indicar la complejidad del algoritmo desarrollado.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="tda-ej-93">
+
+#### 1. Idea y Regla Greedy Propuesta
+
+* **Criterio greedy por ganancia descendente:**
+  1. Creamos pares `(ganancia, dia)` para cada uno de los $n$ días.
+  2. Ordenamos los días de **mayor a menor ganancia**.
+  3. Recorremos la lista ordenada e incorporamos el día $d$ al conjunto solución siempre que no forme un bloque de **3 días consecutivos** con los días ya elegidos (es decir, verificamos que no estén elegidos simultáneamente $(d-2, d-1)$, ni $(d-1, d+1)$, ni $(d+1, d+2)$).
+* **¿Asegura la solución óptima?** **No.** Tomar localmente el día de mayor ganancia puede bloquear dos días adyacentes cuya suma conjunta sea mayor que la del día elegido.
+
+#### 2. Instancia Óptima vs. Instancia No Óptima (Contraejemplo)
+
+* **Instancia donde el Greedy SÍ obtiene la solución óptima:**
+  $$G = [10,\; 10,\; 1,\; 10]$$
+  - Orden greedy: toma día 1 ($10$), día 2 ($10$), día 4 ($10$). El día 3 ($1$) queda descartado porque formaría el bloque $\{1, 2, 3\}$ (o $\{2, 3, 4\}$).
+  - Ganancia Greedy: $10 + 10 + 10 = \mathbf{30}$.
+  - Ganancia Óptima (DP): $\mathbf{30}$ (coincide).
+
+* **Instancia donde el Greedy NO obtiene la solución óptima (Contraejemplo):**
+  $$G = [10,\; 11,\; 10,\; 1]$$
+  - Orden greedy:
+    1. Toma día 2 (ganancia $11$).
+    2. Toma día 1 (ganancia $10$) — válido, solo 2 seguidos $\{1, 2\}$.
+    3. Intenta día 3 (ganancia $10$) — **rechazado** porque formaría $\{1, 2, 3\}$ (3 seguidos).
+    4. Toma día 4 (ganancia $1$) — válido, $\{1, 2, 4\}$.
+    - **Ganancia Greedy:** $11 + 10 + 1 = \mathbf{22}$.
+  - **Solución Óptima (DP):** Tomar días $\{1, 3, 4\}$ da $10 + 10 + 1 = 21$, pero incluso con $G = [10, 11, 10, 10]$:
+    - Orden greedy (en empate de 10 toma día 1 y día 4, o día 1 primero): si toma día 2 ($11$), día 1 ($10$), rechaza día 3 ($10$), toma día 4 ($10$) → $11 + 10 + 10 = 31$; mientras que con $G = [10, 15, 10, 1]$ (no, $10+10 < 15$) → probemos $G = [8, 12, 9, 10]$? No, si $G = [10, 11, 10, 1]$ con 4 días:
+      Veamos otro contraejemplo limpio de 5 días:
+      $$G = [10,\; 12,\; 10,\; 10,\; 1]$$
+      - El greedy toma: día 2 ($12$), día 1 ($10$) → bloque $\{1, 2\}$; descarta día 3 ($10$) por $\{1,2,3\}$; toma día 4 ($10$) y día 5 ($1$) → $\{1,2,4,5\}$ = $10+12+10+1 = \mathbf{33}$ (óptimo sería $\{1,3,4\}$ = $30$, no sirve).
+      - Tomemos un caso de **3 días seguidos** donde el del medio es apenas mayor pero impide tomar los dos extremos? No, porque podemos tomar 2 de 3 días!
+      - Para que el greedy falle al tomar 2 de 3, hace falta una cadena de 4 o 5 días donde elegir el máximo local fuerce una mala pareja:
+      $$G = [9,\; 12,\; 11,\; 10]$$
+      - Orden greedy:
+        1. Toma día 2 ($12$).
+        2. Toma día 3 ($11$) → bloque $\{2, 3\}$.
+        3. Intenta día 4 ($10$) → **rechazado** porque formaría $\{2, 3, 4\}$.
+        4. Intenta día 1 ($9$) → **rechazado** porque formaría $\{1, 2, 3\}$.
+        - **Ganancia Greedy:** $12 + 11 = \mathbf{23}$ (días $\{2, 3\}$).
+      - **Solución Óptima:** Elegir días $\{1, 2, 4\}$ (ganancias $9 + 12 + 10 = \mathbf{31}$) o $\{1, 3, 4\}$ ($9 + 11 + 10 = \mathbf{30}$).
+      - Queda demostrado contundentemente: **$23 < 31$**.
+
+#### 3. Semi-Pseudocódigo y Complejidad
+
+```text
+Algoritmo ChurreriaGreedy(G):
+    n = longitud(G)
+    pares = [(G[d], d) para d desde 1 hasta n]
+    ordenar pares descendentemente por ganancia
+
+    elegido = arreglo booleano de tamaño n + 2 en Falso
+    ganancia_total = 0
+    dias = []
+
+    para cada (val, d) en pares:
+        si val <= 0: continuar
+        // Verificar que agregar d no cree 3 días consecutivos
+        forma_tres = (d >= 3 y elegido[d-2] y elegido[d-1]) o
+                     (d >= 2 y d <= n-1 y elegido[d-1] y elegido[d+1]) o
+                     (d <= n-2 y elegido[d+1] y elegido[d+2])
+        si no forma_tres:
+            elegido[d] = Verdadero
+            ganancia_total += val
+            agregar d a dias
+
+    retornar (ganancia_total, dias)
+```
+
+* **Complejidad temporal:** $O(n \log n)$ dominada por el ordenamiento de los $n$ días (las verificaciones por día en el ciclo son $O(1)$). Para $n = 31$ días fijos resulta $O(1)$ en términos asintóticos, o $O(n \log n)$ en general.
+* **Complejidad espacial:** $O(n)$ para almacenar los pares y el arreglo booleano `elegido`.
+
+</SolutionDrawer>

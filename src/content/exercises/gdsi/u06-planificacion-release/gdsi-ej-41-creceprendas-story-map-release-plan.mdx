@@ -1,0 +1,168 @@
+---
+id: "gdsi-ej-41"
+courseId: "gdsi"
+number: 41
+title: "CrecePrendas (P4): User Story Mapping y Release Plan con Ciclo Lectivo (5 Semanas)"
+unit: "u06-planificacion-release"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 5
+origin: "Recuperatorio II Evaluación I: Producto (2C 2026 — 14/12/2026) · Caso CrecePrendas, Pregunta 4 (30%)"
+isParcial: true
+parcialScope: "primer-parcial"
+examIds:
+  - "gdsi-eval1-rec2-2026-12-14-creceprendas"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+import StoryMapBoard from "@/components/gdsi/StoryMapBoard";
+
+<AcademicBlock kind="note" title="Contexto común — Caso CrecePrendas">
+
+**CrecePrendas** conecta a dos roles interdependientes dentro de una comunidad escolar/barrial: la **Familia que publica un lote** (carga prendas con talla, estado y fotos; define si da, intercambia o pide precio simbólico; confirma entrega) y la **Familia que busca ropa** (filtra por talla/tipo, reserva un lote y coordina el retiro).
+
+</AcademicBlock>
+
+<AcademicBlock kind="statement" title="Enunciado — Pregunta 4 (30%)">
+
+**Parte (a) — Story Map (20%):**  
+Construí un **Story Map** de CrecePrendas: actividades del recorrido de uso, **2 o 3 historias por actividad** (considerá al menos a la **Familia que publica un lote** y a la **Familia que busca ropa**) y la **línea de corte del primer release**. Justificá el corte. Dibujá el story map.
+
+**Parte (b) — Oportunidad y restricción de tiempo (10%):**  
+El dueño del proyecto avisa: *"En 5 semanas arranca el ciclo lectivo y los dos jardines nos ofrecieron mandar la app en el newsletter a las familias si para esa fecha ya se puede usar. Si no llegamos, perdemos la primera tanda de usuarios."* Quedan **2 Sprints y medio** de dos semanas. El equipo calcula que, entre construir, probarla con un jardín piloto y ajustar lo que surja de esa prueba, el primer release tal como lo cortaste lleva entre **4 y 5 Sprints**.  
+¿Qué modificarías del plan del primer release para aprovechar esta oportunidad?
+
+**Qué está evaluando la cátedra**  
+Construcción de un *User Story Map* bidimensional (Jeff Patton) cubriendo el viaje completo de ambos roles y criterio de *Release Planning* adaptativo ante una ventana de mercado fija (recorte a *Walking Skeleton* sin sacrificar calidad/DoD, piloto temprano y gestión del alcance).
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="gdsi-ej-41">
+
+## Parte (a): User Story Map de CrecePrendas
+
+<StoryMapBoard
+  client:load
+  title="Story Map de CrecePrendas"
+  subtitle="Roles: Familia que publica y Familia que busca"
+  activities={[
+    {
+      id: "cp-act-1",
+      title: "1. Publicar Lote",
+      roles: ["Familia que publica"],
+      mvpStories: [
+        {
+          text: "Ingresar con cuenta simple vinculada al jardín/barrio y publicar un lote con talla, estado, 1-3 fotos y modalidad básica (dar gratis / precio simbólico).",
+          role: "Familia que publica",
+        },
+        {
+          text: "Marcar manualmente el lote como 'Entregado' o 'Pausado' cuando ya se coordinó el retiro.",
+          role: "Familia que publica",
+        },
+      ],
+      release2Stories: [
+        {
+          text: "Proponer intercambios cruzados 1-a-1 con selección automática de tallas equivalentes entre dos lotes.",
+          role: "Familia que publica",
+        },
+        {
+          text: "Editar múltiples prendas individuales dentro de un mismo lote con sugerencia automática de precios.",
+          role: "Familia que publica",
+        },
+      ],
+    },
+    {
+      id: "cp-act-2",
+      title: "2. Buscar Ropa",
+      roles: ["Familia que busca"],
+      mvpStories: [
+        {
+          text: "Explorar el listado de lotes disponibles filtrando por talla y tipo de prenda.",
+          role: "Familia que busca",
+        },
+        {
+          text: "Ver el detalle del lote (fotos, estado, modalidad y jardín de referencia).",
+          role: "Familia que busca",
+        },
+      ],
+      release2Stories: [
+        {
+          text: "Suscribirse a alertas automáticas cuando se publique ropa de una talla determinada.",
+          role: "Familia que busca",
+        },
+        {
+          text: "Guardar búsquedas frecuentes y filtrar por distancia exacta en mapa.",
+          role: "Familia que busca",
+        },
+      ],
+    },
+    {
+      id: "cp-act-3",
+      title: "3. Reservar y Coordinar",
+      roles: ["Familia que busca", "Familia que publica"],
+      mvpStories: [
+        {
+          text: "Reservar un lote disponible (bloqueo simple) y obtener el contacto/mensaje prearmado para coordinar entrega en el jardín o barrio.",
+          role: "Familia que busca",
+        },
+        {
+          text: "Recibir aviso de reserva y confirmar o liberar el lote si la otra familia no responde.",
+          role: "Familia que publica",
+        },
+      ],
+      release2Stories: [
+        {
+          text: "Chat integrado en tiempo real dentro de la app con vencimiento automático de reservas.",
+          role: "Familia que busca",
+        },
+        {
+          text: "Pago online del precio simbólico o envío a domicilio integrado desde la app.",
+          role: "Familia que publica",
+        },
+      ],
+    },
+    {
+      id: "cp-act-4",
+      title: "4. Entregar y Calificar",
+      roles: ["Familia que publica", "Familia que busca"],
+      mvpStories: [
+        {
+          text: "Confirmar entrega realizada desde el panel simple de 'Mis reservas / Mis lotes'.",
+          role: "Familia que publica",
+        },
+      ],
+      release2Stories: [
+        {
+          text: "Sistema completo de calificación mutua con estrellas, reseñas y medallas de reputación.",
+          role: "Familia que busca",
+        },
+        {
+          text: "Historial de impacto ecológico y ahorro acumulado por familia.",
+          role: "Familia que publica",
+        },
+      ],
+    },
+  ]}
+  cutRationale="El corte del Release 1 (Walking Skeleton) garantiza que el flujo de punta a punta funcione para ambos roles en los dos jardines: publicar → buscar por talla → reservar → coordinar entrega por fuera/enlace → cerrar lote. Se difieren a Release 2 la automatización de chat interno, pagos online, trueque cruzado complejo y sistema de reputación/calificaciones."
+/>
+
+---
+
+## Parte (b): Ajuste ante fecha fija del ciclo lectivo (5 semanas / 2,5 Sprints)
+
+Dado que el tiempo disponible (**2,5 Sprints = 5 semanas**) es fijo y la oportunidad del newsletter es crítica para conseguir masa crítica inicial, **el alcance debe adaptarse (no la calidad)**:
+
+1. **Reducir el Release 1 al mínimo *Walking Skeleton* real (MoSCoW estricto):**
+   - Dejar únicamente los *Must Have* que quepan holgadamente en **1,5–2 Sprints**, dejando **0,5–1 Sprint de *Slack*/buffer** para el piloto y ajustes antes del newsletter.
+   - **Qué recortar o simplificar ya:**
+     - Postergar la modalidad de **intercambio cruzado** y **precio simbólico online** (arrancar solo con *dar gratis* o acuerdo por fuera).
+     - Postergar el **chat interno** (al reservar, abrir enlace directo a WhatsApp o mostrar el contacto autorizado para coordinar la entrega en la puerta del jardín).
+     - Postergar **calificaciones mutuas**, perfiles complejos y moderación automática.
+2. **Adelantar la prueba piloto:**
+   - Al terminar el **Sprint 1** (semana 2), poner el flujo mínimo usable en manos de **5 a 10 familias conocidas** de uno de los jardines para detectar trabas reales temprano en la semana 3, en lugar de esperar al final.
+3. **Proteger la calidad (*Definition of Done*) y evitar antipatrones:**
+   - **No sacrificar pruebas básicas ni estabilidad**, porque un lanzamiento masivo por newsletter con una app rota destruye la confianza de los dos jardines.
+   - **No sumar programadores de golpe (Ley de Brooks)** ni forzar horas extras insostenibles: en 5 semanas la coordinación extra ralentiza al equipo.
+
+</SolutionDrawer>

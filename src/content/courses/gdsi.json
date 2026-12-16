@@ -3,7 +3,9 @@
   "id": "gdsi",
   "title": "Gestión del Desarrollo de Sistemas Informáticos",
   "shortTitle": "GDSI FIUBA",
-  "codes": ["GDSI"],
+  "codes": [
+    "GDSI"
+  ],
   "institution": "FIUBA",
   "chair": "Cátedra Fontdevila (Diego Fontdevila y Juan Gabardini)",
   "units": [
@@ -25,14 +27,14 @@
       "slug": "u03-metodos-empiricos",
       "name": "Métodos Empíricos de Aprendizaje",
       "order": 3,
-      "exerciseCount": 6,
+      "exerciseCount": 9,
       "inCatalog": true
     },
     {
       "slug": "u04-construccion-scrum",
       "name": "Construcción con Scrum y BDD",
       "order": 4,
-      "exerciseCount": 5,
+      "exerciseCount": 8,
       "inCatalog": true
     },
     {
@@ -46,7 +48,7 @@
       "slug": "u06-planificacion-release",
       "name": "Planificación y Release Planning",
       "order": 6,
-      "exerciseCount": 4,
+      "exerciseCount": 6,
       "inCatalog": true
     },
     {
@@ -67,7 +69,7 @@
       "slug": "u09-mejora-metricas",
       "name": "Mejora Continua y Métricas (GQM y DORA)",
       "order": 9,
-      "exerciseCount": 3,
+      "exerciseCount": 5,
       "inCatalog": true
     },
     {
@@ -81,14 +83,14 @@
       "slug": "u11-estimaciones-control",
       "name": "Estimaciones, Seguimiento y Control",
       "order": 11,
-      "exerciseCount": 2,
+      "exerciseCount": 3,
       "inCatalog": true
     },
     {
       "slug": "u12-gestion-flujo-kanban",
       "name": "Gestión por Flujo y Kanban",
       "order": 12,
-      "exerciseCount": 2,
+      "exerciseCount": 3,
       "inCatalog": true
     },
     {
@@ -103,8 +105,8 @@
     "physicalFiles": 1,
     "pdfs": 1,
     "nonPdfs": 0,
-    "catalogExercises": 37,
-    "parcialExercises": 16,
+    "catalogExercises": 49,
+    "parcialExercises": 28,
     "advancedExercises": 0,
     "interactiveWidgets": 8,
     "elaboratedNotes": 9,

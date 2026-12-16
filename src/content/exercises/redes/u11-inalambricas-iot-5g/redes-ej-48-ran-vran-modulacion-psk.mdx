@@ -1,0 +1,63 @@
+---
+id: "redes-ej-48"
+courseId: "redes"
+number: 48
+title: "RAN, V-RAN y Modulación PSK (Phase Shift Keying)"
+unit: "u11-inalambricas-iot-5g"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 3
+origin: "Finales 1C2026 (1ª y 3ª Fecha) — Cátedra Volpi (Ejercicio 1)"
+isParcial: true
+examIds:
+  - "redes-finales-1c2026"
+  - "redes-examen-integrador"
+relatedResourceIds:
+  - "redes-presentacion-17"
+  - "redes-presentacion-02"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Explicar conceptos de **RAN** y **V-RAN**, modular con **PSK**.
+
+**Qué está evaluando la cátedra**  
+Comprensión de la arquitectura de acceso radio en redes móviles (RAN tradicional vs. Virtualized RAN desagregada) y de la modulación digital por desplazamiento de fase (PSK).
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="redes-ej-48">
+
+## 1. RAN (*Radio Access Network*)
+
+La **RAN** es la porción de la red móvil que conecta los dispositivos de usuario (*UE*, celulares, sensores) con la red troncal (*Core Network*) a través de enlaces radioeléctricos.
+- **Componentes tradicionales:** antenas, unidad de radio remota (**RRH/RU**) y unidad de banda base (**BBU**), históricamente acopladas en hardware propietario dedicado en cada radiobase (sitio celular).
+- **Funciones:** gestión del espectro radioeléctrico, modulación/demodulación, control de potencia, *handover* entre celdas y cifrado del enlace aéreo.
+
+---
+
+## 2. V-RAN (*Virtualized RAN*)
+
+La **V-RAN** aplica los principios de **NFV** al acceso móvil, desacoplando el software de banda base del hardware propietario dedicado:
+- Las funciones de la BBU se dividen funcionalmente en **CU** (*Centralized Unit*) y **DU** (*Distributed Unit*) y se ejecutan como **VNF/CNF** (máquinas virtuales o contenedores) sobre servidores **COTS** (propósito general, x86/ARM).
+- **Ventajas principales:**
+  - **Escalabilidad y flexibilidad:** asignación dinámica de cómputo según la demanda de tráfico por zona y horario.
+  - **Reducción de CAPEX/OPEX:** menor equipamiento propietario en torre, actualizaciones por software y automatización centralizada.
+  - **Base para Open RAN (O-RAN):** interfaces abiertas entre RU, DU y CU que evitan el *vendor lock-in*.
+
+---
+
+## 3. Modulación con PSK (*Phase Shift Keying*)
+
+**PSK** (Modulación por Desplazamiento de Fase) es una técnica de modulación digital donde la información binaria se codifica modificando la **fase** de una señal portadora sinusoidal, manteniendo constantes su amplitud y frecuencia:
+
+| Variante | Estados de fase | Bits por símbolo | Uso / Comentario |
+| :--- | :---: | :---: | :--- |
+| **BPSK** (2-PSK) | 2 fases ($0^\circ, 180^\circ$) | $1$ bit | Máxima robustez frente al ruido; usada en canales degradados y cabeceras de control. |
+| **QPSK** (4-PSK) | 4 fases ($45^\circ, 135^\circ, 225^\circ, 315^\circ$) | $2$ bits | Duplica la eficiencia espectral sin perder demasiada inmunidad al ruido; base en LTE/5G/satélite. |
+| **8-PSK / 16-PSK** | 8 / 16 fases | $3$ / $4$ bits | Mayor tasa binaria, pero menor separación angular entre símbolos (mayor sensibilidad al ruido; para órdenes superiores suele combinarse con amplitud en **QAM**). |
+
+</SolutionDrawer>

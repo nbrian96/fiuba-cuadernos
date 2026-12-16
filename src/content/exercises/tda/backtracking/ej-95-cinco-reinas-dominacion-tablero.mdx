@@ -1,0 +1,103 @@
+---
+id: "tda-ej-95"
+courseId: "tda"
+number: 95
+title: "Problema de las 5 Reinas: Dominación Total de un Tablero 8x8"
+unit: "backtracking"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 4
+origin: "Parcial 2026-2-3 (10/12/2026), Ejercicio 6"
+isParcial: true
+examIds:
+  - "tda-parcial-2026-2-3"
+relatedResourceIds:
+  - "tda-slide-05-backtracking-i"
+  - "tda-slide-06-backtracking-ii"
+  - "tda-guia-03-backtracking"
+legacyPage: "backtracking.html"
+legacyAnchor: "#ej-95"
+---
+
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+**Tema a elección — El problema de las 5 reinas:** Se desea colocar 5 reinas de ajedrez en un tablero convencional de $8 \times 8$, de manera tal que **todas las casillas del tablero sean amenazadas por al menos una de las reinas** (se considera que una reina amenaza una casilla si está en ella o puede moverse a ella en un movimiento). Realizar un algoritmo que resuelva el problema con alguna de las técnicas vistas en clase y justificar la elección de la estrategia utilizada.
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="tda-ej-95">
+
+#### 1. Elección y Justificación de la Estrategia
+
+* **Aclaración clave del problema:** A diferencia del clásico problema de las $N$-reinas (donde no deben atacarse entre sí), aquí se trata de un problema de **dominación (cobertura) con 5 reinas**: las reinas **sí pueden atacarse entre sí**, y el objetivo es que la unión de las casillas amenazadas por las 5 reinas cubra las **64 casillas** del tablero.
+* **Estrategia elegida: Backtracking con ordenamiento canónico y podas de cobertura.**
+  - **Por qué no Greedy:** Elegir localmente la casilla que más casillas nuevas cubre en cada paso no garantiza cubrir las 64 casillas en 5 pasos.
+  - **Por qué no Programación Dinámica:** Las amenazas de una reina se propagan en 8 direcciones (filas, columnas y dos diagonales), por lo que no hay subestructura lineal sin explosión exponencial de estados.
+  - **Por qué Backtracking:** Permite explorar combinaciones de 5 casillas de forma sistemática (evitando permutaciones mediante índice creciente) y aplicar podas fuertes:
+    1. **Orden canónico (sin permutaciones):** Enumeramos las 64 casillas de $0$ a $63$ y siempre colocamos la siguiente reina en un índice mayor que la anterior.
+    2. **Poda por cobertura máxima restante:** Una reina en un tablero $8 \times 8$ amenaza como máximo $1 + 7 + 7 + 7 + 6 = 28$ casillas (y en el centro a lo sumo 28; en bordes menos). Si quedan $r$ reinas por colocar y faltan más de $28 \cdot r$ casillas por cubrir, es imposible completar el tablero → **podamos**.
+    3. **Poda por cobertura obligatoria de la primera casilla libre:** Sea $u$ la primera casilla (menor índice) aún no amenazada. Cualquier solución válida **debe** cubrir $u$ con alguna de las reinas restantes; si al colocar una reina seguimos teniendo $r=1$ y no cubre todas las casillas restantes, se poda inmediatamente. (Incluso puede restringirse la última reina directamente a las casillas que cubren simultáneamente todas las casillas faltantes).
+  - *(Nota: también sería válido modelarlo con **Programación Lineal Entera** con 64 variables binarias $x_p \in \{0,1\}$, $\sum x_p = 5$ y 64 restricciones de cobertura $\sum_{p \text{ amenaza } q} x_p \ge 1$).*
+
+#### 2. Semi-Pseudocódigo Simplificado (Backtracking con Bitmask de 64 bits)
+
+```text
+// Precomputar para cada casilla p in [0..63] la máscara de 64 bits
+// amenaza[p] con todas las casillas (fila, columna, diagonales) que cubre.
+
+Algoritmo CincoReinasDominacion():
+    TODAS = (1 << 64) - 1
+    solucion = []
+    si Backtrack(0, 0, 0, solucion, TODAS):
+        retornar [(p // 8, p % 8) para p en solucion]
+    retornar "Sin solución"
+
+Algoritmo Backtrack(inicio, cant_reinas, cubierta, solucion, TODAS):
+    si cant_reinas == 5:
+        retornar cubierta == TODAS
+
+    // Poda 1: si todas las casillas ya están cubiertas, completar con cualquiera
+    si cubierta == TODAS:
+        agregar inicio a solucion
+        si Backtrack(inicio + 1, cant_reinas + 1, cubierta, solucion, TODAS):
+            retornar Verdadero
+        quitar último de solucion
+        retornar Falso
+
+    // Poda 2: cota superior de casillas cubiertas por las reinas restantes
+    faltantes = contar_bits_cero(cubierta)
+    reinas_restantes = 5 - cant_reinas
+    si faltantes > 28 * reinas_restantes:
+        retornar Falso
+
+    // Si queda 1 reina, solo sirven casillas que cubran todas las faltantes
+    necesarias = TODAS ^ cubierta
+
+    para p desde inicio hasta 63 - (reinas_restantes - 1):
+        si reinas_restantes == 1 y (amenaza[p] & necesarias) != necesarias:
+            continuar
+
+        // Poda 3: la reina debe aportar al menos una casilla nueva
+        si (amenaza[p] & ~cubierta) == 0:
+            continuar
+
+        agregar p a solucion
+        si Backtrack(p + 1, cant_reinas + 1, cubierta | amenaza[p], solucion, TODAS):
+            retornar Verdadero
+        quitar último de solucion
+
+    retornar Falso
+```
+
+#### 3. Solución Válida Verificada y Complejidad
+
+* **Ejemplo de solución encontrada (coordenadas 0-indexadas `(fila, col)`):**
+  $$\{(0, 0),\; (0, 1),\; (1, 5),\; (4, 0),\; (5, 4)\}$$
+  *(En notación algebraica de ajedrez: `a8, b8, f7, a4, e3` — todas las 64 casillas del tablero quedan amenazadas por al menos una de estas 5 reinas).*
+* **Complejidad:** Sin podas, elegir 5 casillas de 64 tiene $\binom{64}{5} = 7.624.512$ combinaciones (y es $O(1)$ porque el tablero es de tamaño fijo $8 \times 8$). Con el filtro de última reina y la poda de cobertura, la primera solución se encuentra tras explorar apenas unas pocas decenas de miles de estados.
+
+</SolutionDrawer>

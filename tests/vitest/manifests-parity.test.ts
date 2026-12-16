@@ -64,8 +64,8 @@ describe("Etapa 1B manifests & Etapa 2 seed content parity", () => {
     expect(course.id).toBe("tda");
     expect(resources.summary?.totalPhysicalFiles).toBe(99);
     expect(resources.summary?.totalPdfs).toBe(52);
-    expect(assessments.exams).toHaveLength(7);
-    expect(exercises.catalogExercises).toHaveLength(89);
+    expect(assessments.exams).toHaveLength(8);
+    expect(exercises.catalogExercises).toHaveLength(95);
     expect(exercises.advancedExercises).toHaveLength(2);
     expect(interactive.widgets).toHaveLength(8);
   });
@@ -153,12 +153,12 @@ describe("Etapa 1B manifests & Etapa 2 seed content parity", () => {
 });
 
 describe("Etapa 4 full TDA migration parity", () => {
-  it("contains all 89 catalog exercises and 2 advanced theory exercises (91 total, 35 parciales)", () => {
+  it("contains all 95 catalog exercises and 2 advanced theory exercises (97 total, 41 parciales)", () => {
     const idx = ExercisesIndexManifestSchema.parse(
       readJson("docs/manifests/tda/exercises-index.json"),
     );
     const exFiles = listMdxFiles("src/content/exercises/tda");
-    expect(exFiles).toHaveLength(91);
+    expect(exFiles).toHaveLength(97);
 
     const parsed = exFiles.map((rel) =>
       ExerciseFrontmatterSchema.parse(parseMdxFrontmatter(rel)),
@@ -170,9 +170,9 @@ describe("Etapa 4 full TDA migration parity", () => {
       (e) => e.entityType === "AdvancedTheoryExercise",
     );
 
-    expect(catalogParsed).toHaveLength(89);
+    expect(catalogParsed).toHaveLength(95);
     expect(advancedParsed).toHaveLength(2);
-    expect(parsed.filter((e) => e.isParcial)).toHaveLength(35);
+    expect(parsed.filter((e) => e.isParcial)).toHaveLength(41);
 
     const parsedIds = new Set(parsed.map((e) => e.id));
     for (const expected of [...idx.catalogExercises, ...idx.advancedExercises]) {

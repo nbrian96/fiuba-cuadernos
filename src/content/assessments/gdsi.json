@@ -58,6 +58,44 @@
         "gdsi-ej-37"
       ],
       "notes": "Evaluación II (Proyecto y Proceso) oficial del 30/11/2026 (aprobación nota 4 con 60%). Incluye 1 pregunta teórica de opción múltiple sobre Toyota Kata (Condición objetivo, 10%) y 3 consignas prácticas sobre el caso Comedor de la Facultad: crítica y rediseño de WBS por entregables (30%), diagnóstico y rediseño de tablero Kanban con límites de WIP y gestión de bloqueo (45%), y pronóstico empírico por throughput con condiciones de confiabilidad (15%)."
+    },
+    {
+      "id": "gdsi-eval1-rec2-2026-12-14-creceprendas",
+      "courseId": "gdsi",
+      "title": "Recuperatorio II Evaluación I: Producto (2C 2026 — Caso CrecePrendas)",
+      "date": "2026-12-14",
+      "term": "2C 2026 · Recuperatorio II Eval. 1",
+      "entityType": "OfficialExamPDF",
+      "provenance": "official_source",
+      "practiceDocId": "simulacro-parciales-evaluacion-1",
+      "practiceAnchor": "creceprendas",
+      "catalogExerciseIds": [
+        "gdsi-ej-38",
+        "gdsi-ej-39",
+        "gdsi-ej-40",
+        "gdsi-ej-41",
+        "gdsi-ej-42",
+        "gdsi-ej-43"
+      ],
+      "notes": "Recuperatorio II de Evaluación 1 (Producto) del 14/12/2026 sobre el caso CrecePrendas (aprobación nota 4 con 60%). Evalúa experimento presencial (feria de trueque), slicing vertical vs horizontal, crítica a plan de envío a domicilio, Story Map + fecha fija 5 semanas, Example Mapping + diagnóstico de 4 reglas/1 ejemplo, y métricas de vanidad vs outcomes."
+    },
+    {
+      "id": "gdsi-final-integrador-2026-12-14",
+      "courseId": "gdsi",
+      "title": "Examen Final Integrador (2C 2026 — 14/12/2026)",
+      "date": "2026-12-14",
+      "term": "2C 2026 · Examen Final",
+      "entityType": "OfficialExamPDF",
+      "provenance": "official_source",
+      "catalogExerciseIds": [
+        "gdsi-ej-44",
+        "gdsi-ej-45",
+        "gdsi-ej-46",
+        "gdsi-ej-47",
+        "gdsi-ej-48",
+        "gdsi-ej-49"
+      ],
+      "notes": "Examen Final Integrador oficial del 14/12/2026 (60 min, aprobación 60%). Evalúa diagnóstico Kanban + Toyota Kata (15%), Ley de Goodhart en cumplimiento del sprint (15%), pronóstico empírico con variabilidad bimodal (15%), y 3 consignas sobre la Cooperativa de Huerteros: Example Mapping (20%), riesgo de atractivo + experimento para pago adelantado (20%) y corte de Story Map (15%)."
     }
   ],
   "unassignedGenericParcialExerciseIds": [],

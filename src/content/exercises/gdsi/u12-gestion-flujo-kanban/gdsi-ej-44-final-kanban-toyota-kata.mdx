@@ -1,0 +1,63 @@
+---
+id: "gdsi-ej-44"
+courseId: "gdsi"
+number: 44
+title: "Final Integrador (P1): Diagnóstico Kanban (Cuellos de Botella) y Toyota Kata"
+unit: "u12-gestion-flujo-kanban"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 5
+origin: "Examen Final Integrador GDSI (2C 2026 — 14/12/2026), Pregunta 1 (15%)"
+isParcial: true
+parcialScope: "final"
+examIds:
+  - "gdsi-final-integrador-2026-12-14"
+---
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado — Pregunta 1 (15%)">
+
+Un equipo mantiene un sistema en producción con este tablero (entre paréntesis, el límite de WIP; el guion indica que la columna no tiene límite):
+
+```text
+Pendiente -> Desarrollo (4) -> Revisión de código (-) -> Pruebas (2) -> Esperando deploy (-) -> Listo
+```
+
+**Foto de hoy:** Desarrollo **4 ítems**, Revisión de código **6 ítems**, Pruebas **2 ítems**, Esperando deploy **9 ítems**. El pasaje a producción lo hace otra área, **cada dos semanas**. En los últimos tres meses, el tiempo que tarda un ítem desde que entra en Desarrollo hasta que llega a Listo pasó de **5 a 14 días**.
+
+El gerente presenta un plan con diagrama de Gantt para el próximo trimestre: *"contratar un tester, migrar a una nueva herramienta de integración continua, capacitar a todos en pruebas automatizadas y reorganizar la daily. Con eso, en marzo bajamos el tiempo de entrega a 3 días"*.
+
+- **a.** ¿Qué te dice este tablero sobre el flujo de trabajo del equipo? *(8%)*
+- **b.** Desde la **Kata de Mejora (Toyota Kata)**, ¿qué opinás de encarar la mejora con ese plan? Proponé una **condición objetivo** y el **primer experimento** que harías para acercarte a ella. *(7%)*
+
+**Qué está evaluando la cátedra**  
+Lectura sistémica de un tablero Kanban (colapsos por columnas sin límite de WIP, Ley de Little, lotes quincenales de despliegue) y crítica del pensamiento predictivo frente al enfoque científico e iterativo de **Toyota Kata** (Condición Objetivo + experimentos PDCA).
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="gdsi-ej-44">
+
+## Parte (a): Diagnóstico del flujo de trabajo en el tablero Kanban
+
+* **WIP total disparado (Ley de Little):** hoy hay **$4 + 6 + 2 + 9 = 21$ ítems en progreso** simultáneamente. Por la Ley de Little ($Lead\ Time = \frac{WIP}{Throughput}$), al acumularse inventario en colas sin salida, el *Lead Time* se disparó de **5 a 14 días**.
+* **Colas sin límite de WIP que absorben el cuello de botella:**
+  1. **`Esperando deploy (-)` tiene 9 ítems (43% del WIP):** al desplegar otra área cada **14 días** (lote grande quincenal), cualquier ítem que termina pruebas queda frenado esperando el tren de deploy. Esto por sí solo ya introduce un piso de espera de hasta ~14 días, haciendo **imposible** bajar el *Lead Time* a 3 días sin cambiar la cadencia de despliegue.
+  2. **`Revisión de código (-)` tiene 6 ítems:** sin límite de WIP en revisión ni en pruebas, *Desarrollo (4)* sigue empujando trabajo (*push*) aunque *Pruebas (2)* esté lleno. Los ítems envejecen esperando *code review*, acumulando cambios grandes y riesgo de conflictos de merge.
+* **Falsa sensación de flujo en `Desarrollo (4)` y `Pruebas (2)`:** aunque tienen límite, están al $100\%$ de su capacidad y las columnas intermedias sin límite neutralizan el sistema *pull*.
+
+---
+
+## Parte (b): Crítica desde Toyota Kata, Condición Objetivo y Primer Experimento
+
+* **Crítica al plan con diagrama de Gantt del gerente:**
+  - Trata un **problema complejo y adaptativo** de flujo como si fuera un proyecto predictivo determinista: define 4 cambios grandes simultáneos a 3 meses con una meta arbitraria (*"3 días en marzo"*), **sin identificar primero el obstáculo principal** ni verificar hipótesis en ciclos cortos.
+  - **Ignora el cuello de botella dominante:** contratar un tester o cambiar la herramienta de CI **no resuelve** los 9 ítems parados en `Esperando deploy` porque el despliegue sigue ocurriendo cada 14 días en otra área. Además, cambiar 4 variables a la vez impide saber qué funcionó y qué no (violando el método científico de Kata).
+* **Condición Objetivo (*Target Condition*) propuesta (horizonte 3–4 semanas):**
+  - *"Reducir el WIP total en el tablero de 21 a un máximo de 10 ítems y bajar el tiempo promedio en `Revisión de código` + `Esperando deploy` a menos de 4 días calendario, manteniendo 0 incidentes críticos en producción."*
+* **Primer experimento (ciclo PDCA rápido de 1 semana):**
+  - **Obstáculo elegido:** acumulación en `Revisión de código` (6 ítems) y bloqueo de flujo hacia `Pruebas`.
+  - **Experimento:** fijar un **límite explícito de WIP = 3 en `Revisión de código`** (y política *Stop Starting, Start Finishing*: si está en 3, los desarrolladores revisan PRs pendientes antes de tomar un ítem nuevo) durante 1 semana, midiendo cuántos días permanece cada ítem en revisión. *(Paralelamente, iniciar conversación con el área de Operaciones para pilotear despliegues más frecuentes —ej. 2 veces por semana— en vez de cada 14 días).*
+
+</SolutionDrawer>

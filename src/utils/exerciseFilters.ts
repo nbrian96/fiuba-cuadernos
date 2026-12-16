@@ -7,7 +7,9 @@ import type {
 import { withBase } from "@/utils/paths";
 
 export function getParcialScopeLabel(scope: ParcialScope): string {
-  return scope === "primer-parcial" ? "1.º Parcial" : "2.º Parcial";
+  if (scope === "primer-parcial") return "1.º Parcial";
+  if (scope === "segundo-parcial") return "2.º Parcial";
+  return "Examen Final";
 }
 
 export interface ExerciseFilterItem {
@@ -46,6 +48,7 @@ export interface ExerciseFilterSummary {
   tacticalCount: number;
   parcial1Count: number;
   parcial2Count: number;
+  finalCount: number;
   progressPercent: number;
 }
 
@@ -75,7 +78,9 @@ export function matchesExerciseQuery(
       ? "primer parcial 1er parcial 1.º parcial evaluacion 1"
       : item.parcialScope === "segundo-parcial"
         ? "segundo parcial 2do parcial 2.º parcial evaluacion 2"
-        : "";
+        : item.parcialScope === "final"
+          ? "final examen final integrador"
+          : "";
 
   const haystack = [
     item.id,
@@ -137,6 +142,7 @@ export function computeFilterSummary(
   let masteredTotalCount = 0;
   let parcial1Count = 0;
   let parcial2Count = 0;
+  let finalCount = 0;
 
   for (const item of allItems) {
     if (item.priority === "imprescindible") emergencyCount++;
@@ -144,6 +150,7 @@ export function computeFilterSummary(
     if (masteredIds.has(item.id)) masteredTotalCount++;
     if (item.parcialScope === "primer-parcial") parcial1Count++;
     if (item.parcialScope === "segundo-parcial") parcial2Count++;
+    if (item.parcialScope === "final") finalCount++;
   }
 
   let masteredVisibleCount = 0;
@@ -164,6 +171,7 @@ export function computeFilterSummary(
     tacticalCount,
     parcial1Count,
     parcial2Count,
+    finalCount,
     progressPercent,
   };
 }

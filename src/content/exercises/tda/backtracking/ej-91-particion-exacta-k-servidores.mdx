@@ -1,0 +1,101 @@
+---
+id: "tda-ej-91"
+courseId: "tda"
+number: 91
+title: "Distribución Exacta de Tareas en K Servidores Idénticos"
+unit: "backtracking"
+entityType: "CatalogExercise"
+provenance: "elaborated_solution"
+priority: "imprescindible"
+difficulty: 4
+origin: "Parcial 2026-2-3 (10/12/2026), Ejercicio 2"
+isParcial: true
+examIds:
+  - "tda-parcial-2026-2-3"
+relatedResourceIds:
+  - "tda-slide-05-backtracking-i"
+  - "tda-slide-06-backtracking-ii"
+  - "tda-slide-07-practica-dc-greedy-backtracking"
+  - "tda-guia-03-backtracking"
+legacyPage: "backtracking.html"
+legacyAnchor: "#ej-91"
+---
+
+import AcademicBlock from "@/components/platform/AcademicBlock";
+import SolutionDrawer from "@/components/platform/SolutionDrawer";
+
+<AcademicBlock kind="statement" title="Enunciado">
+
+Se dispone de $N$ tareas independientes, cada una con un tiempo de ejecución entero positivo dado por el arreglo $T = [t_1, t_2, \dots, t_n]$, y de exactamente $K$ servidores idénticos ($1 \le K \le N$). Se desea distribuir **todas** las tareas entre los $K$ servidores de manera que cada servidor reciba un subconjunto de tareas y que la carga total (suma de tiempos de sus tareas) sea **exactamente la misma** en los $K$ servidores. Realizar un algoritmo de **backtracking** que resuelva el problema indicando qué tarea asignar a cada servidor (o diciendo que no tiene solución). Indicar las podas realizadas (y las podas no incluidas en el algoritmo que podrían ser útiles).
+
+</AcademicBlock>
+
+<SolutionDrawer client:load exerciseId="tda-ej-91">
+
+#### 1. Idea y Justificación en Lenguaje Natural (Qué escribir en la hoja)
+
+* **Condición necesaria inicial:** Sea $S = \sum_{i=1}^{N} t_i$. Para que los $K$ servidores tengan exactamente la misma carga entera, $S$ debe ser divisible por $K$. Si $S \bmod K \neq 0$, es imposible y respondemos de inmediato que **no tiene solución**.
+* Caso contrario, la carga objetivo de cada servidor es $target = S / K$. Además, si alguna tarea cumple $t_i > target$, tampoco hay solución.
+* **Árbol de búsqueda (Backtracking):**
+  - En el nivel $idx$ ($0 \le idx < N$) decidimos a qué servidor $s \in \{0, \dots, K-1\}$ asignar la tarea $idx$.
+  - Mantenemos un arreglo `cargas[0..K-1]` con la carga acumulada de cada servidor y `asignacion[0..K-1]` con las listas de tareas asignadas.
+  - Cuando $idx == N$, todas las tareas fueron asignadas sin superar $target$. Como $\sum \text{cargas}[s] = S = K \cdot target$ y ninguna carga supera $target$, necesariamente todos los servidores tienen exactamente carga $target$: hemos encontrado una solución válida.
+* **Podas aplicadas en el algoritmo:**
+  1. **Poda de divisibilidad y cota máxima previa:** Si $S \bmod K \neq 0$ o $\max(T) > target$, se corta antes de iniciar el backtracking.
+  2. **Poda por exceso de carga:** Solo asignamos la tarea $idx$ al servidor $s$ si `cargas[s] + T[idx] <= target`.
+  3. **Poda por simetría de servidores vacíos:** Como los $K$ servidores son idénticos, si probamos asignar la tarea $idx$ a un servidor vacío (`cargas[s] == 0`) y esa rama no conduce a solución, **cortamos el ciclo** (`break`) y no probamos asignarla a otros servidores también vacíos, pues generarían estados completamente simétricos.
+
+#### 2. Semi-Pseudocódigo Simplificado
+
+```text
+Algoritmo RepartirEnServidores(T, K):
+    S = suma(T)
+    si S % K != 0:
+        retornar "No tiene solución"
+    target = S // K
+    si max(T) > target:
+        retornar "No tiene solución"
+
+    // Poda útil de ordenamiento: tareas más grandes primero
+    ordenar_descendente(T)
+
+    cargas = [0] * K
+    asignacion = [[] for _ in range(K)]
+
+    si Backtrack(0, T, K, target, cargas, asignacion):
+        retornar asignacion
+    sino:
+        retornar "No tiene solución"
+
+Algoritmo Backtrack(idx, T, K, target, cargas, asignacion):
+    si idx == longitud(T):
+        retornar Verdadero
+
+    para s desde 0 hasta K - 1:
+        // Poda 2: no superar la carga objetivo
+        si cargas[s] + T[idx] <= target:
+            cargas[s] += T[idx]
+            agregar idx a asignacion[s]
+
+            si Backtrack(idx + 1, T, K, target, cargas, asignacion):
+                retornar Verdadero
+
+            // Deshacer (backtrack)
+            quitar último elemento de asignacion[s]
+            cargas[s] -= T[idx]
+
+        // Poda 3: simetría de servidores vacíos
+        si cargas[s] == 0:
+            salir del para (break)
+
+    retornar Falso
+```
+
+#### 3. Podas No Incluidas que Podrían Ser Útiles
+
+* **Poda por simetría de cargas parciales idénticas:** Si dos servidores $s_1$ y $s_2$ tienen exactamente la misma carga acumulada actual (`cargas[s1] == cargas[s2]`), asignar la tarea $idx$ a $s_2$ es equivalente a asignarla a $s_1$. Usando un conjunto `cargas_vistas` dentro del `para s` se evita explorar estados repetidos.
+* **Poda por sufijo restante:** Precalcular `resto[idx]` (suma de $T[idx \dots N-1]$). Aunque la suma total siempre da $S$, si se busca completar un servidor a la vez (enfoque por subconjuntos), se puede podar si el tiempo restante disponible no alcanza para llenar el servidor actual.
+* **Cierre temprano del último servidor:** Cuando $K-1$ servidores ya alcanzaron exactamente `target`, todas las tareas restantes van obligatoriamente al último servidor sin necesidad de seguir ramificando.
+* **Complejidad:** En el peor caso es exponencial $O(K^N)$, pero con el ordenamiento descendente y las podas de simetría el espacio de búsqueda se reduce drásticamente en instancias prácticas.
+
+</SolutionDrawer>
